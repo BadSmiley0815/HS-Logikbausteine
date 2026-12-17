@@ -14,6 +14,7 @@ Wird bei jeder Änderung an einem Baustein fortgeschrieben.
 | [14783](#14783-kamera-proxy) | Kamera-Proxy | 0.6 |
 | [14784](#14784-meldungsspeicher) | Meldungsspeicher | 1.1 |
 | [14785](#14785-bewässerung-5-kreise-kaskadierbar) | Bewässerung 5 Kreise (kaskadierbar) | 1.1 |
+| [14786](#14786-kamera-bewegung-licht-tcp) | Kamera-Bewegung Licht (TCP) | 1.0 |
 
 ---
 
@@ -82,3 +83,6 @@ Wird bei jeder Änderung an einem Baustein fortgeschrieben.
 ## 14785 Bewässerung 5 Kreise (kaskadierbar)
 - **1.1** (2026-11-12) – Ventil-Rückmeldung je Kreis (E37, E43, E49, E55, E61): Laufzeit zählt ab Rückmeldung, egal von wo der Kanal eingeschaltet wird; extern eingeschaltet ohne Programm → nur dieser Kreis läuft seine Zeit (mit Netzteil/Pumpe); extern ausgeschaltet → Kreis beendet, ein laufendes Programm geht zum nächsten Kreis; fehlt die Rückmeldung 10 s → Zeit läuft trotzdem + Störung. Kreis-Eingänge neu nummeriert (E32–E61).
 - **1.0** (2026-11-12) – erste Version: 5 Kreise je Baustein, Kaskade Master/Folge über Text-iKOs, Endzeit statt Startzeit (Lauf 1, Lauf 2 = +12 h für Kreise mit Zyklus 2), Laufzeit 0 = überspringen, Wetterfaktor, Parallel je Kreis + max. gleichzeitig, Pause/Überlappung, Regensperre je Kreis mit Einschaltverzögerung/Nachwirkzeit, Frostsperre, Watchdog, Netzteil 24 V (3 Modi), Pumpe mit Verzögerung/Druckentlastung, Nachspeisung mit Schwimmer min/max, Trockenlaufschutz.
+
+## 14786 Kamera-Bewegung Licht (TCP)
+- **1.0** (2026-12-17) – erste Version: bis zu 8 Kameras melden Bewegung als Text per TCP (Port 8096, `<Objekt>;<Kennung>;1`), zwei Seiten mit Nachlauf, Sperre und Handbetrieb über Status-Eingang, Helligkeit mit Hysterese, Dimmwert und Grundhelligkeit. Mit simulierten Kameras geprüft, am HomeServer noch nicht.

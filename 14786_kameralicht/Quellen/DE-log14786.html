@@ -1,0 +1,61 @@
+<!DOCTYPE html><html lang='de'><head><meta charset='utf-8'><title>14786 Kamera-Bewegung Licht (TCP)</title><style>body{font:14px/1.5 Arial,sans-serif;margin:16px;max-width:900px}table{border-collapse:collapse;width:100%}td,th{border:1px solid #ccc;padding:4px 6px;text-align:left;vertical-align:top}th{background:#eef}code{background:#f3f3f3;padding:0 3px}.w{background:#fff6e0;border-left:4px solid #e0a000;padding:6px 10px}</style></head><body>
+<h1>14786 Kamera-Bewegung Licht (TCP)</h1><p><b>ID 14786 &middot; Version 1.0</b></p><p>Kameras melden Bewegung als Text per TCP direkt an den HomeServer. Der Baustein schaltet damit das Licht auf zwei Seiten (z. B. vorne/hinten), abhängig von der Helligkeit. Bis zu 8 Kameras.</p><p class='w'>Stand 1.0: mit simulierten Kameras geprüft, noch nicht an einem echten HomeServer. Zuerst prüfen, ob der Port von den Kameras aus erreichbar ist (Ausgang „Letztes Telegramm“).</p>
+<h2>Telegramm</h2><ul><li><code>&lt;Objekt&gt;;&lt;Kennung&gt;;1</code>, z. B. <code>CAM;einfahrt;1</code> – Objekt = E2, Kennung = Eingang der Kamera.</li><li>Die Kamera wiederholt das Telegramm, solange die Regel aktiv ist. Eine Aus-Meldung braucht es nicht: ohne Telegramm endet die Bewegung nach E4. Wer mag, sendet <code>;0</code> – dann endet sie sofort.</li><li>Zeilenende ist egal. Es gibt keine Anmeldung; mit E3 nimmt der Baustein nur Telegramme bestimmter Adressen an. Den Port nicht ins Internet freigeben.</li></ul>
+<h2>Licht je Seite</h2><ul><li><b>EIN</b> bei Bewegung und dunkel. <b>AUS</b>, wenn nach dem Ende der Bewegung die Nachlaufzeit abgelaufen ist. Das Licht brennt nach dem letzten Telegramm also Timeout + Nachlaufzeit.</li><li><b>Von Hand eingeschaltet</b> (Status wird 1, ohne dass die Automatik geschaltet hat): Die Automatik schaltet nicht aus, bis der Status wieder 0 ist.</li><li><b>Von Hand ausgeschaltet</b>, während die Automatik an hatte: bleibt aus, bis die Bewegung auf dieser Seite einmal zu Ende war.</li><li>Ein Druck auf EIN, während die Automatik das Licht schon eingeschaltet hat, ändert den Status nicht und ist deshalb nicht erkennbar – das Licht geht nach der Nachlaufzeit aus.</li><li><b>HS-Neustart:</b> Der Baustein sendet kein AUS. Licht, das vorher die Automatik eingeschaltet hatte, übernimmt er (Nachlauf neu), anderes gilt als Handlicht.</li></ul>
+<h2>Einrichtung Axis-Kamera</h2><ul><li>Empfänger vom Typ TCP mit HomeServer-Adresse und Port E1 anlegen.</li><li>Regel: Bedingung = Szenario der AXIS Object Analytics, Aktion = Benachrichtigung über TCP senden, solange die Regel aktiv ist, alle 5 s; Nachricht = Telegramm.</li></ul>
+<h2>Eingänge</h2><table><tr><th>Eingang</th><th>Start</th><th>Hinweis</th></tr>
+<tr><td>E1 TCP-Port [Zahl]</td><td>8096</td><td>Der Baustein lauscht direkt auf diesem Port (kein HTTP, keine Weiterleitung). Jeder Port nur einmal je HomeServer.</td></tr>
+<tr><td>E2 Objekt-Kennung im Telegramm [Text]</td><td>CAM</td><td>Erster Teil des Telegramms. Groß-/Kleinschreibung egal. Andere Telegramme werden verworfen.</td></tr>
+<tr><td>E3 Erlaubte Absender-IPs, leer=alle [Text]</td><td></td><td>Adressen mit Komma getrennt, oder Netzanfang mit Punkt am Ende, z. B. <code>192.0.2.</code></td></tr>
+<tr><td>E4 Bewegung Timeout nach letztem Telegramm [s Zahl]</td><td>15</td><td>2–3× Sendeintervall der Kamera, z. B. 15 s bei 5 s.</td></tr>
+<tr><td>E5 Helligkeit, -1=ohne Sensor [Lux Zahl]</td><td>-1</td><td>Von der Wetterstation. Unbelegt (-1) = immer dunkel. Ein KO mit Wert 0 gilt als dunkel, bis der erste Messwert kommt.</td></tr>
+<tr><td>E6 Schwelle dunkel [Lux Zahl]</td><td>20</td><td>Darunter gilt es als dunkel.</td></tr>
+<tr><td>E7 Hysterese [Lux Zahl]</td><td>10</td><td>Hell erst ab Schwelle + Hysterese. Größer wählen als der Anteil, den das eigene Licht am Sensor ausmacht.</td></tr>
+<tr><td>E8 Grundhelligkeit Freigabe [1 Bit]</td><td>1</td><td>0 schaltet die Grundhelligkeit beider Seiten ab, z. B. nachts per Zeitschaltuhr. Bewegung schaltet weiter.</td></tr>
+<tr><td>E9 Seite 1 Nachlaufzeit [s Zahl]</td><td>180</td><td>Läuft ab Ende der Bewegung; neue Bewegung startet sie neu.</td></tr>
+<tr><td>E10 Seite 1 Sperre Automatik [1 Bit]</td><td>0</td><td>1 = Automatik aus; Licht, das die Automatik eingeschaltet hat, geht aus. Handlicht bleibt.</td></tr>
+<tr><td>E11 Seite 1 Licht Status/Rückmeldung [1 Bit]</td><td>0</td><td>Status-KO des Aktorkanals, nicht das Schalt-KO. Nötig für den Handbetrieb.</td></tr>
+<tr><td>E12 Seite 1 Dimmwert bei Bewegung [% Zahl]</td><td>100</td><td>Wert am Dimmwert-Ausgang bei Bewegung.</td></tr>
+<tr><td>E13 Seite 1 Grundhelligkeit bei dunkel, 0=aus [% Zahl]</td><td>0</td><td>Wert bei Dunkelheit ohne Bewegung. 0 = keine Grundhelligkeit.</td></tr>
+<tr><td>E14 Seite 2 Nachlaufzeit [s Zahl]</td><td>180</td><td>Läuft ab Ende der Bewegung; neue Bewegung startet sie neu.</td></tr>
+<tr><td>E15 Seite 2 Sperre Automatik [1 Bit]</td><td>0</td><td>1 = Automatik aus; Licht, das die Automatik eingeschaltet hat, geht aus. Handlicht bleibt.</td></tr>
+<tr><td>E16 Seite 2 Licht Status/Rückmeldung [1 Bit]</td><td>0</td><td>Status-KO des Aktorkanals, nicht das Schalt-KO. Nötig für den Handbetrieb.</td></tr>
+<tr><td>E17 Seite 2 Dimmwert bei Bewegung [% Zahl]</td><td>100</td><td>Wert am Dimmwert-Ausgang bei Bewegung.</td></tr>
+<tr><td>E18 Seite 2 Grundhelligkeit bei dunkel, 0=aus [% Zahl]</td><td>0</td><td>Wert bei Dunkelheit ohne Bewegung. 0 = keine Grundhelligkeit.</td></tr>
+<tr><td>E19 Kamera 1 Kennung [Text]</td><td></td><td>Genau der mittlere Teil des Telegramms. Leer = Platz unbenutzt.</td></tr>
+<tr><td>E20 Kamera 1 Seite 1, 2, 3=beide [Zahl]</td><td>1</td><td>Welche Seite die Kamera schaltet. 3 = beide.</td></tr>
+<tr><td>E21 Kamera 2 Kennung [Text]</td><td></td><td>Genau der mittlere Teil des Telegramms. Leer = Platz unbenutzt.</td></tr>
+<tr><td>E22 Kamera 2 Seite 1, 2, 3=beide [Zahl]</td><td>1</td><td>Welche Seite die Kamera schaltet. 3 = beide.</td></tr>
+<tr><td>E23 Kamera 3 Kennung [Text]</td><td></td><td>Genau der mittlere Teil des Telegramms. Leer = Platz unbenutzt.</td></tr>
+<tr><td>E24 Kamera 3 Seite 1, 2, 3=beide [Zahl]</td><td>1</td><td>Welche Seite die Kamera schaltet. 3 = beide.</td></tr>
+<tr><td>E25 Kamera 4 Kennung [Text]</td><td></td><td>Genau der mittlere Teil des Telegramms. Leer = Platz unbenutzt.</td></tr>
+<tr><td>E26 Kamera 4 Seite 1, 2, 3=beide [Zahl]</td><td>1</td><td>Welche Seite die Kamera schaltet. 3 = beide.</td></tr>
+<tr><td>E27 Kamera 5 Kennung [Text]</td><td></td><td>Genau der mittlere Teil des Telegramms. Leer = Platz unbenutzt.</td></tr>
+<tr><td>E28 Kamera 5 Seite 1, 2, 3=beide [Zahl]</td><td>1</td><td>Welche Seite die Kamera schaltet. 3 = beide.</td></tr>
+<tr><td>E29 Kamera 6 Kennung [Text]</td><td></td><td>Genau der mittlere Teil des Telegramms. Leer = Platz unbenutzt.</td></tr>
+<tr><td>E30 Kamera 6 Seite 1, 2, 3=beide [Zahl]</td><td>1</td><td>Welche Seite die Kamera schaltet. 3 = beide.</td></tr>
+<tr><td>E31 Kamera 7 Kennung [Text]</td><td></td><td>Genau der mittlere Teil des Telegramms. Leer = Platz unbenutzt.</td></tr>
+<tr><td>E32 Kamera 7 Seite 1, 2, 3=beide [Zahl]</td><td>1</td><td>Welche Seite die Kamera schaltet. 3 = beide.</td></tr>
+<tr><td>E33 Kamera 8 Kennung [Text]</td><td></td><td>Genau der mittlere Teil des Telegramms. Leer = Platz unbenutzt.</td></tr>
+<tr><td>E34 Kamera 8 Seite 1, 2, 3=beide [Zahl]</td><td>1</td><td>Welche Seite die Kamera schaltet. 3 = beide.</td></tr>
+</table><h2>Ausgänge</h2><table><tr><th>Ausgang</th><th>Hinweis</th></tr>
+<tr><td>A1 Seite 1 Licht [1 Bit]</td><td>1, solange der Dimmwert größer 0 ist (auch bei Grundhelligkeit).</td></tr>
+<tr><td>A2 Seite 2 Licht [1 Bit]</td><td>1, solange der Dimmwert größer 0 ist (auch bei Grundhelligkeit).</td></tr>
+<tr><td>A3 Seite 1 Dimmwert [1 Byte %]</td><td>0–100 %. Für dimmbare Kanäle statt des 1-Bit-Ausgangs.</td></tr>
+<tr><td>A4 Seite 2 Dimmwert [1 Byte %]</td><td>0–100 %. Für dimmbare Kanäle statt des 1-Bit-Ausgangs.</td></tr>
+<tr><td>A5 Seite 1 Bewegung [1 Bit]</td><td>Unabhängig von Helligkeit und Sperre.</td></tr>
+<tr><td>A6 Seite 2 Bewegung [1 Bit]</td><td>Unabhängig von Helligkeit und Sperre.</td></tr>
+<tr><td>A7 Kamera 1 Bewegung [1 Bit]</td><td>Unabhängig von Helligkeit und Sperre.</td></tr>
+<tr><td>A8 Kamera 2 Bewegung [1 Bit]</td><td>Unabhängig von Helligkeit und Sperre.</td></tr>
+<tr><td>A9 Kamera 3 Bewegung [1 Bit]</td><td>Unabhängig von Helligkeit und Sperre.</td></tr>
+<tr><td>A10 Kamera 4 Bewegung [1 Bit]</td><td>Unabhängig von Helligkeit und Sperre.</td></tr>
+<tr><td>A11 Kamera 5 Bewegung [1 Bit]</td><td>Unabhängig von Helligkeit und Sperre.</td></tr>
+<tr><td>A12 Kamera 6 Bewegung [1 Bit]</td><td>Unabhängig von Helligkeit und Sperre.</td></tr>
+<tr><td>A13 Kamera 7 Bewegung [1 Bit]</td><td>Unabhängig von Helligkeit und Sperre.</td></tr>
+<tr><td>A14 Kamera 8 Bewegung [1 Bit]</td><td>Unabhängig von Helligkeit und Sperre.</td></tr>
+<tr><td>A15 Dunkel [1 Bit]</td><td></td></tr>
+<tr><td>A16 Seite 1 Handbetrieb [1 Bit]</td><td>1 = von Hand eingeschaltet, Automatik wartet bis Status 0.</td></tr>
+<tr><td>A17 Seite 2 Handbetrieb [1 Bit]</td><td>1 = von Hand eingeschaltet, Automatik wartet bis Status 0.</td></tr>
+<tr><td>A18 Status [Text]</td><td>z. B. „Bereit Port 8096, 5 Kamera(s), dunkel, S1 an, S2 aus“.</td></tr>
+<tr><td>A19 Letztes Telegramm [Text]</td><td>Uhrzeit, Absender, Kennung – auch unbekannte und ungültige. Hilft bei der Inbetriebnahme.</td></tr>
+</table><h2>Versionen</h2><ul><li><b>1.0</b> – erste Version</li></ul></body></html>

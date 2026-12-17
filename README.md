@@ -7,7 +7,7 @@ Passend dazu: [QC-Client](https://github.com/BadSmiley0815/QC-Client) – der Qu
 
 Alle Versionen aller Bausteine: [CHANGELOG.md](CHANGELOG.md)
 
-Stand 15.11.2026 · ID-Bereich 14770–14789 · nächste freie ID **14786**
+Stand 17.12.2026 · ID-Bereich 14770–14789 · nächste freie ID **14787**
 
 ## Bausteine
 
@@ -29,6 +29,7 @@ Stand 15.11.2026 · ID-Bereich 14770–14789 · nächste freie ID **14786**
 | 14783 | [Kamera-Proxy](14783_kameraproxy/) | 0.6 (Prüffassung) | 8095 `/kamera/` |
 | 14784 | [Meldungsspeicher](14784_meldungsspeicher/) | 1.1 |  |
 | 14785 | [Bewässerung 5 Kreise (kaskadierbar)](14785_Bewaesserung/) | 1.1 |  |
+| 14786 | [Kamera-Bewegung Licht (TCP)](14786_kameralicht/) | 1.0 | 8096 TCP direkt |
 
 ## Auf einen Blick
 
@@ -83,6 +84,10 @@ Eigenes Meldungsarchiv (z. B. Wetterstation, Alarmanlage) – 16 Melder mit Text
 Gartenbewässerung, 5 Kreise je Baustein, per Kaskade erweiterbar (Master/Folge); Endzeit statt Startzeit, Lauf 1/2 (12 h), Regen-/Frostsperre, Parallel/Überlappung, Netzteil 24 V, Pumpe, Nachspeisung, Trockenlauf, Zeit ab Ventil-Rückmeldung (auch bei Fremdschaltung).
 
 <img src="14785_Bewaesserung/bilder/beispiel_ablauf.png" width="640" alt="Bewässerung 5 Kreise (kaskadierbar)">
+
+### [14786 Kamera-Bewegung Licht (TCP)](14786_kameralicht/)
+
+Licht auf zwei Seiten (z. B. vorne/hinten) nach Bewegung von bis zu 8 Kameras (z. B. AXIS Object Analytics, Text per TCP) und Helligkeit – Nachlauf, Sperre, Handbetrieb über Status, Dimmwert und Grundhelligkeit.
 
 ## Regeln
 

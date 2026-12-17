@@ -1,5 +1,5 @@
 {
- "stand": "15.11.2026",
+ "stand": "17.12.2026",
  "bereich": "14770–14789",
  "bausteine": [
   {
@@ -208,6 +208,19 @@
    "ex": "",
    "datei": "14785_Bewaesserung/14785_Bewaesserung.hslz",
    "einsatz": "Gartenbewässerung, 5 Kreise je Baustein, per Kaskade erweiterbar (Master/Folge); Endzeit statt Startzeit, Lauf 1/2 (12 h), Regen-/Frostsperre, Parallel/Überlappung, Netzteil 24 V, Pumpe, Nachspeisung, Trockenlauf, Zeit ab Ventil-Rückmeldung (auch bei Fremdschaltung)",
+   "status": "neu, am HS noch nicht getestet"
+  },
+  {
+   "id": 14786,
+   "name": "Kamera-Bewegung Licht (TCP)",
+   "version": "1.0",
+   "art": "HSL3",
+   "kategorie": "Beleuchtung",
+   "port": "8096 TCP direkt",
+   "pfad": "",
+   "ex": "",
+   "datei": "14786_kameralicht/14786_kameralicht.hslz",
+   "einsatz": "Licht auf zwei Seiten (z. B. vorne/hinten) nach Bewegung von bis zu 8 Kameras (z. B. AXIS Object Analytics, Text per TCP) und Helligkeit – Nachlauf, Sperre, Handbetrieb über Status, Dimmwert und Grundhelligkeit",
    "status": "neu, am HS noch nicht getestet"
   }
  ],
