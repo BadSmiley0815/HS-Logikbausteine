@@ -1,43 +1,64 @@
 <!DOCTYPE html><html lang='en'><head><meta charset='utf-8'><title>14786 Camera motion light (TCP)</title><style>body{font:14px/1.5 Arial,sans-serif;margin:16px;max-width:900px}table{border-collapse:collapse;width:100%}td,th{border:1px solid #ccc;padding:4px 6px;text-align:left;vertical-align:top}th{background:#eef}code{background:#f3f3f3;padding:0 3px}.w{background:#fff6e0;border-left:4px solid #e0a000;padding:6px 10px}</style></head><body>
-<h1>14786 Camera motion light (TCP)</h1><p><b>ID 14786 &middot; Version 1.0</b></p><p>Cameras report motion as text via TCP directly to the HomeServer. The block switches the light on two sides (e.g. front/back) depending on brightness. Up to 8 cameras.</p><p class='w'>Version 1.0: tested with simulated cameras, not yet on a real HomeServer. First check that the cameras can reach the port (output “Last telegram”).</p>
+<h1>14786 Camera motion light (TCP)</h1><p><b>ID 14786 &middot; Version 1.1</b></p><p>Cameras report motion as text via TCP directly to the HomeServer. The block switches light per camera and on two sides (e.g. front/back) depending on brightness, with a mode ON/OFF/AUTO/LOCK per camera. Up to 8 cameras.</p><p class='w'>Version 1.1: tested with simulated cameras, not yet on a real HomeServer. First check that the cameras can reach the port (output “Last telegram”).</p>
 <h2>Telegram</h2><ul><li><code>&lt;site&gt;;&lt;identifier&gt;;1</code>, e.g. <code>CAM;driveway;1</code> – site = I2, identifier = input of the camera.</li><li>The camera repeats the telegram while its rule is active. No off message is needed: motion ends after I4. Optional <code>;0</code> ends it at once.</li><li>Line ending does not matter. There is no login; I3 restricts the senders. Do not expose the port to the internet.</li></ul>
-<h2>Light per side</h2><ul><li><b>ON</b> on motion while dark. <b>OFF</b> when the run-on time after the end of motion has elapsed.</li><li><b>Switched on manually</b> (status becomes 1 without the automatic): not switched off until the status is 0 again.</li><li><b>Switched off manually</b> while the automatic was on: stays off until motion on that side has ended once.</li><li>Pressing ON while the automatic already switched the light on does not change the status and cannot be detected.</li><li><b>HS restart:</b> no OFF is sent. Light previously switched on by the automatic is taken over, other light counts as manual.</li></ul>
+<h2>Mode per camera</h2><ul><li><b>0 AUTO:</b> brightness and motion. <b>1 ON:</b> permanently on with the motion dim value. <b>2 OFF:</b> permanently off. <b>3 LOCK:</b> the current state stays, neither ON nor OFF is sent. Motion is always reported.</li><li>ON and OFF return to AUTO after I35, LOCK does not. Selecting the same mode again does not restart the time.</li><li>On return to AUTO the light is re-evaluated at once; manual mode ends.</li><li><b>Shared side light:</b> on as soon as one camera of the side is ON; otherwise only cameras in AUTO trigger it. Off if all are OFF.</li><li><b>HS restart:</b> mode and remaining time are kept; if the time has elapsed meanwhile, AUTO applies.</li><li>ON and OFF are sent once at the change. Later wall switch operation is not overridden.</li></ul>
+<h2>Light per side and per camera (AUTO)</h2><ul><li><b>ON</b> on motion while dark. <b>OFF</b> when the run-on time after the end of motion has elapsed.</li><li><b>Switched on manually</b> (status becomes 1 without the automatic): not switched off until the status is 0 again.</li><li><b>Switched off manually</b> while the automatic was on: stays off until motion on that side has ended once.</li><li>Pressing ON while the automatic already switched the light on does not change the status and cannot be detected.</li><li><b>HS restart:</b> no OFF is sent. Light previously switched on by the automatic is taken over, other light counts as manual.</li></ul>
 <h2>Axis camera setup</h2><ul><li>Create a TCP recipient with the HomeServer address and port I1.</li><li>Rule: condition = AXIS Object Analytics scenario, action = send notification through TCP while the rule is active, every 5 s; message = telegram.</li></ul>
 <h2>Inputs</h2><table><tr><th>Input</th><th>Init</th><th>Note</th></tr>
 <tr><td>I1 TCP port [number]</td><td>8096</td><td>The block listens directly on this port (no HTTP, no forwarding). Use each port only once per HomeServer.</td></tr>
 <tr><td>I2 Site prefix in telegram [text]</td><td>CAM</td><td>First part of the telegram, case-insensitive. Other telegrams are discarded.</td></tr>
 <tr><td>I3 Allowed sender IPs, empty=all [text]</td><td></td><td>Comma separated addresses, or a network start with trailing dot, e.g. <code>192.0.2.</code></td></tr>
 <tr><td>I4 Motion timeout after last telegram [s number]</td><td>15</td><td>2–3× the camera's send interval, e.g. 15 s for 5 s.</td></tr>
-<tr><td>I5 Brightness, -1=no sensor [lux number]</td><td>-1</td><td>From the weather station. Unconnected (-1) = always dark. An object with value 0 counts as dark until the first reading.</td></tr>
+<tr><td>I5 Brightness 1, -1=no sensor [lux number]</td><td>-1</td><td>From the weather station. The highest valid value of brightness 1 to 3 counts. -1 = not present; all -1 = always dark. An object with value 0 counts as dark until the first reading.</td></tr>
 <tr><td>I6 Dark threshold [lux number]</td><td>20</td><td>Below this it is dark.</td></tr>
 <tr><td>I7 Hysteresis [lux number]</td><td>10</td><td>Bright only from threshold + hysteresis. Choose it larger than the share of the own light at the sensor.</td></tr>
 <tr><td>I8 Basic brightness enable [1 bit]</td><td>1</td><td>0 switches off the basic brightness of both sides. Motion still switches.</td></tr>
 <tr><td>I9 Side 1 run-on time [s number]</td><td>180</td><td>Starts at the end of motion; new motion restarts it.</td></tr>
-<tr><td>I10 Side 1 lock automatic [1 bit]</td><td>0</td><td>1 = automatic off; light switched on by the automatic goes off. Manual light stays.</td></tr>
+<tr><td>I10 Side 1 lock automatic [1 bit]</td><td>0</td><td>1 = like mode LOCK for the side and all its cameras (side 3: lock of side 1): state frozen, neither ON nor OFF is sent.</td></tr>
 <tr><td>I11 Side 1 light status/feedback [1 bit]</td><td>0</td><td>Status object of the actuator channel, not the switching object. Needed for manual mode.</td></tr>
 <tr><td>I12 Side 1 dim value on motion [% number]</td><td>100</td><td>Value at the dim output on motion.</td></tr>
 <tr><td>I13 Side 1 basic brightness when dark, 0=off [% number]</td><td>0</td><td>Value when dark without motion. 0 = no basic brightness.</td></tr>
 <tr><td>I14 Side 2 run-on time [s number]</td><td>180</td><td>Starts at the end of motion; new motion restarts it.</td></tr>
-<tr><td>I15 Side 2 lock automatic [1 bit]</td><td>0</td><td>1 = automatic off; light switched on by the automatic goes off. Manual light stays.</td></tr>
+<tr><td>I15 Side 2 lock automatic [1 bit]</td><td>0</td><td>1 = like mode LOCK for the side and all its cameras (side 3: lock of side 1): state frozen, neither ON nor OFF is sent.</td></tr>
 <tr><td>I16 Side 2 light status/feedback [1 bit]</td><td>0</td><td>Status object of the actuator channel, not the switching object. Needed for manual mode.</td></tr>
 <tr><td>I17 Side 2 dim value on motion [% number]</td><td>100</td><td>Value at the dim output on motion.</td></tr>
 <tr><td>I18 Side 2 basic brightness when dark, 0=off [% number]</td><td>0</td><td>Value when dark without motion. 0 = no basic brightness.</td></tr>
 <tr><td>I19 Camera 1 identifier [text]</td><td></td><td>Exactly the middle part of the telegram. Empty = unused.</td></tr>
-<tr><td>I20 Camera 1 side 1, 2, 3=both [number]</td><td>1</td><td>Which side the camera switches. 3 = both.</td></tr>
+<tr><td>I20 Camera 1 side 1, 2, 3=both [number]</td><td>1</td><td>Which side the camera switches. 3 = both. The camera's own light uses run-on and dim values of this side (3: side 1).</td></tr>
 <tr><td>I21 Camera 2 identifier [text]</td><td></td><td>Exactly the middle part of the telegram. Empty = unused.</td></tr>
-<tr><td>I22 Camera 2 side 1, 2, 3=both [number]</td><td>1</td><td>Which side the camera switches. 3 = both.</td></tr>
+<tr><td>I22 Camera 2 side 1, 2, 3=both [number]</td><td>1</td><td>Which side the camera switches. 3 = both. The camera's own light uses run-on and dim values of this side (3: side 1).</td></tr>
 <tr><td>I23 Camera 3 identifier [text]</td><td></td><td>Exactly the middle part of the telegram. Empty = unused.</td></tr>
-<tr><td>I24 Camera 3 side 1, 2, 3=both [number]</td><td>1</td><td>Which side the camera switches. 3 = both.</td></tr>
+<tr><td>I24 Camera 3 side 1, 2, 3=both [number]</td><td>1</td><td>Which side the camera switches. 3 = both. The camera's own light uses run-on and dim values of this side (3: side 1).</td></tr>
 <tr><td>I25 Camera 4 identifier [text]</td><td></td><td>Exactly the middle part of the telegram. Empty = unused.</td></tr>
-<tr><td>I26 Camera 4 side 1, 2, 3=both [number]</td><td>1</td><td>Which side the camera switches. 3 = both.</td></tr>
+<tr><td>I26 Camera 4 side 1, 2, 3=both [number]</td><td>1</td><td>Which side the camera switches. 3 = both. The camera's own light uses run-on and dim values of this side (3: side 1).</td></tr>
 <tr><td>I27 Camera 5 identifier [text]</td><td></td><td>Exactly the middle part of the telegram. Empty = unused.</td></tr>
-<tr><td>I28 Camera 5 side 1, 2, 3=both [number]</td><td>1</td><td>Which side the camera switches. 3 = both.</td></tr>
+<tr><td>I28 Camera 5 side 1, 2, 3=both [number]</td><td>1</td><td>Which side the camera switches. 3 = both. The camera's own light uses run-on and dim values of this side (3: side 1).</td></tr>
 <tr><td>I29 Camera 6 identifier [text]</td><td></td><td>Exactly the middle part of the telegram. Empty = unused.</td></tr>
-<tr><td>I30 Camera 6 side 1, 2, 3=both [number]</td><td>1</td><td>Which side the camera switches. 3 = both.</td></tr>
+<tr><td>I30 Camera 6 side 1, 2, 3=both [number]</td><td>1</td><td>Which side the camera switches. 3 = both. The camera's own light uses run-on and dim values of this side (3: side 1).</td></tr>
 <tr><td>I31 Camera 7 identifier [text]</td><td></td><td>Exactly the middle part of the telegram. Empty = unused.</td></tr>
-<tr><td>I32 Camera 7 side 1, 2, 3=both [number]</td><td>1</td><td>Which side the camera switches. 3 = both.</td></tr>
+<tr><td>I32 Camera 7 side 1, 2, 3=both [number]</td><td>1</td><td>Which side the camera switches. 3 = both. The camera's own light uses run-on and dim values of this side (3: side 1).</td></tr>
 <tr><td>I33 Camera 8 identifier [text]</td><td></td><td>Exactly the middle part of the telegram. Empty = unused.</td></tr>
-<tr><td>I34 Camera 8 side 1, 2, 3=both [number]</td><td>1</td><td>Which side the camera switches. 3 = both.</td></tr>
+<tr><td>I34 Camera 8 side 1, 2, 3=both [number]</td><td>1</td><td>Which side the camera switches. 3 = both. The camera's own light uses run-on and dim values of this side (3: side 1).</td></tr>
+<tr><td>I35 Fallback time ON/OFF to AUTO, 0=never [h number]</td><td>12</td><td>ON and OFF return to AUTO after this time. Decimals allowed. LOCK does not return.</td></tr>
+<tr><td>I36 Camera 1 mode 0=AUTO 1=ON 2=OFF 3=LOCK [number]</td><td>0</td><td>From the QC scene. The camera's feedback may use the same object. Other values are ignored.</td></tr>
+<tr><td>I37 Camera 2 mode 0=AUTO 1=ON 2=OFF 3=LOCK [number]</td><td>0</td><td>From the QC scene. The camera's feedback may use the same object. Other values are ignored.</td></tr>
+<tr><td>I38 Camera 3 mode 0=AUTO 1=ON 2=OFF 3=LOCK [number]</td><td>0</td><td>From the QC scene. The camera's feedback may use the same object. Other values are ignored.</td></tr>
+<tr><td>I39 Camera 4 mode 0=AUTO 1=ON 2=OFF 3=LOCK [number]</td><td>0</td><td>From the QC scene. The camera's feedback may use the same object. Other values are ignored.</td></tr>
+<tr><td>I40 Camera 5 mode 0=AUTO 1=ON 2=OFF 3=LOCK [number]</td><td>0</td><td>From the QC scene. The camera's feedback may use the same object. Other values are ignored.</td></tr>
+<tr><td>I41 Camera 6 mode 0=AUTO 1=ON 2=OFF 3=LOCK [number]</td><td>0</td><td>From the QC scene. The camera's feedback may use the same object. Other values are ignored.</td></tr>
+<tr><td>I42 Camera 7 mode 0=AUTO 1=ON 2=OFF 3=LOCK [number]</td><td>0</td><td>From the QC scene. The camera's feedback may use the same object. Other values are ignored.</td></tr>
+<tr><td>I43 Camera 8 mode 0=AUTO 1=ON 2=OFF 3=LOCK [number]</td><td>0</td><td>From the QC scene. The camera's feedback may use the same object. Other values are ignored.</td></tr>
+<tr><td>I44 Camera 1 light status/feedback [1 bit]</td><td>0</td><td>Status object of the actuator channel, not the switching object. Needed for manual mode.</td></tr>
+<tr><td>I45 Camera 2 light status/feedback [1 bit]</td><td>0</td><td>Status object of the actuator channel, not the switching object. Needed for manual mode.</td></tr>
+<tr><td>I46 Camera 3 light status/feedback [1 bit]</td><td>0</td><td>Status object of the actuator channel, not the switching object. Needed for manual mode.</td></tr>
+<tr><td>I47 Camera 4 light status/feedback [1 bit]</td><td>0</td><td>Status object of the actuator channel, not the switching object. Needed for manual mode.</td></tr>
+<tr><td>I48 Camera 5 light status/feedback [1 bit]</td><td>0</td><td>Status object of the actuator channel, not the switching object. Needed for manual mode.</td></tr>
+<tr><td>I49 Camera 6 light status/feedback [1 bit]</td><td>0</td><td>Status object of the actuator channel, not the switching object. Needed for manual mode.</td></tr>
+<tr><td>I50 Camera 7 light status/feedback [1 bit]</td><td>0</td><td>Status object of the actuator channel, not the switching object. Needed for manual mode.</td></tr>
+<tr><td>I51 Camera 8 light status/feedback [1 bit]</td><td>0</td><td>Status object of the actuator channel, not the switching object. Needed for manual mode.</td></tr>
+<tr><td>I52 Brightness 2, -1=no sensor [lux number]</td><td>-1</td><td>Further sensor, like brightness 1.</td></tr>
+<tr><td>I53 Brightness 3, -1=no sensor [lux number]</td><td>-1</td><td>Further sensor, like brightness 1.</td></tr>
+<tr><td>I54 Brightness sensor failed without telegram after, 0=never [min number]</td><td>120</td><td>A sensor without a telegram for this time is ignored until it sends again. If all are silent it counts as dark. Let sensors send cyclically, otherwise use 0. Fixed test values expire as well.</td></tr>
 </table><h2>Outputs</h2><table><tr><th>Output</th><th>Note</th></tr>
 <tr><td>O1 Side 1 light [1 bit]</td><td>1 while the dim value is above 0 (also for basic brightness).</td></tr>
 <tr><td>O2 Side 2 light [1 bit]</td><td>1 while the dim value is above 0 (also for basic brightness).</td></tr>
@@ -58,4 +79,29 @@
 <tr><td>O17 Side 2 manual mode [1 bit]</td><td>1 = switched on manually, automatic waits for status 0.</td></tr>
 <tr><td>O18 Status [text]</td><td>Ready/port, cameras, dark/bright, state per side (German).</td></tr>
 <tr><td>O19 Last telegram [text]</td><td>Time, sender, identifier – also unknown and invalid ones. Useful for commissioning.</td></tr>
-</table><h2>Versions</h2><ul><li><b>1.0</b> – first version</li></ul></body></html>
+<tr><td>O20 Camera 1 light [1 bit]</td><td>1 while the dim value is above 0 (also for basic brightness).</td></tr>
+<tr><td>O21 Camera 2 light [1 bit]</td><td>1 while the dim value is above 0 (also for basic brightness).</td></tr>
+<tr><td>O22 Camera 3 light [1 bit]</td><td>1 while the dim value is above 0 (also for basic brightness).</td></tr>
+<tr><td>O23 Camera 4 light [1 bit]</td><td>1 while the dim value is above 0 (also for basic brightness).</td></tr>
+<tr><td>O24 Camera 5 light [1 bit]</td><td>1 while the dim value is above 0 (also for basic brightness).</td></tr>
+<tr><td>O25 Camera 6 light [1 bit]</td><td>1 while the dim value is above 0 (also for basic brightness).</td></tr>
+<tr><td>O26 Camera 7 light [1 bit]</td><td>1 while the dim value is above 0 (also for basic brightness).</td></tr>
+<tr><td>O27 Camera 8 light [1 bit]</td><td>1 while the dim value is above 0 (also for basic brightness).</td></tr>
+<tr><td>O28 Camera 1 dim value [1 byte %]</td><td>0–100 %. For dimmable channels instead of the 1 bit output.</td></tr>
+<tr><td>O29 Camera 2 dim value [1 byte %]</td><td>0–100 %. For dimmable channels instead of the 1 bit output.</td></tr>
+<tr><td>O30 Camera 3 dim value [1 byte %]</td><td>0–100 %. For dimmable channels instead of the 1 bit output.</td></tr>
+<tr><td>O31 Camera 4 dim value [1 byte %]</td><td>0–100 %. For dimmable channels instead of the 1 bit output.</td></tr>
+<tr><td>O32 Camera 5 dim value [1 byte %]</td><td>0–100 %. For dimmable channels instead of the 1 bit output.</td></tr>
+<tr><td>O33 Camera 6 dim value [1 byte %]</td><td>0–100 %. For dimmable channels instead of the 1 bit output.</td></tr>
+<tr><td>O34 Camera 7 dim value [1 byte %]</td><td>0–100 %. For dimmable channels instead of the 1 bit output.</td></tr>
+<tr><td>O35 Camera 8 dim value [1 byte %]</td><td>0–100 %. For dimmable channels instead of the 1 bit output.</td></tr>
+<tr><td>O36 Camera 1 mode feedback 0/1/2/3 [number]</td><td>Selected mode; 0 again after the fallback. Also sent at HS start.</td></tr>
+<tr><td>O37 Camera 2 mode feedback 0/1/2/3 [number]</td><td>Selected mode; 0 again after the fallback. Also sent at HS start.</td></tr>
+<tr><td>O38 Camera 3 mode feedback 0/1/2/3 [number]</td><td>Selected mode; 0 again after the fallback. Also sent at HS start.</td></tr>
+<tr><td>O39 Camera 4 mode feedback 0/1/2/3 [number]</td><td>Selected mode; 0 again after the fallback. Also sent at HS start.</td></tr>
+<tr><td>O40 Camera 5 mode feedback 0/1/2/3 [number]</td><td>Selected mode; 0 again after the fallback. Also sent at HS start.</td></tr>
+<tr><td>O41 Camera 6 mode feedback 0/1/2/3 [number]</td><td>Selected mode; 0 again after the fallback. Also sent at HS start.</td></tr>
+<tr><td>O42 Camera 7 mode feedback 0/1/2/3 [number]</td><td>Selected mode; 0 again after the fallback. Also sent at HS start.</td></tr>
+<tr><td>O43 Camera 8 mode feedback 0/1/2/3 [number]</td><td>Selected mode; 0 again after the fallback. Also sent at HS start.</td></tr>
+<tr><td>O44 Brightness used, -1=no sensor [lux number]</td><td>Highest valid value currently in use.</td></tr>
+</table><h2>Versions</h2><ul><li><b>1.1</b> – mode AUTO/ON/OFF/LOCK per camera with fallback to AUTO and feedback, separate light per camera and three brightness sensors with maximum and failure time (I35–I54, O20–O44 new). Changed: the side lock now freezes the state, it used to switch automatic light off.</li><li><b>1.0</b> – first version</li></ul></body></html>

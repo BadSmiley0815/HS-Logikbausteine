@@ -14,7 +14,7 @@ Wird bei jeder Änderung an einem Baustein fortgeschrieben.
 | [14783](#14783-kamera-proxy) | Kamera-Proxy | 0.6 |
 | [14784](#14784-meldungsspeicher) | Meldungsspeicher | 1.1 |
 | [14785](#14785-bewässerung-5-kreise-kaskadierbar) | Bewässerung 5 Kreise (kaskadierbar) | 1.1 |
-| [14786](#14786-kamera-bewegung-licht-tcp) | Kamera-Bewegung Licht (TCP) | 1.0 |
+| [14786](#14786-kamera-bewegung-licht-tcp) | Kamera-Bewegung Licht (TCP) | 1.1 |
 
 ---
 
@@ -85,4 +85,5 @@ Wird bei jeder Änderung an einem Baustein fortgeschrieben.
 - **1.0** (2026-11-12) – erste Version: 5 Kreise je Baustein, Kaskade Master/Folge über Text-iKOs, Endzeit statt Startzeit (Lauf 1, Lauf 2 = +12 h für Kreise mit Zyklus 2), Laufzeit 0 = überspringen, Wetterfaktor, Parallel je Kreis + max. gleichzeitig, Pause/Überlappung, Regensperre je Kreis mit Einschaltverzögerung/Nachwirkzeit, Frostsperre, Watchdog, Netzteil 24 V (3 Modi), Pumpe mit Verzögerung/Druckentlastung, Nachspeisung mit Schwimmer min/max, Trockenlaufschutz.
 
 ## 14786 Kamera-Bewegung Licht (TCP)
+- **1.1** (2026-12-17) – Modus je Kamera: AUTO, EIN, AUS, SPERRE (E36–E43) mit Rückmeldung (A36–A43); EIN und AUS fallen nach einstellbarer Zeit (E35, Vorgabe 12 h) auf AUTO zurück, Modus und Restzeit überstehen den HS-Neustart. Eigenes Licht und eigener Dimmwert je Kamera (A20–A35) mit Lichtstatus (E44–E51). Bis zu drei Helligkeitssensoren (E5, E52, E53), es zählt der höchste gültige Wert (A44); ein Sensor ohne Telegramm wird nach E54 (Vorgabe 120 min) ignoriert. Geändert: Die Sperre je Seite friert den Zustand ein, bisher schaltete sie Automatik-Licht aus. Mit simulierten Kameras geprüft, am HomeServer noch nicht.
 - **1.0** (2026-12-17) – erste Version: bis zu 8 Kameras melden Bewegung als Text per TCP (Port 8096, `<Objekt>;<Kennung>;1`), zwei Seiten mit Nachlauf, Sperre und Handbetrieb über Status-Eingang, Helligkeit mit Hysterese, Dimmwert und Grundhelligkeit. Mit simulierten Kameras geprüft, am HomeServer noch nicht.

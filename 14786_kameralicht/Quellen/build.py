@@ -26,7 +26,7 @@ VERSION = M.BLOCK_VERSION
 
 # Umlaute fuer die deutschen Labels (Code bewusst ASCII). Wortliste statt
 # Ersetzungsregel, damit z. B. "dauerhaft" nicht zu "daürhaft" wird.
-WORDS = {"Rueckmeldung": "Rückmeldung"}
+WORDS = {"Rueckmeldung": "Rückmeldung", "Rueckfallzeit": "Rückfallzeit"}
 
 
 def de(t):

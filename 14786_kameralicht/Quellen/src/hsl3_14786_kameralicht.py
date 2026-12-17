@@ -6,8 +6,10 @@
 # TCP direkt an den Baustein:  <Objekt>;<Kennung>;1   z. B.  CAM;einfahrt;1
 #   - bis zu 8 Kameras, jede Seite 1, Seite 2 oder beiden zugeordnet
 #   - keine Aus-Meldung noetig: aktiv, solange Telegramme kommen (Timeout)
-#   - Licht je Seite: EIN bei Bewegung UND dunkel, AUS nach Nachlaufzeit
-#   - Helligkeit mit Schwelle + Hysterese, Sperre je Seite
+#   - Licht je Seite und je Kamera: EIN bei Bewegung UND dunkel, AUS nach Nachlauf
+#   - Modus je Kamera: 0 AUTO, 1 EIN, 2 AUS, 3 SPERRE (Zustand einfrieren);
+#     EIN und AUS fallen nach einstellbarer Zeit auf AUTO zurueck
+#   - Helligkeit (Maximum aus bis zu 3 Sensoren) mit Schwelle + Hysterese, Sperre je Seite
 #   - Handbetrieb ueber Status-Eingang: Automatik schaltet Handlicht nicht aus
 #   - Dimmwerte: Bewegung und (optional) Grundhelligkeit
 # Code bewusst ASCII; Umlaute nur in den Labels (build.py).
@@ -20,7 +22,7 @@ import threading
 import time
 
 BLOCK_ID = 14786
-BLOCK_VERSION = "1.0"
+BLOCK_VERSION = "1.1"
 CAMS = 8
 DEF_PORT = 8096
 DEF_PREFIX = "CAM"
@@ -29,6 +31,8 @@ RESUME = 60.0        # s nach HS-Start: Automatik-Licht von vorher uebernehmen
 MAX_CONN = 32
 IDLE_CLOSE = 300.0   # s ohne Daten -> Verbindung schliessen
 RETRY = 30.0         # s bis zum naechsten Versuch bei belegtem Port
+AUTO, EIN, AUS, SPERRE = 0, 1, 2, 3
+MODE_NAMES = {EIN: "EIN", AUS: "AUS", SPERRE: "SPERRE"}
 
 # (identifier, Init, Label DE (ASCII, build.py setzt Umlaute), Label EN)
 GENERAL_INPUTS = [
@@ -36,7 +40,7 @@ GENERAL_INPUTS = [
     ("prefix", DEF_PREFIX, "E2 Objekt-Kennung im Telegramm [Text]", "I2 Site prefix in telegram [text]"),
     ("ips", "", "E3 Erlaubte Absender-IPs, leer=alle [Text]", "I3 Allowed sender IPs, empty=all [text]"),
     ("timeout", 15, "E4 Bewegung Timeout nach letztem Telegramm [s Zahl]", "I4 Motion timeout after last telegram [s number]"),
-    ("lux", -1, "E5 Helligkeit, -1=ohne Sensor [Lux Zahl]", "I5 Brightness, -1=no sensor [lux number]"),
+    ("lux", -1, "E5 Helligkeit 1, -1=ohne Sensor [Lux Zahl]", "I5 Brightness 1, -1=no sensor [lux number]"),
     ("thr", 20, "E6 Schwelle dunkel [Lux Zahl]", "I6 Dark threshold [lux number]"),
     ("hyst", 10, "E7 Hysterese [Lux Zahl]", "I7 Hysteresis [lux number]"),
     ("base_ok", 1, "E8 Grundhelligkeit Freigabe [1 Bit]", "I8 Basic brightness enable [1 bit]"),
@@ -52,7 +56,20 @@ CAM_INPUTS = [
     ("id", "", "Kennung [Text]", "identifier [text]"),
     ("side", 1, "Seite 1, 2, 3=beide [Zahl]", "side 1, 2, 3=both [number]"),
 ]
-STORES = [("auto1", 0), ("auto2", 0)]     # Licht war von der Automatik eingeschaltet
+# ab E35 angehaengt (1.1), damit E1-E34 gleich bleiben
+FALLBACK_INPUT = ("fallback", 12, "E35 Rueckfallzeit EIN/AUS auf AUTO, 0=nie [h Zahl]", "I35 Fallback time ON/OFF to AUTO, 0=never [h number]")
+CAM_MODE_INPUT = ("mode", 0, "Modus 0=AUTO 1=EIN 2=AUS 3=SPERRE [Zahl]", "mode 0=AUTO 1=ON 2=OFF 3=LOCK [number]")
+CAM_STATE_INPUT = ("state", 0, "Licht Status/Rueckmeldung [1 Bit]", "light status/feedback [1 bit]")
+LUX_INPUTS = [
+    ("lux2", -1, "E52 Helligkeit 2, -1=ohne Sensor [Lux Zahl]", "I52 Brightness 2, -1=no sensor [lux number]"),
+    ("lux3", -1, "E53 Helligkeit 3, -1=ohne Sensor [Lux Zahl]", "I53 Brightness 3, -1=no sensor [lux number]"),
+    ("lux_tmo", 120, "E54 Helligkeit Ausfall ohne Telegramm nach, 0=nie [min Zahl]", "I54 Brightness sensor failed without telegram after, 0=never [min number]"),
+]
+LUX = ("lux", "lux2", "lux3")
+# autoX: Licht war vom Baustein eingeschaltet; start: Uhrzeit (Epoche) der Moduswahl
+STORES = [("auto1", 0), ("auto2", 0)]
+for _c in range(1, CAMS + 1):
+    STORES += [("auto_c%d" % _c, 0), ("mode_c%d" % _c, 0), ("start_c%d" % _c, 0)]
 
 
 def _build_lists():
@@ -65,6 +82,12 @@ def _build_lists():
         for ident, init, lde, len_ in CAM_INPUTS:
             n = len(ins) + 1
             ins.append(("c%d_%s" % (c, ident), init, "E%d Kamera %d %s" % (n, c, lde), "I%d Camera %d %s" % (n, c, len_)))
+    ins.append(FALLBACK_INPUT)
+    for ident, init, lde, len_ in (CAM_MODE_INPUT, CAM_STATE_INPUT):
+        for c in range(1, CAMS + 1):
+            n = len(ins) + 1
+            ins.append(("c%d_%s" % (c, ident), init, "E%d Kamera %d %s" % (n, c, lde), "I%d Camera %d %s" % (n, c, len_)))
+    ins += LUX_INPUTS
     raw = [("s1_light", 0, "Seite 1 Licht [1 Bit]", "Side 1 light [1 bit]"),
            ("s2_light", 0, "Seite 2 Licht [1 Bit]", "Side 2 light [1 bit]"),
            ("s1_val", 0, "Seite 1 Dimmwert [1 Byte %]", "Side 1 dim value [1 byte %]"),
@@ -77,13 +100,18 @@ def _build_lists():
             ("s2_hand", 0, "Seite 2 Handbetrieb [1 Bit]", "Side 2 manual mode [1 bit]"),
             ("status", "", "Status [Text]", "Status [text]"),
             ("last", "", "Letztes Telegramm [Text]", "Last telegram [text]")]
+    for ident, lde, len_ in (("light", "Licht [1 Bit]", "light [1 bit]"), ("val", "Dimmwert [1 Byte %]", "dim value [1 byte %]"),
+                             ("fb", "Modus-Rueckmeldung 0/1/2/3 [Zahl]", "mode feedback 0/1/2/3 [number]")):
+        raw += [("c%d_%s" % (c, ident), 0, "Kamera %d %s" % (c, lde), "Camera %d %s" % (c, len_)) for c in range(1, CAMS + 1)]
+    raw.append(("lux_used", -1, "Helligkeit verwendet, -1=kein Sensor [Lux Zahl]", "Brightness used, -1=no sensor [lux number]"))
     outs = [(i, v, "A%d %s" % (n + 1, d), "O%d %s" % (n + 1, e)) for n, (i, v, d, e) in enumerate(raw)]
     return ins, outs
 
 
 INPUTS, OUTPUTS = _build_lists()
 TEXT_OUTPUTS = ("status", "last")
-LIGHT_OUTPUTS = ("s1_light", "s2_light", "s1_val", "s2_val")
+CHANNELS = ["s1", "s2"] + ["c%d" % c for c in range(1, CAMS + 1)]
+LIGHT_OUTPUTS = tuple("%s_%s" % (k, x) for k in CHANNELS for x in ("light", "val"))
 
 
 # ------------------------------------------------------------------ Helfer
@@ -143,16 +171,21 @@ class Parser(object):
 
 
 # ------------------------------------------------------------------ Logik
-class Side(object):
+class Channel(object):
+    """Ein Lichtkanal: Seite 1/2 oder eine Kamera."""
+
     def __init__(self):
-        self.on = False          # Automatik hat das Licht eingeschaltet
+        self.on = False          # der Baustein hat das Licht eingeschaltet
         self.until = None        # Ende Nachlauf
         self.cmd = None          # Zeit des letzten eigenen Schaltwechsels
         self.seen = False        # Status 1 seit eigenem EIN gesehen
         self.hand = False        # von Hand eingeschaltet
         self.block = False       # von Hand ausgeschaltet: bis Bewegungsende nichts
         self.base_block = False  # ... und keine Grundhelligkeit bis zum naechsten Dunkelwerden
-        self.resume = False      # Licht war vor dem HS-Start von der Automatik an
+        self.resume = False      # Licht war vor dem HS-Start vom Baustein eingeschaltet
+        self.resume_t = None     # Beginn der Uebernahmefrist
+        self.mode = None         # zuletzt wirksamer Modus
+        self.force = False       # Ausgaenge einmal senden, auch wenn unveraendert
         self.val = 0
 
 
@@ -163,8 +196,11 @@ class Engine(object):
         self.p = {i[0]: i[1] for i in INPUTS}
         self.cam_last = {}       # Kennung -> Zeit des letzten Telegramms
         self.dark = None
-        self.sides = {1: Side(), 2: Side()}
-        self.t0 = None
+        self.lux_t = {}          # Sensor -> Zeit des letzten Telegramms
+        self.lux_used = -1.0
+        self.ch = {k: Channel() for k in CHANNELS}
+        self.mode = {c: AUTO for c in range(1, CAMS + 1)}
+        self.start = {c: 0.0 for c in range(1, CAMS + 1)}     # Zeit der Moduswahl
 
     def set_inputs(self, vals):
         self.p.update(vals)
@@ -187,24 +223,67 @@ class Engine(object):
             self.cam_last.pop(ident, None)     # ;0 = sofort beendet (optional)
         return True
 
-    def _update_dark(self):
-        lux, thr, hyst = _f(self.p["lux"], -1), _f(self.p["thr"], 20), max(0.0, _f(self.p["hyst"], 10))
+    def set_mode(self, c, val, now):
+        """Moduswahl. Gleicher Modus noch einmal: keine Wirkung, die Rueckfallzeit
+        laeuft weiter (die Rueckmeldung darf auf demselben KO liegen)."""
+        m = int(round(_f(val, -1)))
+        if m not in (AUTO, EIN, AUS, SPERRE) or m == self.mode[c]:
+            return False
+        self.mode[c], self.start[c] = m, now
+        return True
+
+    def _fallback(self, now):
+        sec = _f(self.p["fallback"], 12) * 3600.0
+        for c, m in self.mode.items():
+            if m in (EIN, AUS) and sec > 0 and now - self.start[c] >= sec:
+                self.mode[c] = AUTO
+
+    def _lux(self, now):
+        """Hoechster gueltiger Wert; -1 = kein Sensor vorhanden oder alle ausgefallen."""
+        tmo, best = _f(self.p["lux_tmo"], 120) * 60.0, -1.0
+        for k in LUX:
+            t = self.lux_t.get(k)
+            if tmo > 0 and t is not None and now - t >= tmo:
+                continue
+            best = max(best, _f(self.p[k], -1))
+        return best
+
+    def _update_dark(self, now):
+        self.lux_used = self._lux(now)
+        lux, thr, hyst = self.lux_used, _f(self.p["thr"], 20), max(0.0, _f(self.p["hyst"], 10))
         if lux < 0 or lux < thr:
             self.dark = True
         elif lux >= thr + hyst or self.dark is None:
             self.dark = False
 
-    def _side(self, n, motion, now):
-        s, p = self.sides[n], lambda k: self.p["s%d_%s" % (n, k)]
-        state, lock = _bit(p("state")), _bit(p("lock"))
+    def _channel(self, key, n, mode, motion, now):
+        """key = Kanal, n = Seite, deren Nachlauf/Dimmwerte gelten."""
+        s, p = self.ch[key], lambda k: self.p["s%d_%s" % (n, k)]
+        old, s.mode = s.mode, mode
+        if mode == SPERRE:                               # einfrieren: nichts aendern, nichts senden
+            return
+        state, run = _bit(self.p[key + "_state"]), max(0.0, _f(p("run"), 180))
+        if old is not None and mode != old and (mode != AUTO or old != SPERRE):
+            # EIN/AUS gewaehlt oder zurueck auf AUTO: sofort neu bewerten und senden
+            s.hand = s.block = s.base_block = s.resume = s.seen = False
+            s.until, s.cmd, s.force = None, now, True
+        if mode != AUTO:
+            want = (_pct(p("dim")) or 100) if mode == EIN else 0
+            s.hand = s.resume = False
+            if (want > 0) != s.on:
+                s.on, s.cmd, s.seen = want > 0, now, False
+            s.val = want
+            return
         settled = s.cmd is None or now - s.cmd >= GRACE
-        # Licht war vor dem Neustart von der Automatik an: uebernehmen statt als Hand werten
+        # Licht war vor dem Neustart vom Baustein an: uebernehmen statt als Hand werten
         if s.resume:
-            if now - self.t0 > RESUME:
+            if s.resume_t is None:
+                s.resume_t = now
+            if now - s.resume_t > RESUME:
                 s.resume = False
             elif state and not s.on:
                 s.resume, s.on, s.seen, s.cmd = False, True, True, now
-                s.until = now + max(0.0, _f(p("run"), 180))
+                s.until = now + run
                 s.val = _pct(p("dim"))
         # Handbetrieb aus dem Status ableiten
         if s.on:
@@ -220,15 +299,15 @@ class Engine(object):
         # Bewegung
         if s.block and not motion:
             s.block = False
-        if motion and self.dark and not (lock or s.hand or s.block):
-            s.until = now + max(0.0, _f(p("run"), 180))
-        if lock or s.hand or (s.until is not None and now >= s.until and not (motion and self.dark)):
+        if motion and self.dark and not (s.hand or s.block):
+            s.until = now + run
+        if s.hand or (s.until is not None and now >= s.until and not (motion and self.dark)):
             s.until = None
         # Grundhelligkeit
         base = _pct(p("base")) if self.dark and _bit(self.p["base_ok"]) else 0
         if not base:
             s.base_block = False
-        if lock or s.hand or s.base_block:
+        if s.hand or s.base_block:
             base = 0
         want = max(base, _pct(p("dim"))) if s.until is not None else base
         if (want > 0) != s.on:
@@ -236,26 +315,38 @@ class Engine(object):
         s.val = want
 
     def tick(self, now):
-        if self.t0 is None:
-            self.t0 = now
-        self._update_dark()
+        self._fallback(now)
+        self._update_dark(now)
         tmo = max(1.0, _f(self.p["timeout"], 15))
-        out, mot = {"c%d_mot" % c: 0 for c in range(1, CAMS + 1)}, {1: False, 2: False}
+        out = {"c%d_%s" % (c, k): 0 for c in range(1, CAMS + 1) for k in ("mot", "light", "val")}
+        mot, trig, modes = {1: False, 2: False}, {1: False, 2: False}, {1: [], 2: []}
+        lock = {n: _bit(self.p["s%d_lock" % n]) for n in (1, 2)}
         for c, ident, side in self.cams():
-            t = self.cam_last.get(ident)
-            if t is not None and now - t < tmo:
-                out["c%d_mot" % c] = 1
-                for n in (1, 2):
-                    if side == n or side == 3:
-                        mot[n] = True
+            t, mode = self.cam_last.get(ident), self.mode[c]
+            m = t is not None and now - t < tmo
+            out["c%d_mot" % c] = int(m)
+            for n in (1, 2):
+                if side == n or side == 3:
+                    mot[n] |= m
+                    trig[n] |= m and mode == AUTO
+                    modes[n].append(mode)
+            n = 2 if side == 2 else 1
+            self._channel("c%d" % c, n, SPERRE if lock[n] else mode, m, now)
+            out["c%d_light" % c], out["c%d_val" % c] = int(self.ch["c%d" % c].on), self.ch["c%d" % c].val
         for n in (1, 2):
-            self._side(n, mot[n], now)
-            s = self.sides[n]
+            ms = modes[n]
+            # Seite: EIN, sobald eine Kamera EIN ist; sonst zaehlen nur Kameras auf AUTO
+            mode = (SPERRE if lock[n] else EIN if EIN in ms else AUTO if AUTO in ms or not ms
+                    else SPERRE if AUS not in ms else AUS)
+            self._channel("s%d" % n, n, mode, trig[n], now)
+            s = self.ch["s%d" % n]
             out["s%d_mot" % n] = int(mot[n])
             out["s%d_light" % n] = int(s.on)
             out["s%d_val" % n] = s.val
             out["s%d_hand" % n] = int(s.hand)
-        out["dark"] = int(bool(self.dark))
+        for c in range(1, CAMS + 1):
+            out["c%d_fb" % c] = self.mode[c]
+        out["dark"], out["lux_used"] = int(bool(self.dark)), self.lux_used
         return out
 
 
@@ -365,16 +456,39 @@ class LogicModule:
 
     def on_init(self, inputs, store):
         self.debug.set("Baustein", "%d v%s" % (BLOCK_ID, BLOCK_VERSION))
-        for n in (1, 2):
-            self.stored[n] = int(_bit(store.value("auto%d" % n)))
-            self.eng.sides[n].resume = bool(self.stored[n])
+        now, wall = time.monotonic(), time.time()
+        for key in CHANNELS:
+            name = self._auto_store(key)
+            self.stored[name] = int(_bit(store.value(name)))
+            self.eng.ch[key].resume = bool(self.stored[name])
+        # Modus aus dem Speicher, nicht vom Eingang: sonst kaeme ein laengst
+        # abgelaufener Modus aus einem remanenten KO zurueck
+        for c in range(1, CAMS + 1):
+            m = int(_f(store.value("mode_c%d" % c), 0))
+            m = m if m in MODE_NAMES else AUTO
+            start = _f(store.value("start_c%d" % c), 0)
+            self.stored["mode_c%d" % c] = self.eng.mode[c] = m
+            self.eng.start[c] = now - max(0.0, wall - start)     # Uhr steht noch falsch: volle Zeit
+        self.eng.lux_t = {k: now for k in LUX}
         self._read(inputs)
         self._run()
         self.fw.set_timer("tick", 1)
 
     def on_calc(self, inputs):
         self._read(inputs)
+        now = time.monotonic()
+        for k in LUX:
+            if inputs.changed(k):
+                self.eng.lux_t[k] = now
+        for c in range(1, CAMS + 1):
+            k = "c%d_mode" % c
+            if inputs.changed(k):
+                self.eng.set_mode(c, inputs.value(k), now)
         self._run()
+
+    @staticmethod
+    def _auto_store(key):
+        return "auto" + key[1] if key[0] == "s" else "auto_" + key
 
     def on_timer(self, timer):
         try:
@@ -445,6 +559,7 @@ class LogicModule:
         for s in (1, 2):
             t.append("S%d %s" % (s, "Hand" if out["s%d_hand" % s] else "gesperrt" if _bit(self.eng.p["s%d_lock" % s])
                                  else "an" if out["s%d_light" % s] else "aus"))
+        t += ["K%d %s" % (c, MODE_NAMES[self.eng.mode[c]]) for c, _i, _s in self.eng.cams() if self.eng.mode[c]]
         return ", ".join(t)
 
     def _run(self):
@@ -454,16 +569,28 @@ class LogicModule:
         except Exception as e:      # nie den HS-Logikthread abwuergen
             self.debug.log("Fehler: %r" % (e,))
             return
+        force = set()
+        for key in CHANNELS:
+            s = self.eng.ch[key]
+            if s.force:
+                force.update((key + "_light", key + "_val"))
+                s.force = False
         for ident, _i, _d, _e in OUTPUTS:
             v = out[ident]
-            v = _text(v).encode("ascii", "replace")[:120] if ident in TEXT_OUTPUTS else float(v)
-            if self.sent.get(ident) != v:
+            v = _text(v).encode("ascii", "replace")[:200] if ident in TEXT_OUTPUTS else float(v)
+            if self.sent.get(ident) != v or ident in force:
                 self.sent[ident] = v
                 self.fw.set_output(ident, v)
-        for n in (1, 2):
-            s = self.eng.sides[n]
+        for key in CHANNELS:
+            s, name = self.eng.ch[key], self._auto_store(key)
             a = int(s.on or s.resume)
-            if a != self.stored[n]:
-                self.stored[n] = a
-                self.fw.set_store("auto%d" % n, a)
+            if a != self.stored[name]:
+                self.stored[name] = a
+                self.fw.set_store(name, a)
+        for c in range(1, CAMS + 1):
+            m, name = self.eng.mode[c], "mode_c%d" % c
+            if m != self.stored[name]:
+                self.stored[name] = m
+                self.fw.set_store(name, m)
+                self.fw.set_store("start_c%d" % c, time.time())
         self.debug.set("Status", out["status"])
