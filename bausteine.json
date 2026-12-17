@@ -213,7 +213,7 @@
   {
    "id": 14786,
    "name": "Kamera-Bewegung Licht (TCP)",
-   "version": "1.1",
+   "version": "1.2",
    "art": "HSL3",
    "kategorie": "Beleuchtung",
    "port": "8096 TCP direkt",

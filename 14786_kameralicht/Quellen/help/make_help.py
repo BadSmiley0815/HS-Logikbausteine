@@ -86,7 +86,7 @@ T = {
             ("Modus je Kamera", [
                 "<b>0 AUTO:</b> Helligkeit und Bewegung schalten. <b>1 EIN:</b> dauerhaft an mit dem Dimmwert „Bewegung“. <b>2 AUS:</b> dauerhaft aus. "
                 "<b>3 SPERRE:</b> der aktuelle Zustand bleibt, es wird weder EIN noch AUS gesendet. Die Bewegung wird immer gemeldet.",
-                "EIN und AUS fallen nach E35 auf AUTO zurück, SPERRE nicht. Derselbe Modus noch einmal gewählt startet die Zeit nicht neu.",
+                "EIN und AUS fallen nach E12 auf AUTO zurück, SPERRE nicht. Derselbe Modus noch einmal gewählt startet die Zeit nicht neu.",
                 "Beim Wechsel auf AUTO wird das Licht sofort nach Helligkeit und Bewegung neu bewertet, ein Handbetrieb ist damit beendet.",
                 "<b>Gemeinsames Seitenlicht:</b> an, sobald eine Kamera der Seite auf EIN steht; sonst lösen nur Kameras auf AUTO aus. Stehen alle auf AUS, ist es aus.",
                 "<b>HS-Neustart:</b> Modus und Restzeit bleiben erhalten; ist die Zeit inzwischen abgelaufen, gilt AUTO.",
@@ -105,9 +105,10 @@ T = {
                 "Regel: Bedingung = Szenario der AXIS Object Analytics, Aktion = Benachrichtigung über TCP senden, solange die Regel aktiv ist, alle 5 s; Nachricht = Telegramm.",
             ]),
         ],
-        warn="Stand 1.1: mit simulierten Kameras geprüft, noch nicht an einem echten HomeServer. Zuerst prüfen, ob der Port von den Kameras aus erreichbar ist (Ausgang „Letztes Telegramm“).",
+        warn="Stand 1.2: mit simulierten Kameras geprüft, noch nicht an einem echten HomeServer. Zuerst prüfen, ob der Port von den Kameras aus erreichbar ist (Ausgang „Letztes Telegramm“).",
         th_in=("Eingang", "Start", "Hinweis"), th_out=("Ausgang", "Hinweis"), h_in="Eingänge", h_out="Ausgänge", h_ver="Versionen",
-        versions=[("1.1", "Modus AUTO/EIN/AUS/SPERRE je Kamera mit Rückfall auf AUTO und Rückmeldung, eigenes Licht je Kamera und drei Helligkeitssensoren mit Maximum und Ausfallzeit (E35–E54, A20–A44 neu, E1–E34 und A1–A19 gleiche Nummern). Geändert: Sperre je Seite friert den Zustand ein, bisher schaltete sie Automatik-Licht aus."),
+        versions=[("1.2", "Ein- und Ausgänge gruppiert: zentral, Seite 1, Seite 2, dann je Kamera ein Block. Nummern geändert: Baustein im Logikblatt löschen, neu einsetzen und neu verbinden. Funktion wie 1.1."),
+                  ("1.1", "Modus AUTO/EIN/AUS/SPERRE je Kamera mit Rückfall auf AUTO und Rückmeldung, eigenes Licht je Kamera und drei Helligkeitssensoren mit Maximum und Ausfallzeit. Geändert: Sperre je Seite friert den Zustand ein, bisher schaltete sie Automatik-Licht aus."),
                   ("1.0", "erste Version")]),
     "en": dict(
         title="Camera motion light (TCP)",
@@ -122,7 +123,7 @@ T = {
             ("Mode per camera", [
                 "<b>0 AUTO:</b> brightness and motion. <b>1 ON:</b> permanently on with the motion dim value. <b>2 OFF:</b> permanently off. "
                 "<b>3 LOCK:</b> the current state stays, neither ON nor OFF is sent. Motion is always reported.",
-                "ON and OFF return to AUTO after I35, LOCK does not. Selecting the same mode again does not restart the time.",
+                "ON and OFF return to AUTO after I12, LOCK does not. Selecting the same mode again does not restart the time.",
                 "On return to AUTO the light is re-evaluated at once; manual mode ends.",
                 "<b>Shared side light:</b> on as soon as one camera of the side is ON; otherwise only cameras in AUTO trigger it. Off if all are OFF.",
                 "<b>HS restart:</b> mode and remaining time are kept; if the time has elapsed meanwhile, AUTO applies.",
@@ -140,9 +141,10 @@ T = {
                 "Rule: condition = AXIS Object Analytics scenario, action = send notification through TCP while the rule is active, every 5 s; message = telegram.",
             ]),
         ],
-        warn="Version 1.1: tested with simulated cameras, not yet on a real HomeServer. First check that the cameras can reach the port (output “Last telegram”).",
+        warn="Version 1.2: tested with simulated cameras, not yet on a real HomeServer. First check that the cameras can reach the port (output “Last telegram”).",
         th_in=("Input", "Init", "Note"), th_out=("Output", "Note"), h_in="Inputs", h_out="Outputs", h_ver="Versions",
-        versions=[("1.1", "mode AUTO/ON/OFF/LOCK per camera with fallback to AUTO and feedback, separate light per camera and three brightness sensors with maximum and failure time (I35–I54, O20–O44 new). Changed: the side lock now freezes the state, it used to switch automatic light off."),
+        versions=[("1.2", "inputs and outputs grouped: general, side 1, side 2, then one group per camera. Numbers changed: delete the block on the logic sheet, insert it again and reconnect. Function as 1.1."),
+                  ("1.1", "mode AUTO/ON/OFF/LOCK per camera with fallback to AUTO and feedback, separate light per camera and three brightness sensors with maximum and failure time. Changed: the side lock now freezes the state, it used to switch automatic light off."),
                   ("1.0", "first version")]),
 }
 

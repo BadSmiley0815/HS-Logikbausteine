@@ -415,8 +415,12 @@ check("Neustart in SPERRE: bleibt, sendet nichts", f2.out["c1_fb"] == 3.0 and no
 m2.srv.stop()
 
 labels = [i[2].split()[0] for i in M.INPUTS] + [i[2].split()[0] for i in M.OUTPUTS]
-check("Nummern fortlaufend, E34/E35 an alter/neuer Stelle", labels == ["E%d" % (i + 1) for i in range(54)] + ["A%d" % (i + 1) for i in range(44)]
-      and M.INPUTS[33][0] == "c8_side" and M.INPUTS[34][0] == "fallback" and M.OUTPUTS[18][0] == "last")
+check("Nummern fortlaufend und gruppiert: zentral, Seiten, Kameras", labels == ["E%d" % (i + 1) for i in range(54)] + ["A%d" % (i + 1) for i in range(44)]
+      and [i[0] for i in M.INPUTS[10:24]] == ["base_ok", "fallback", "s1_run", "s1_lock", "s1_state", "s1_dim", "s1_base",
+                                              "s2_run", "s2_lock", "s2_state", "s2_dim", "s2_base", "c1_id", "c1_side"]
+      and [i[0] for i in M.INPUTS[50:]] == ["c8_id", "c8_side", "c8_mode", "c8_state"]
+      and [o[0] for o in M.OUTPUTS[3:14]] == ["lux_used", "s1_mot", "s1_light", "s1_val", "s1_hand", "s2_mot", "s2_light", "s2_val", "s2_hand", "c1_mot", "c1_light"]
+      and [o[0] for o in M.OUTPUTS[40:]] == ["c8_mot", "c8_light", "c8_val", "c8_fb"])
 check("Datentyp in jeder Bezeichnung", all(i[k].rstrip().endswith("]") for i in M.INPUTS + M.OUTPUTS for k in (2, 3)))
 real = M.Server
 

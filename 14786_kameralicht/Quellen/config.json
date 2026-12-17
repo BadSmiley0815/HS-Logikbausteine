@@ -5,7 +5,7 @@
     "id": "14786",
     "name": "14786 Camera motion light (TCP)",
     "hsl_filename": "14786_kameralicht.hsl",
-    "version": "1.1",
+    "version": "1.2",
     "inputs": [
       {
         "type": "number",
@@ -39,267 +39,267 @@
       },
       {
         "type": "number",
+        "identifier": "lux2",
+        "init_value": -1,
+        "label": "I6 Brightness 2, -1=no sensor [lux number]"
+      },
+      {
+        "type": "number",
+        "identifier": "lux3",
+        "init_value": -1,
+        "label": "I7 Brightness 3, -1=no sensor [lux number]"
+      },
+      {
+        "type": "number",
+        "identifier": "lux_tmo",
+        "init_value": 120,
+        "label": "I8 Brightness sensor failed without telegram after, 0=never [min number]"
+      },
+      {
+        "type": "number",
         "identifier": "thr",
         "init_value": 20,
-        "label": "I6 Dark threshold [lux number]"
+        "label": "I9 Dark threshold [lux number]"
       },
       {
         "type": "number",
         "identifier": "hyst",
         "init_value": 10,
-        "label": "I7 Hysteresis [lux number]"
+        "label": "I10 Hysteresis [lux number]"
       },
       {
         "type": "number",
         "identifier": "base_ok",
         "init_value": 1,
-        "label": "I8 Basic brightness enable [1 bit]"
-      },
-      {
-        "type": "number",
-        "identifier": "s1_run",
-        "init_value": 180,
-        "label": "I9 Side 1 run-on time [s number]"
-      },
-      {
-        "type": "number",
-        "identifier": "s1_lock",
-        "init_value": 0,
-        "label": "I10 Side 1 lock automatic [1 bit]"
-      },
-      {
-        "type": "number",
-        "identifier": "s1_state",
-        "init_value": 0,
-        "label": "I11 Side 1 light status/feedback [1 bit]"
-      },
-      {
-        "type": "number",
-        "identifier": "s1_dim",
-        "init_value": 100,
-        "label": "I12 Side 1 dim value on motion [% number]"
-      },
-      {
-        "type": "number",
-        "identifier": "s1_base",
-        "init_value": 0,
-        "label": "I13 Side 1 basic brightness when dark, 0=off [% number]"
-      },
-      {
-        "type": "number",
-        "identifier": "s2_run",
-        "init_value": 180,
-        "label": "I14 Side 2 run-on time [s number]"
-      },
-      {
-        "type": "number",
-        "identifier": "s2_lock",
-        "init_value": 0,
-        "label": "I15 Side 2 lock automatic [1 bit]"
-      },
-      {
-        "type": "number",
-        "identifier": "s2_state",
-        "init_value": 0,
-        "label": "I16 Side 2 light status/feedback [1 bit]"
-      },
-      {
-        "type": "number",
-        "identifier": "s2_dim",
-        "init_value": 100,
-        "label": "I17 Side 2 dim value on motion [% number]"
-      },
-      {
-        "type": "number",
-        "identifier": "s2_base",
-        "init_value": 0,
-        "label": "I18 Side 2 basic brightness when dark, 0=off [% number]"
-      },
-      {
-        "type": "string",
-        "identifier": "c1_id",
-        "init_value": "",
-        "label": "I19 Camera 1 identifier [text]"
-      },
-      {
-        "type": "number",
-        "identifier": "c1_side",
-        "init_value": 1,
-        "label": "I20 Camera 1 side 1, 2, 3=both [number]"
-      },
-      {
-        "type": "string",
-        "identifier": "c2_id",
-        "init_value": "",
-        "label": "I21 Camera 2 identifier [text]"
-      },
-      {
-        "type": "number",
-        "identifier": "c2_side",
-        "init_value": 1,
-        "label": "I22 Camera 2 side 1, 2, 3=both [number]"
-      },
-      {
-        "type": "string",
-        "identifier": "c3_id",
-        "init_value": "",
-        "label": "I23 Camera 3 identifier [text]"
-      },
-      {
-        "type": "number",
-        "identifier": "c3_side",
-        "init_value": 1,
-        "label": "I24 Camera 3 side 1, 2, 3=both [number]"
-      },
-      {
-        "type": "string",
-        "identifier": "c4_id",
-        "init_value": "",
-        "label": "I25 Camera 4 identifier [text]"
-      },
-      {
-        "type": "number",
-        "identifier": "c4_side",
-        "init_value": 1,
-        "label": "I26 Camera 4 side 1, 2, 3=both [number]"
-      },
-      {
-        "type": "string",
-        "identifier": "c5_id",
-        "init_value": "",
-        "label": "I27 Camera 5 identifier [text]"
-      },
-      {
-        "type": "number",
-        "identifier": "c5_side",
-        "init_value": 1,
-        "label": "I28 Camera 5 side 1, 2, 3=both [number]"
-      },
-      {
-        "type": "string",
-        "identifier": "c6_id",
-        "init_value": "",
-        "label": "I29 Camera 6 identifier [text]"
-      },
-      {
-        "type": "number",
-        "identifier": "c6_side",
-        "init_value": 1,
-        "label": "I30 Camera 6 side 1, 2, 3=both [number]"
-      },
-      {
-        "type": "string",
-        "identifier": "c7_id",
-        "init_value": "",
-        "label": "I31 Camera 7 identifier [text]"
-      },
-      {
-        "type": "number",
-        "identifier": "c7_side",
-        "init_value": 1,
-        "label": "I32 Camera 7 side 1, 2, 3=both [number]"
-      },
-      {
-        "type": "string",
-        "identifier": "c8_id",
-        "init_value": "",
-        "label": "I33 Camera 8 identifier [text]"
-      },
-      {
-        "type": "number",
-        "identifier": "c8_side",
-        "init_value": 1,
-        "label": "I34 Camera 8 side 1, 2, 3=both [number]"
+        "label": "I11 Basic brightness enable [1 bit]"
       },
       {
         "type": "number",
         "identifier": "fallback",
         "init_value": 12,
-        "label": "I35 Fallback time ON/OFF to AUTO, 0=never [h number]"
+        "label": "I12 Fallback time ON/OFF to AUTO, 0=never [h number]"
+      },
+      {
+        "type": "number",
+        "identifier": "s1_run",
+        "init_value": 180,
+        "label": "I13 Side 1 run-on time [s number]"
+      },
+      {
+        "type": "number",
+        "identifier": "s1_lock",
+        "init_value": 0,
+        "label": "I14 Side 1 lock automatic [1 bit]"
+      },
+      {
+        "type": "number",
+        "identifier": "s1_state",
+        "init_value": 0,
+        "label": "I15 Side 1 light status/feedback [1 bit]"
+      },
+      {
+        "type": "number",
+        "identifier": "s1_dim",
+        "init_value": 100,
+        "label": "I16 Side 1 dim value on motion [% number]"
+      },
+      {
+        "type": "number",
+        "identifier": "s1_base",
+        "init_value": 0,
+        "label": "I17 Side 1 basic brightness when dark, 0=off [% number]"
+      },
+      {
+        "type": "number",
+        "identifier": "s2_run",
+        "init_value": 180,
+        "label": "I18 Side 2 run-on time [s number]"
+      },
+      {
+        "type": "number",
+        "identifier": "s2_lock",
+        "init_value": 0,
+        "label": "I19 Side 2 lock automatic [1 bit]"
+      },
+      {
+        "type": "number",
+        "identifier": "s2_state",
+        "init_value": 0,
+        "label": "I20 Side 2 light status/feedback [1 bit]"
+      },
+      {
+        "type": "number",
+        "identifier": "s2_dim",
+        "init_value": 100,
+        "label": "I21 Side 2 dim value on motion [% number]"
+      },
+      {
+        "type": "number",
+        "identifier": "s2_base",
+        "init_value": 0,
+        "label": "I22 Side 2 basic brightness when dark, 0=off [% number]"
+      },
+      {
+        "type": "string",
+        "identifier": "c1_id",
+        "init_value": "",
+        "label": "I23 Camera 1 identifier [text]"
+      },
+      {
+        "type": "number",
+        "identifier": "c1_side",
+        "init_value": 1,
+        "label": "I24 Camera 1 side 1, 2, 3=both [number]"
       },
       {
         "type": "number",
         "identifier": "c1_mode",
         "init_value": 0,
-        "label": "I36 Camera 1 mode 0=AUTO 1=ON 2=OFF 3=LOCK [number]"
-      },
-      {
-        "type": "number",
-        "identifier": "c2_mode",
-        "init_value": 0,
-        "label": "I37 Camera 2 mode 0=AUTO 1=ON 2=OFF 3=LOCK [number]"
-      },
-      {
-        "type": "number",
-        "identifier": "c3_mode",
-        "init_value": 0,
-        "label": "I38 Camera 3 mode 0=AUTO 1=ON 2=OFF 3=LOCK [number]"
-      },
-      {
-        "type": "number",
-        "identifier": "c4_mode",
-        "init_value": 0,
-        "label": "I39 Camera 4 mode 0=AUTO 1=ON 2=OFF 3=LOCK [number]"
-      },
-      {
-        "type": "number",
-        "identifier": "c5_mode",
-        "init_value": 0,
-        "label": "I40 Camera 5 mode 0=AUTO 1=ON 2=OFF 3=LOCK [number]"
-      },
-      {
-        "type": "number",
-        "identifier": "c6_mode",
-        "init_value": 0,
-        "label": "I41 Camera 6 mode 0=AUTO 1=ON 2=OFF 3=LOCK [number]"
-      },
-      {
-        "type": "number",
-        "identifier": "c7_mode",
-        "init_value": 0,
-        "label": "I42 Camera 7 mode 0=AUTO 1=ON 2=OFF 3=LOCK [number]"
-      },
-      {
-        "type": "number",
-        "identifier": "c8_mode",
-        "init_value": 0,
-        "label": "I43 Camera 8 mode 0=AUTO 1=ON 2=OFF 3=LOCK [number]"
+        "label": "I25 Camera 1 mode 0=AUTO 1=ON 2=OFF 3=LOCK [number]"
       },
       {
         "type": "number",
         "identifier": "c1_state",
         "init_value": 0,
-        "label": "I44 Camera 1 light status/feedback [1 bit]"
+        "label": "I26 Camera 1 light status/feedback [1 bit]"
+      },
+      {
+        "type": "string",
+        "identifier": "c2_id",
+        "init_value": "",
+        "label": "I27 Camera 2 identifier [text]"
+      },
+      {
+        "type": "number",
+        "identifier": "c2_side",
+        "init_value": 1,
+        "label": "I28 Camera 2 side 1, 2, 3=both [number]"
+      },
+      {
+        "type": "number",
+        "identifier": "c2_mode",
+        "init_value": 0,
+        "label": "I29 Camera 2 mode 0=AUTO 1=ON 2=OFF 3=LOCK [number]"
       },
       {
         "type": "number",
         "identifier": "c2_state",
         "init_value": 0,
-        "label": "I45 Camera 2 light status/feedback [1 bit]"
+        "label": "I30 Camera 2 light status/feedback [1 bit]"
+      },
+      {
+        "type": "string",
+        "identifier": "c3_id",
+        "init_value": "",
+        "label": "I31 Camera 3 identifier [text]"
+      },
+      {
+        "type": "number",
+        "identifier": "c3_side",
+        "init_value": 1,
+        "label": "I32 Camera 3 side 1, 2, 3=both [number]"
+      },
+      {
+        "type": "number",
+        "identifier": "c3_mode",
+        "init_value": 0,
+        "label": "I33 Camera 3 mode 0=AUTO 1=ON 2=OFF 3=LOCK [number]"
       },
       {
         "type": "number",
         "identifier": "c3_state",
         "init_value": 0,
-        "label": "I46 Camera 3 light status/feedback [1 bit]"
+        "label": "I34 Camera 3 light status/feedback [1 bit]"
+      },
+      {
+        "type": "string",
+        "identifier": "c4_id",
+        "init_value": "",
+        "label": "I35 Camera 4 identifier [text]"
+      },
+      {
+        "type": "number",
+        "identifier": "c4_side",
+        "init_value": 1,
+        "label": "I36 Camera 4 side 1, 2, 3=both [number]"
+      },
+      {
+        "type": "number",
+        "identifier": "c4_mode",
+        "init_value": 0,
+        "label": "I37 Camera 4 mode 0=AUTO 1=ON 2=OFF 3=LOCK [number]"
       },
       {
         "type": "number",
         "identifier": "c4_state",
         "init_value": 0,
-        "label": "I47 Camera 4 light status/feedback [1 bit]"
+        "label": "I38 Camera 4 light status/feedback [1 bit]"
+      },
+      {
+        "type": "string",
+        "identifier": "c5_id",
+        "init_value": "",
+        "label": "I39 Camera 5 identifier [text]"
+      },
+      {
+        "type": "number",
+        "identifier": "c5_side",
+        "init_value": 1,
+        "label": "I40 Camera 5 side 1, 2, 3=both [number]"
+      },
+      {
+        "type": "number",
+        "identifier": "c5_mode",
+        "init_value": 0,
+        "label": "I41 Camera 5 mode 0=AUTO 1=ON 2=OFF 3=LOCK [number]"
       },
       {
         "type": "number",
         "identifier": "c5_state",
         "init_value": 0,
-        "label": "I48 Camera 5 light status/feedback [1 bit]"
+        "label": "I42 Camera 5 light status/feedback [1 bit]"
+      },
+      {
+        "type": "string",
+        "identifier": "c6_id",
+        "init_value": "",
+        "label": "I43 Camera 6 identifier [text]"
+      },
+      {
+        "type": "number",
+        "identifier": "c6_side",
+        "init_value": 1,
+        "label": "I44 Camera 6 side 1, 2, 3=both [number]"
+      },
+      {
+        "type": "number",
+        "identifier": "c6_mode",
+        "init_value": 0,
+        "label": "I45 Camera 6 mode 0=AUTO 1=ON 2=OFF 3=LOCK [number]"
       },
       {
         "type": "number",
         "identifier": "c6_state",
         "init_value": 0,
-        "label": "I49 Camera 6 light status/feedback [1 bit]"
+        "label": "I46 Camera 6 light status/feedback [1 bit]"
+      },
+      {
+        "type": "string",
+        "identifier": "c7_id",
+        "init_value": "",
+        "label": "I47 Camera 7 identifier [text]"
+      },
+      {
+        "type": "number",
+        "identifier": "c7_side",
+        "init_value": 1,
+        "label": "I48 Camera 7 side 1, 2, 3=both [number]"
+      },
+      {
+        "type": "number",
+        "identifier": "c7_mode",
+        "init_value": 0,
+        "label": "I49 Camera 7 mode 0=AUTO 1=ON 2=OFF 3=LOCK [number]"
       },
       {
         "type": "number",
@@ -308,54 +308,54 @@
         "label": "I50 Camera 7 light status/feedback [1 bit]"
       },
       {
+        "type": "string",
+        "identifier": "c8_id",
+        "init_value": "",
+        "label": "I51 Camera 8 identifier [text]"
+      },
+      {
+        "type": "number",
+        "identifier": "c8_side",
+        "init_value": 1,
+        "label": "I52 Camera 8 side 1, 2, 3=both [number]"
+      },
+      {
+        "type": "number",
+        "identifier": "c8_mode",
+        "init_value": 0,
+        "label": "I53 Camera 8 mode 0=AUTO 1=ON 2=OFF 3=LOCK [number]"
+      },
+      {
         "type": "number",
         "identifier": "c8_state",
         "init_value": 0,
-        "label": "I51 Camera 8 light status/feedback [1 bit]"
-      },
-      {
-        "type": "number",
-        "identifier": "lux2",
-        "init_value": -1,
-        "label": "I52 Brightness 2, -1=no sensor [lux number]"
-      },
-      {
-        "type": "number",
-        "identifier": "lux3",
-        "init_value": -1,
-        "label": "I53 Brightness 3, -1=no sensor [lux number]"
-      },
-      {
-        "type": "number",
-        "identifier": "lux_tmo",
-        "init_value": 120,
-        "label": "I54 Brightness sensor failed without telegram after, 0=never [min number]"
+        "label": "I54 Camera 8 light status/feedback [1 bit]"
       }
     ],
     "outputs": [
       {
-        "type": "number",
-        "identifier": "s1_light",
-        "init_value": 0,
-        "label": "O1 Side 1 light [1 bit]"
+        "type": "string",
+        "identifier": "status",
+        "init_value": "",
+        "label": "O1 Status [text]"
+      },
+      {
+        "type": "string",
+        "identifier": "last",
+        "init_value": "",
+        "label": "O2 Last telegram [text]"
       },
       {
         "type": "number",
-        "identifier": "s2_light",
+        "identifier": "dark",
         "init_value": 0,
-        "label": "O2 Side 2 light [1 bit]"
+        "label": "O3 Dark [1 bit]"
       },
       {
         "type": "number",
-        "identifier": "s1_val",
-        "init_value": 0,
-        "label": "O3 Side 1 dim value [1 byte %]"
-      },
-      {
-        "type": "number",
-        "identifier": "s2_val",
-        "init_value": 0,
-        "label": "O4 Side 2 dim value [1 byte %]"
+        "identifier": "lux_used",
+        "init_value": -1,
+        "label": "O4 Brightness used, -1=no sensor [lux number]"
       },
       {
         "type": "number",
@@ -365,99 +365,99 @@
       },
       {
         "type": "number",
-        "identifier": "s2_mot",
+        "identifier": "s1_light",
         "init_value": 0,
-        "label": "O6 Side 2 motion [1 bit]"
+        "label": "O6 Side 1 light [1 bit]"
       },
       {
         "type": "number",
-        "identifier": "c1_mot",
+        "identifier": "s1_val",
         "init_value": 0,
-        "label": "O7 Camera 1 motion [1 bit]"
-      },
-      {
-        "type": "number",
-        "identifier": "c2_mot",
-        "init_value": 0,
-        "label": "O8 Camera 2 motion [1 bit]"
-      },
-      {
-        "type": "number",
-        "identifier": "c3_mot",
-        "init_value": 0,
-        "label": "O9 Camera 3 motion [1 bit]"
-      },
-      {
-        "type": "number",
-        "identifier": "c4_mot",
-        "init_value": 0,
-        "label": "O10 Camera 4 motion [1 bit]"
-      },
-      {
-        "type": "number",
-        "identifier": "c5_mot",
-        "init_value": 0,
-        "label": "O11 Camera 5 motion [1 bit]"
-      },
-      {
-        "type": "number",
-        "identifier": "c6_mot",
-        "init_value": 0,
-        "label": "O12 Camera 6 motion [1 bit]"
-      },
-      {
-        "type": "number",
-        "identifier": "c7_mot",
-        "init_value": 0,
-        "label": "O13 Camera 7 motion [1 bit]"
-      },
-      {
-        "type": "number",
-        "identifier": "c8_mot",
-        "init_value": 0,
-        "label": "O14 Camera 8 motion [1 bit]"
-      },
-      {
-        "type": "number",
-        "identifier": "dark",
-        "init_value": 0,
-        "label": "O15 Dark [1 bit]"
+        "label": "O7 Side 1 dim value [1 byte %]"
       },
       {
         "type": "number",
         "identifier": "s1_hand",
         "init_value": 0,
-        "label": "O16 Side 1 manual mode [1 bit]"
+        "label": "O8 Side 1 manual mode [1 bit]"
+      },
+      {
+        "type": "number",
+        "identifier": "s2_mot",
+        "init_value": 0,
+        "label": "O9 Side 2 motion [1 bit]"
+      },
+      {
+        "type": "number",
+        "identifier": "s2_light",
+        "init_value": 0,
+        "label": "O10 Side 2 light [1 bit]"
+      },
+      {
+        "type": "number",
+        "identifier": "s2_val",
+        "init_value": 0,
+        "label": "O11 Side 2 dim value [1 byte %]"
       },
       {
         "type": "number",
         "identifier": "s2_hand",
         "init_value": 0,
-        "label": "O17 Side 2 manual mode [1 bit]"
+        "label": "O12 Side 2 manual mode [1 bit]"
       },
       {
-        "type": "string",
-        "identifier": "status",
-        "init_value": "",
-        "label": "O18 Status [text]"
-      },
-      {
-        "type": "string",
-        "identifier": "last",
-        "init_value": "",
-        "label": "O19 Last telegram [text]"
+        "type": "number",
+        "identifier": "c1_mot",
+        "init_value": 0,
+        "label": "O13 Camera 1 motion [1 bit]"
       },
       {
         "type": "number",
         "identifier": "c1_light",
         "init_value": 0,
-        "label": "O20 Camera 1 light [1 bit]"
+        "label": "O14 Camera 1 light [1 bit]"
+      },
+      {
+        "type": "number",
+        "identifier": "c1_val",
+        "init_value": 0,
+        "label": "O15 Camera 1 dim value [1 byte %]"
+      },
+      {
+        "type": "number",
+        "identifier": "c1_fb",
+        "init_value": 0,
+        "label": "O16 Camera 1 mode feedback 0/1/2/3 [number]"
+      },
+      {
+        "type": "number",
+        "identifier": "c2_mot",
+        "init_value": 0,
+        "label": "O17 Camera 2 motion [1 bit]"
       },
       {
         "type": "number",
         "identifier": "c2_light",
         "init_value": 0,
-        "label": "O21 Camera 2 light [1 bit]"
+        "label": "O18 Camera 2 light [1 bit]"
+      },
+      {
+        "type": "number",
+        "identifier": "c2_val",
+        "init_value": 0,
+        "label": "O19 Camera 2 dim value [1 byte %]"
+      },
+      {
+        "type": "number",
+        "identifier": "c2_fb",
+        "init_value": 0,
+        "label": "O20 Camera 2 mode feedback 0/1/2/3 [number]"
+      },
+      {
+        "type": "number",
+        "identifier": "c3_mot",
+        "init_value": 0,
+        "label": "O21 Camera 3 motion [1 bit]"
       },
       {
         "type": "number",
@@ -467,135 +467,135 @@
       },
       {
         "type": "number",
-        "identifier": "c4_light",
-        "init_value": 0,
-        "label": "O23 Camera 4 light [1 bit]"
-      },
-      {
-        "type": "number",
-        "identifier": "c5_light",
-        "init_value": 0,
-        "label": "O24 Camera 5 light [1 bit]"
-      },
-      {
-        "type": "number",
-        "identifier": "c6_light",
-        "init_value": 0,
-        "label": "O25 Camera 6 light [1 bit]"
-      },
-      {
-        "type": "number",
-        "identifier": "c7_light",
-        "init_value": 0,
-        "label": "O26 Camera 7 light [1 bit]"
-      },
-      {
-        "type": "number",
-        "identifier": "c8_light",
-        "init_value": 0,
-        "label": "O27 Camera 8 light [1 bit]"
-      },
-      {
-        "type": "number",
-        "identifier": "c1_val",
-        "init_value": 0,
-        "label": "O28 Camera 1 dim value [1 byte %]"
-      },
-      {
-        "type": "number",
-        "identifier": "c2_val",
-        "init_value": 0,
-        "label": "O29 Camera 2 dim value [1 byte %]"
-      },
-      {
-        "type": "number",
         "identifier": "c3_val",
         "init_value": 0,
-        "label": "O30 Camera 3 dim value [1 byte %]"
-      },
-      {
-        "type": "number",
-        "identifier": "c4_val",
-        "init_value": 0,
-        "label": "O31 Camera 4 dim value [1 byte %]"
-      },
-      {
-        "type": "number",
-        "identifier": "c5_val",
-        "init_value": 0,
-        "label": "O32 Camera 5 dim value [1 byte %]"
-      },
-      {
-        "type": "number",
-        "identifier": "c6_val",
-        "init_value": 0,
-        "label": "O33 Camera 6 dim value [1 byte %]"
-      },
-      {
-        "type": "number",
-        "identifier": "c7_val",
-        "init_value": 0,
-        "label": "O34 Camera 7 dim value [1 byte %]"
-      },
-      {
-        "type": "number",
-        "identifier": "c8_val",
-        "init_value": 0,
-        "label": "O35 Camera 8 dim value [1 byte %]"
-      },
-      {
-        "type": "number",
-        "identifier": "c1_fb",
-        "init_value": 0,
-        "label": "O36 Camera 1 mode feedback 0/1/2/3 [number]"
-      },
-      {
-        "type": "number",
-        "identifier": "c2_fb",
-        "init_value": 0,
-        "label": "O37 Camera 2 mode feedback 0/1/2/3 [number]"
+        "label": "O23 Camera 3 dim value [1 byte %]"
       },
       {
         "type": "number",
         "identifier": "c3_fb",
         "init_value": 0,
-        "label": "O38 Camera 3 mode feedback 0/1/2/3 [number]"
+        "label": "O24 Camera 3 mode feedback 0/1/2/3 [number]"
+      },
+      {
+        "type": "number",
+        "identifier": "c4_mot",
+        "init_value": 0,
+        "label": "O25 Camera 4 motion [1 bit]"
+      },
+      {
+        "type": "number",
+        "identifier": "c4_light",
+        "init_value": 0,
+        "label": "O26 Camera 4 light [1 bit]"
+      },
+      {
+        "type": "number",
+        "identifier": "c4_val",
+        "init_value": 0,
+        "label": "O27 Camera 4 dim value [1 byte %]"
       },
       {
         "type": "number",
         "identifier": "c4_fb",
         "init_value": 0,
-        "label": "O39 Camera 4 mode feedback 0/1/2/3 [number]"
+        "label": "O28 Camera 4 mode feedback 0/1/2/3 [number]"
+      },
+      {
+        "type": "number",
+        "identifier": "c5_mot",
+        "init_value": 0,
+        "label": "O29 Camera 5 motion [1 bit]"
+      },
+      {
+        "type": "number",
+        "identifier": "c5_light",
+        "init_value": 0,
+        "label": "O30 Camera 5 light [1 bit]"
+      },
+      {
+        "type": "number",
+        "identifier": "c5_val",
+        "init_value": 0,
+        "label": "O31 Camera 5 dim value [1 byte %]"
       },
       {
         "type": "number",
         "identifier": "c5_fb",
         "init_value": 0,
-        "label": "O40 Camera 5 mode feedback 0/1/2/3 [number]"
+        "label": "O32 Camera 5 mode feedback 0/1/2/3 [number]"
+      },
+      {
+        "type": "number",
+        "identifier": "c6_mot",
+        "init_value": 0,
+        "label": "O33 Camera 6 motion [1 bit]"
+      },
+      {
+        "type": "number",
+        "identifier": "c6_light",
+        "init_value": 0,
+        "label": "O34 Camera 6 light [1 bit]"
+      },
+      {
+        "type": "number",
+        "identifier": "c6_val",
+        "init_value": 0,
+        "label": "O35 Camera 6 dim value [1 byte %]"
       },
       {
         "type": "number",
         "identifier": "c6_fb",
         "init_value": 0,
-        "label": "O41 Camera 6 mode feedback 0/1/2/3 [number]"
+        "label": "O36 Camera 6 mode feedback 0/1/2/3 [number]"
+      },
+      {
+        "type": "number",
+        "identifier": "c7_mot",
+        "init_value": 0,
+        "label": "O37 Camera 7 motion [1 bit]"
+      },
+      {
+        "type": "number",
+        "identifier": "c7_light",
+        "init_value": 0,
+        "label": "O38 Camera 7 light [1 bit]"
+      },
+      {
+        "type": "number",
+        "identifier": "c7_val",
+        "init_value": 0,
+        "label": "O39 Camera 7 dim value [1 byte %]"
       },
       {
         "type": "number",
         "identifier": "c7_fb",
         "init_value": 0,
-        "label": "O42 Camera 7 mode feedback 0/1/2/3 [number]"
+        "label": "O40 Camera 7 mode feedback 0/1/2/3 [number]"
+      },
+      {
+        "type": "number",
+        "identifier": "c8_mot",
+        "init_value": 0,
+        "label": "O41 Camera 8 motion [1 bit]"
+      },
+      {
+        "type": "number",
+        "identifier": "c8_light",
+        "init_value": 0,
+        "label": "O42 Camera 8 light [1 bit]"
+      },
+      {
+        "type": "number",
+        "identifier": "c8_val",
+        "init_value": 0,
+        "label": "O43 Camera 8 dim value [1 byte %]"
       },
       {
         "type": "number",
         "identifier": "c8_fb",
         "init_value": 0,
-        "label": "O43 Camera 8 mode feedback 0/1/2/3 [number]"
-      },
-      {
-        "type": "number",
-        "identifier": "lux_used",
-        "init_value": -1,
-        "label": "O44 Brightness used, -1=no sensor [lux number]"
+        "label": "O44 Camera 8 mode feedback 0/1/2/3 [number]"
       }
     ],
     "stores": [
@@ -762,285 +762,285 @@
             "label": "E5 Helligkeit 1, -1=ohne Sensor [Lux Zahl]"
           },
           {
-            "label": "E6 Schwelle dunkel [Lux Zahl]"
+            "label": "E6 Helligkeit 2, -1=ohne Sensor [Lux Zahl]"
           },
           {
-            "label": "E7 Hysterese [Lux Zahl]"
+            "label": "E7 Helligkeit 3, -1=ohne Sensor [Lux Zahl]"
           },
           {
-            "label": "E8 Grundhelligkeit Freigabe [1 Bit]"
+            "label": "E8 Helligkeit Ausfall ohne Telegramm nach, 0=nie [min Zahl]"
           },
           {
-            "label": "E9 Seite 1 Nachlaufzeit [s Zahl]"
+            "label": "E9 Schwelle dunkel [Lux Zahl]"
           },
           {
-            "label": "E10 Seite 1 Sperre Automatik [1 Bit]"
+            "label": "E10 Hysterese [Lux Zahl]"
           },
           {
-            "label": "E11 Seite 1 Licht Status/Rückmeldung [1 Bit]"
+            "label": "E11 Grundhelligkeit Freigabe [1 Bit]"
           },
           {
-            "label": "E12 Seite 1 Dimmwert bei Bewegung [% Zahl]"
+            "label": "E12 Rückfallzeit EIN/AUS auf AUTO, 0=nie [h Zahl]"
           },
           {
-            "label": "E13 Seite 1 Grundhelligkeit bei dunkel, 0=aus [% Zahl]"
+            "label": "E13 Seite 1 Nachlaufzeit [s Zahl]"
           },
           {
-            "label": "E14 Seite 2 Nachlaufzeit [s Zahl]"
+            "label": "E14 Seite 1 Sperre Automatik [1 Bit]"
           },
           {
-            "label": "E15 Seite 2 Sperre Automatik [1 Bit]"
+            "label": "E15 Seite 1 Licht Status/Rückmeldung [1 Bit]"
           },
           {
-            "label": "E16 Seite 2 Licht Status/Rückmeldung [1 Bit]"
+            "label": "E16 Seite 1 Dimmwert bei Bewegung [% Zahl]"
           },
           {
-            "label": "E17 Seite 2 Dimmwert bei Bewegung [% Zahl]"
+            "label": "E17 Seite 1 Grundhelligkeit bei dunkel, 0=aus [% Zahl]"
           },
           {
-            "label": "E18 Seite 2 Grundhelligkeit bei dunkel, 0=aus [% Zahl]"
+            "label": "E18 Seite 2 Nachlaufzeit [s Zahl]"
           },
           {
-            "label": "E19 Kamera 1 Kennung [Text]"
+            "label": "E19 Seite 2 Sperre Automatik [1 Bit]"
           },
           {
-            "label": "E20 Kamera 1 Seite 1, 2, 3=beide [Zahl]"
+            "label": "E20 Seite 2 Licht Status/Rückmeldung [1 Bit]"
           },
           {
-            "label": "E21 Kamera 2 Kennung [Text]"
+            "label": "E21 Seite 2 Dimmwert bei Bewegung [% Zahl]"
           },
           {
-            "label": "E22 Kamera 2 Seite 1, 2, 3=beide [Zahl]"
+            "label": "E22 Seite 2 Grundhelligkeit bei dunkel, 0=aus [% Zahl]"
           },
           {
-            "label": "E23 Kamera 3 Kennung [Text]"
+            "label": "E23 Kamera 1 Kennung [Text]"
           },
           {
-            "label": "E24 Kamera 3 Seite 1, 2, 3=beide [Zahl]"
+            "label": "E24 Kamera 1 Seite 1, 2, 3=beide [Zahl]"
           },
           {
-            "label": "E25 Kamera 4 Kennung [Text]"
+            "label": "E25 Kamera 1 Modus 0=AUTO 1=EIN 2=AUS 3=SPERRE [Zahl]"
           },
           {
-            "label": "E26 Kamera 4 Seite 1, 2, 3=beide [Zahl]"
+            "label": "E26 Kamera 1 Licht Status/Rückmeldung [1 Bit]"
           },
           {
-            "label": "E27 Kamera 5 Kennung [Text]"
+            "label": "E27 Kamera 2 Kennung [Text]"
           },
           {
-            "label": "E28 Kamera 5 Seite 1, 2, 3=beide [Zahl]"
+            "label": "E28 Kamera 2 Seite 1, 2, 3=beide [Zahl]"
           },
           {
-            "label": "E29 Kamera 6 Kennung [Text]"
+            "label": "E29 Kamera 2 Modus 0=AUTO 1=EIN 2=AUS 3=SPERRE [Zahl]"
           },
           {
-            "label": "E30 Kamera 6 Seite 1, 2, 3=beide [Zahl]"
+            "label": "E30 Kamera 2 Licht Status/Rückmeldung [1 Bit]"
           },
           {
-            "label": "E31 Kamera 7 Kennung [Text]"
+            "label": "E31 Kamera 3 Kennung [Text]"
           },
           {
-            "label": "E32 Kamera 7 Seite 1, 2, 3=beide [Zahl]"
+            "label": "E32 Kamera 3 Seite 1, 2, 3=beide [Zahl]"
           },
           {
-            "label": "E33 Kamera 8 Kennung [Text]"
+            "label": "E33 Kamera 3 Modus 0=AUTO 1=EIN 2=AUS 3=SPERRE [Zahl]"
           },
           {
-            "label": "E34 Kamera 8 Seite 1, 2, 3=beide [Zahl]"
+            "label": "E34 Kamera 3 Licht Status/Rückmeldung [1 Bit]"
           },
           {
-            "label": "E35 Rückfallzeit EIN/AUS auf AUTO, 0=nie [h Zahl]"
+            "label": "E35 Kamera 4 Kennung [Text]"
           },
           {
-            "label": "E36 Kamera 1 Modus 0=AUTO 1=EIN 2=AUS 3=SPERRE [Zahl]"
+            "label": "E36 Kamera 4 Seite 1, 2, 3=beide [Zahl]"
           },
           {
-            "label": "E37 Kamera 2 Modus 0=AUTO 1=EIN 2=AUS 3=SPERRE [Zahl]"
+            "label": "E37 Kamera 4 Modus 0=AUTO 1=EIN 2=AUS 3=SPERRE [Zahl]"
           },
           {
-            "label": "E38 Kamera 3 Modus 0=AUTO 1=EIN 2=AUS 3=SPERRE [Zahl]"
+            "label": "E38 Kamera 4 Licht Status/Rückmeldung [1 Bit]"
           },
           {
-            "label": "E39 Kamera 4 Modus 0=AUTO 1=EIN 2=AUS 3=SPERRE [Zahl]"
+            "label": "E39 Kamera 5 Kennung [Text]"
           },
           {
-            "label": "E40 Kamera 5 Modus 0=AUTO 1=EIN 2=AUS 3=SPERRE [Zahl]"
+            "label": "E40 Kamera 5 Seite 1, 2, 3=beide [Zahl]"
           },
           {
-            "label": "E41 Kamera 6 Modus 0=AUTO 1=EIN 2=AUS 3=SPERRE [Zahl]"
+            "label": "E41 Kamera 5 Modus 0=AUTO 1=EIN 2=AUS 3=SPERRE [Zahl]"
           },
           {
-            "label": "E42 Kamera 7 Modus 0=AUTO 1=EIN 2=AUS 3=SPERRE [Zahl]"
+            "label": "E42 Kamera 5 Licht Status/Rückmeldung [1 Bit]"
           },
           {
-            "label": "E43 Kamera 8 Modus 0=AUTO 1=EIN 2=AUS 3=SPERRE [Zahl]"
+            "label": "E43 Kamera 6 Kennung [Text]"
           },
           {
-            "label": "E44 Kamera 1 Licht Status/Rückmeldung [1 Bit]"
+            "label": "E44 Kamera 6 Seite 1, 2, 3=beide [Zahl]"
           },
           {
-            "label": "E45 Kamera 2 Licht Status/Rückmeldung [1 Bit]"
+            "label": "E45 Kamera 6 Modus 0=AUTO 1=EIN 2=AUS 3=SPERRE [Zahl]"
           },
           {
-            "label": "E46 Kamera 3 Licht Status/Rückmeldung [1 Bit]"
+            "label": "E46 Kamera 6 Licht Status/Rückmeldung [1 Bit]"
           },
           {
-            "label": "E47 Kamera 4 Licht Status/Rückmeldung [1 Bit]"
+            "label": "E47 Kamera 7 Kennung [Text]"
           },
           {
-            "label": "E48 Kamera 5 Licht Status/Rückmeldung [1 Bit]"
+            "label": "E48 Kamera 7 Seite 1, 2, 3=beide [Zahl]"
           },
           {
-            "label": "E49 Kamera 6 Licht Status/Rückmeldung [1 Bit]"
+            "label": "E49 Kamera 7 Modus 0=AUTO 1=EIN 2=AUS 3=SPERRE [Zahl]"
           },
           {
             "label": "E50 Kamera 7 Licht Status/Rückmeldung [1 Bit]"
           },
           {
-            "label": "E51 Kamera 8 Licht Status/Rückmeldung [1 Bit]"
+            "label": "E51 Kamera 8 Kennung [Text]"
           },
           {
-            "label": "E52 Helligkeit 2, -1=ohne Sensor [Lux Zahl]"
+            "label": "E52 Kamera 8 Seite 1, 2, 3=beide [Zahl]"
           },
           {
-            "label": "E53 Helligkeit 3, -1=ohne Sensor [Lux Zahl]"
+            "label": "E53 Kamera 8 Modus 0=AUTO 1=EIN 2=AUS 3=SPERRE [Zahl]"
           },
           {
-            "label": "E54 Helligkeit Ausfall ohne Telegramm nach, 0=nie [min Zahl]"
+            "label": "E54 Kamera 8 Licht Status/Rückmeldung [1 Bit]"
           }
         ],
         "translation_outputs": [
           {
-            "label": "A1 Seite 1 Licht [1 Bit]"
+            "label": "A1 Status [Text]"
           },
           {
-            "label": "A2 Seite 2 Licht [1 Bit]"
+            "label": "A2 Letztes Telegramm [Text]"
           },
           {
-            "label": "A3 Seite 1 Dimmwert [1 Byte %]"
+            "label": "A3 Dunkel [1 Bit]"
           },
           {
-            "label": "A4 Seite 2 Dimmwert [1 Byte %]"
+            "label": "A4 Helligkeit verwendet, -1=kein Sensor [Lux Zahl]"
           },
           {
             "label": "A5 Seite 1 Bewegung [1 Bit]"
           },
           {
-            "label": "A6 Seite 2 Bewegung [1 Bit]"
+            "label": "A6 Seite 1 Licht [1 Bit]"
           },
           {
-            "label": "A7 Kamera 1 Bewegung [1 Bit]"
+            "label": "A7 Seite 1 Dimmwert [1 Byte %]"
           },
           {
-            "label": "A8 Kamera 2 Bewegung [1 Bit]"
+            "label": "A8 Seite 1 Handbetrieb [1 Bit]"
           },
           {
-            "label": "A9 Kamera 3 Bewegung [1 Bit]"
+            "label": "A9 Seite 2 Bewegung [1 Bit]"
           },
           {
-            "label": "A10 Kamera 4 Bewegung [1 Bit]"
+            "label": "A10 Seite 2 Licht [1 Bit]"
           },
           {
-            "label": "A11 Kamera 5 Bewegung [1 Bit]"
+            "label": "A11 Seite 2 Dimmwert [1 Byte %]"
           },
           {
-            "label": "A12 Kamera 6 Bewegung [1 Bit]"
+            "label": "A12 Seite 2 Handbetrieb [1 Bit]"
           },
           {
-            "label": "A13 Kamera 7 Bewegung [1 Bit]"
+            "label": "A13 Kamera 1 Bewegung [1 Bit]"
           },
           {
-            "label": "A14 Kamera 8 Bewegung [1 Bit]"
+            "label": "A14 Kamera 1 Licht [1 Bit]"
           },
           {
-            "label": "A15 Dunkel [1 Bit]"
+            "label": "A15 Kamera 1 Dimmwert [1 Byte %]"
           },
           {
-            "label": "A16 Seite 1 Handbetrieb [1 Bit]"
+            "label": "A16 Kamera 1 Modus-Rückmeldung 0/1/2/3 [Zahl]"
           },
           {
-            "label": "A17 Seite 2 Handbetrieb [1 Bit]"
+            "label": "A17 Kamera 2 Bewegung [1 Bit]"
           },
           {
-            "label": "A18 Status [Text]"
+            "label": "A18 Kamera 2 Licht [1 Bit]"
           },
           {
-            "label": "A19 Letztes Telegramm [Text]"
+            "label": "A19 Kamera 2 Dimmwert [1 Byte %]"
           },
           {
-            "label": "A20 Kamera 1 Licht [1 Bit]"
+            "label": "A20 Kamera 2 Modus-Rückmeldung 0/1/2/3 [Zahl]"
           },
           {
-            "label": "A21 Kamera 2 Licht [1 Bit]"
+            "label": "A21 Kamera 3 Bewegung [1 Bit]"
           },
           {
             "label": "A22 Kamera 3 Licht [1 Bit]"
           },
           {
-            "label": "A23 Kamera 4 Licht [1 Bit]"
+            "label": "A23 Kamera 3 Dimmwert [1 Byte %]"
           },
           {
-            "label": "A24 Kamera 5 Licht [1 Bit]"
+            "label": "A24 Kamera 3 Modus-Rückmeldung 0/1/2/3 [Zahl]"
           },
           {
-            "label": "A25 Kamera 6 Licht [1 Bit]"
+            "label": "A25 Kamera 4 Bewegung [1 Bit]"
           },
           {
-            "label": "A26 Kamera 7 Licht [1 Bit]"
+            "label": "A26 Kamera 4 Licht [1 Bit]"
           },
           {
-            "label": "A27 Kamera 8 Licht [1 Bit]"
+            "label": "A27 Kamera 4 Dimmwert [1 Byte %]"
           },
           {
-            "label": "A28 Kamera 1 Dimmwert [1 Byte %]"
+            "label": "A28 Kamera 4 Modus-Rückmeldung 0/1/2/3 [Zahl]"
           },
           {
-            "label": "A29 Kamera 2 Dimmwert [1 Byte %]"
+            "label": "A29 Kamera 5 Bewegung [1 Bit]"
           },
           {
-            "label": "A30 Kamera 3 Dimmwert [1 Byte %]"
+            "label": "A30 Kamera 5 Licht [1 Bit]"
           },
           {
-            "label": "A31 Kamera 4 Dimmwert [1 Byte %]"
+            "label": "A31 Kamera 5 Dimmwert [1 Byte %]"
           },
           {
-            "label": "A32 Kamera 5 Dimmwert [1 Byte %]"
+            "label": "A32 Kamera 5 Modus-Rückmeldung 0/1/2/3 [Zahl]"
           },
           {
-            "label": "A33 Kamera 6 Dimmwert [1 Byte %]"
+            "label": "A33 Kamera 6 Bewegung [1 Bit]"
           },
           {
-            "label": "A34 Kamera 7 Dimmwert [1 Byte %]"
+            "label": "A34 Kamera 6 Licht [1 Bit]"
           },
           {
-            "label": "A35 Kamera 8 Dimmwert [1 Byte %]"
+            "label": "A35 Kamera 6 Dimmwert [1 Byte %]"
           },
           {
-            "label": "A36 Kamera 1 Modus-Rückmeldung 0/1/2/3 [Zahl]"
+            "label": "A36 Kamera 6 Modus-Rückmeldung 0/1/2/3 [Zahl]"
           },
           {
-            "label": "A37 Kamera 2 Modus-Rückmeldung 0/1/2/3 [Zahl]"
+            "label": "A37 Kamera 7 Bewegung [1 Bit]"
           },
           {
-            "label": "A38 Kamera 3 Modus-Rückmeldung 0/1/2/3 [Zahl]"
+            "label": "A38 Kamera 7 Licht [1 Bit]"
           },
           {
-            "label": "A39 Kamera 4 Modus-Rückmeldung 0/1/2/3 [Zahl]"
+            "label": "A39 Kamera 7 Dimmwert [1 Byte %]"
           },
           {
-            "label": "A40 Kamera 5 Modus-Rückmeldung 0/1/2/3 [Zahl]"
+            "label": "A40 Kamera 7 Modus-Rückmeldung 0/1/2/3 [Zahl]"
           },
           {
-            "label": "A41 Kamera 6 Modus-Rückmeldung 0/1/2/3 [Zahl]"
+            "label": "A41 Kamera 8 Bewegung [1 Bit]"
           },
           {
-            "label": "A42 Kamera 7 Modus-Rückmeldung 0/1/2/3 [Zahl]"
+            "label": "A42 Kamera 8 Licht [1 Bit]"
           },
           {
-            "label": "A43 Kamera 8 Modus-Rückmeldung 0/1/2/3 [Zahl]"
+            "label": "A43 Kamera 8 Dimmwert [1 Byte %]"
           },
           {
-            "label": "A44 Helligkeit verwendet, -1=kein Sensor [Lux Zahl]"
+            "label": "A44 Kamera 8 Modus-Rückmeldung 0/1/2/3 [Zahl]"
           }
         ]
       },
@@ -1065,285 +1065,285 @@
             "label": "I5 Brightness 1, -1=no sensor [lux number]"
           },
           {
-            "label": "I6 Dark threshold [lux number]"
+            "label": "I6 Brightness 2, -1=no sensor [lux number]"
           },
           {
-            "label": "I7 Hysteresis [lux number]"
+            "label": "I7 Brightness 3, -1=no sensor [lux number]"
           },
           {
-            "label": "I8 Basic brightness enable [1 bit]"
+            "label": "I8 Brightness sensor failed without telegram after, 0=never [min number]"
           },
           {
-            "label": "I9 Side 1 run-on time [s number]"
+            "label": "I9 Dark threshold [lux number]"
           },
           {
-            "label": "I10 Side 1 lock automatic [1 bit]"
+            "label": "I10 Hysteresis [lux number]"
           },
           {
-            "label": "I11 Side 1 light status/feedback [1 bit]"
+            "label": "I11 Basic brightness enable [1 bit]"
           },
           {
-            "label": "I12 Side 1 dim value on motion [% number]"
+            "label": "I12 Fallback time ON/OFF to AUTO, 0=never [h number]"
           },
           {
-            "label": "I13 Side 1 basic brightness when dark, 0=off [% number]"
+            "label": "I13 Side 1 run-on time [s number]"
           },
           {
-            "label": "I14 Side 2 run-on time [s number]"
+            "label": "I14 Side 1 lock automatic [1 bit]"
           },
           {
-            "label": "I15 Side 2 lock automatic [1 bit]"
+            "label": "I15 Side 1 light status/feedback [1 bit]"
           },
           {
-            "label": "I16 Side 2 light status/feedback [1 bit]"
+            "label": "I16 Side 1 dim value on motion [% number]"
           },
           {
-            "label": "I17 Side 2 dim value on motion [% number]"
+            "label": "I17 Side 1 basic brightness when dark, 0=off [% number]"
           },
           {
-            "label": "I18 Side 2 basic brightness when dark, 0=off [% number]"
+            "label": "I18 Side 2 run-on time [s number]"
           },
           {
-            "label": "I19 Camera 1 identifier [text]"
+            "label": "I19 Side 2 lock automatic [1 bit]"
           },
           {
-            "label": "I20 Camera 1 side 1, 2, 3=both [number]"
+            "label": "I20 Side 2 light status/feedback [1 bit]"
           },
           {
-            "label": "I21 Camera 2 identifier [text]"
+            "label": "I21 Side 2 dim value on motion [% number]"
           },
           {
-            "label": "I22 Camera 2 side 1, 2, 3=both [number]"
+            "label": "I22 Side 2 basic brightness when dark, 0=off [% number]"
           },
           {
-            "label": "I23 Camera 3 identifier [text]"
+            "label": "I23 Camera 1 identifier [text]"
           },
           {
-            "label": "I24 Camera 3 side 1, 2, 3=both [number]"
+            "label": "I24 Camera 1 side 1, 2, 3=both [number]"
           },
           {
-            "label": "I25 Camera 4 identifier [text]"
+            "label": "I25 Camera 1 mode 0=AUTO 1=ON 2=OFF 3=LOCK [number]"
           },
           {
-            "label": "I26 Camera 4 side 1, 2, 3=both [number]"
+            "label": "I26 Camera 1 light status/feedback [1 bit]"
           },
           {
-            "label": "I27 Camera 5 identifier [text]"
+            "label": "I27 Camera 2 identifier [text]"
           },
           {
-            "label": "I28 Camera 5 side 1, 2, 3=both [number]"
+            "label": "I28 Camera 2 side 1, 2, 3=both [number]"
           },
           {
-            "label": "I29 Camera 6 identifier [text]"
+            "label": "I29 Camera 2 mode 0=AUTO 1=ON 2=OFF 3=LOCK [number]"
           },
           {
-            "label": "I30 Camera 6 side 1, 2, 3=both [number]"
+            "label": "I30 Camera 2 light status/feedback [1 bit]"
           },
           {
-            "label": "I31 Camera 7 identifier [text]"
+            "label": "I31 Camera 3 identifier [text]"
           },
           {
-            "label": "I32 Camera 7 side 1, 2, 3=both [number]"
+            "label": "I32 Camera 3 side 1, 2, 3=both [number]"
           },
           {
-            "label": "I33 Camera 8 identifier [text]"
+            "label": "I33 Camera 3 mode 0=AUTO 1=ON 2=OFF 3=LOCK [number]"
           },
           {
-            "label": "I34 Camera 8 side 1, 2, 3=both [number]"
+            "label": "I34 Camera 3 light status/feedback [1 bit]"
           },
           {
-            "label": "I35 Fallback time ON/OFF to AUTO, 0=never [h number]"
+            "label": "I35 Camera 4 identifier [text]"
           },
           {
-            "label": "I36 Camera 1 mode 0=AUTO 1=ON 2=OFF 3=LOCK [number]"
+            "label": "I36 Camera 4 side 1, 2, 3=both [number]"
           },
           {
-            "label": "I37 Camera 2 mode 0=AUTO 1=ON 2=OFF 3=LOCK [number]"
+            "label": "I37 Camera 4 mode 0=AUTO 1=ON 2=OFF 3=LOCK [number]"
           },
           {
-            "label": "I38 Camera 3 mode 0=AUTO 1=ON 2=OFF 3=LOCK [number]"
+            "label": "I38 Camera 4 light status/feedback [1 bit]"
           },
           {
-            "label": "I39 Camera 4 mode 0=AUTO 1=ON 2=OFF 3=LOCK [number]"
+            "label": "I39 Camera 5 identifier [text]"
           },
           {
-            "label": "I40 Camera 5 mode 0=AUTO 1=ON 2=OFF 3=LOCK [number]"
+            "label": "I40 Camera 5 side 1, 2, 3=both [number]"
           },
           {
-            "label": "I41 Camera 6 mode 0=AUTO 1=ON 2=OFF 3=LOCK [number]"
+            "label": "I41 Camera 5 mode 0=AUTO 1=ON 2=OFF 3=LOCK [number]"
           },
           {
-            "label": "I42 Camera 7 mode 0=AUTO 1=ON 2=OFF 3=LOCK [number]"
+            "label": "I42 Camera 5 light status/feedback [1 bit]"
           },
           {
-            "label": "I43 Camera 8 mode 0=AUTO 1=ON 2=OFF 3=LOCK [number]"
+            "label": "I43 Camera 6 identifier [text]"
           },
           {
-            "label": "I44 Camera 1 light status/feedback [1 bit]"
+            "label": "I44 Camera 6 side 1, 2, 3=both [number]"
           },
           {
-            "label": "I45 Camera 2 light status/feedback [1 bit]"
+            "label": "I45 Camera 6 mode 0=AUTO 1=ON 2=OFF 3=LOCK [number]"
           },
           {
-            "label": "I46 Camera 3 light status/feedback [1 bit]"
+            "label": "I46 Camera 6 light status/feedback [1 bit]"
           },
           {
-            "label": "I47 Camera 4 light status/feedback [1 bit]"
+            "label": "I47 Camera 7 identifier [text]"
           },
           {
-            "label": "I48 Camera 5 light status/feedback [1 bit]"
+            "label": "I48 Camera 7 side 1, 2, 3=both [number]"
           },
           {
-            "label": "I49 Camera 6 light status/feedback [1 bit]"
+            "label": "I49 Camera 7 mode 0=AUTO 1=ON 2=OFF 3=LOCK [number]"
           },
           {
             "label": "I50 Camera 7 light status/feedback [1 bit]"
           },
           {
-            "label": "I51 Camera 8 light status/feedback [1 bit]"
+            "label": "I51 Camera 8 identifier [text]"
           },
           {
-            "label": "I52 Brightness 2, -1=no sensor [lux number]"
+            "label": "I52 Camera 8 side 1, 2, 3=both [number]"
           },
           {
-            "label": "I53 Brightness 3, -1=no sensor [lux number]"
+            "label": "I53 Camera 8 mode 0=AUTO 1=ON 2=OFF 3=LOCK [number]"
           },
           {
-            "label": "I54 Brightness sensor failed without telegram after, 0=never [min number]"
+            "label": "I54 Camera 8 light status/feedback [1 bit]"
           }
         ],
         "translation_outputs": [
           {
-            "label": "O1 Side 1 light [1 bit]"
+            "label": "O1 Status [text]"
           },
           {
-            "label": "O2 Side 2 light [1 bit]"
+            "label": "O2 Last telegram [text]"
           },
           {
-            "label": "O3 Side 1 dim value [1 byte %]"
+            "label": "O3 Dark [1 bit]"
           },
           {
-            "label": "O4 Side 2 dim value [1 byte %]"
+            "label": "O4 Brightness used, -1=no sensor [lux number]"
           },
           {
             "label": "O5 Side 1 motion [1 bit]"
           },
           {
-            "label": "O6 Side 2 motion [1 bit]"
+            "label": "O6 Side 1 light [1 bit]"
           },
           {
-            "label": "O7 Camera 1 motion [1 bit]"
+            "label": "O7 Side 1 dim value [1 byte %]"
           },
           {
-            "label": "O8 Camera 2 motion [1 bit]"
+            "label": "O8 Side 1 manual mode [1 bit]"
           },
           {
-            "label": "O9 Camera 3 motion [1 bit]"
+            "label": "O9 Side 2 motion [1 bit]"
           },
           {
-            "label": "O10 Camera 4 motion [1 bit]"
+            "label": "O10 Side 2 light [1 bit]"
           },
           {
-            "label": "O11 Camera 5 motion [1 bit]"
+            "label": "O11 Side 2 dim value [1 byte %]"
           },
           {
-            "label": "O12 Camera 6 motion [1 bit]"
+            "label": "O12 Side 2 manual mode [1 bit]"
           },
           {
-            "label": "O13 Camera 7 motion [1 bit]"
+            "label": "O13 Camera 1 motion [1 bit]"
           },
           {
-            "label": "O14 Camera 8 motion [1 bit]"
+            "label": "O14 Camera 1 light [1 bit]"
           },
           {
-            "label": "O15 Dark [1 bit]"
+            "label": "O15 Camera 1 dim value [1 byte %]"
           },
           {
-            "label": "O16 Side 1 manual mode [1 bit]"
+            "label": "O16 Camera 1 mode feedback 0/1/2/3 [number]"
           },
           {
-            "label": "O17 Side 2 manual mode [1 bit]"
+            "label": "O17 Camera 2 motion [1 bit]"
           },
           {
-            "label": "O18 Status [text]"
+            "label": "O18 Camera 2 light [1 bit]"
           },
           {
-            "label": "O19 Last telegram [text]"
+            "label": "O19 Camera 2 dim value [1 byte %]"
           },
           {
-            "label": "O20 Camera 1 light [1 bit]"
+            "label": "O20 Camera 2 mode feedback 0/1/2/3 [number]"
           },
           {
-            "label": "O21 Camera 2 light [1 bit]"
+            "label": "O21 Camera 3 motion [1 bit]"
           },
           {
             "label": "O22 Camera 3 light [1 bit]"
           },
           {
-            "label": "O23 Camera 4 light [1 bit]"
+            "label": "O23 Camera 3 dim value [1 byte %]"
           },
           {
-            "label": "O24 Camera 5 light [1 bit]"
+            "label": "O24 Camera 3 mode feedback 0/1/2/3 [number]"
           },
           {
-            "label": "O25 Camera 6 light [1 bit]"
+            "label": "O25 Camera 4 motion [1 bit]"
           },
           {
-            "label": "O26 Camera 7 light [1 bit]"
+            "label": "O26 Camera 4 light [1 bit]"
           },
           {
-            "label": "O27 Camera 8 light [1 bit]"
+            "label": "O27 Camera 4 dim value [1 byte %]"
           },
           {
-            "label": "O28 Camera 1 dim value [1 byte %]"
+            "label": "O28 Camera 4 mode feedback 0/1/2/3 [number]"
           },
           {
-            "label": "O29 Camera 2 dim value [1 byte %]"
+            "label": "O29 Camera 5 motion [1 bit]"
           },
           {
-            "label": "O30 Camera 3 dim value [1 byte %]"
+            "label": "O30 Camera 5 light [1 bit]"
           },
           {
-            "label": "O31 Camera 4 dim value [1 byte %]"
+            "label": "O31 Camera 5 dim value [1 byte %]"
           },
           {
-            "label": "O32 Camera 5 dim value [1 byte %]"
+            "label": "O32 Camera 5 mode feedback 0/1/2/3 [number]"
           },
           {
-            "label": "O33 Camera 6 dim value [1 byte %]"
+            "label": "O33 Camera 6 motion [1 bit]"
           },
           {
-            "label": "O34 Camera 7 dim value [1 byte %]"
+            "label": "O34 Camera 6 light [1 bit]"
           },
           {
-            "label": "O35 Camera 8 dim value [1 byte %]"
+            "label": "O35 Camera 6 dim value [1 byte %]"
           },
           {
-            "label": "O36 Camera 1 mode feedback 0/1/2/3 [number]"
+            "label": "O36 Camera 6 mode feedback 0/1/2/3 [number]"
           },
           {
-            "label": "O37 Camera 2 mode feedback 0/1/2/3 [number]"
+            "label": "O37 Camera 7 motion [1 bit]"
           },
           {
-            "label": "O38 Camera 3 mode feedback 0/1/2/3 [number]"
+            "label": "O38 Camera 7 light [1 bit]"
           },
           {
-            "label": "O39 Camera 4 mode feedback 0/1/2/3 [number]"
+            "label": "O39 Camera 7 dim value [1 byte %]"
           },
           {
-            "label": "O40 Camera 5 mode feedback 0/1/2/3 [number]"
+            "label": "O40 Camera 7 mode feedback 0/1/2/3 [number]"
           },
           {
-            "label": "O41 Camera 6 mode feedback 0/1/2/3 [number]"
+            "label": "O41 Camera 8 motion [1 bit]"
           },
           {
-            "label": "O42 Camera 7 mode feedback 0/1/2/3 [number]"
+            "label": "O42 Camera 8 light [1 bit]"
           },
           {
-            "label": "O43 Camera 8 mode feedback 0/1/2/3 [number]"
+            "label": "O43 Camera 8 dim value [1 byte %]"
           },
           {
-            "label": "O44 Brightness used, -1=no sensor [lux number]"
+            "label": "O44 Camera 8 mode feedback 0/1/2/3 [number]"
           }
         ]
       }

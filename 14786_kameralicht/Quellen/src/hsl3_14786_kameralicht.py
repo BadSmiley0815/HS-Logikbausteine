@@ -22,7 +22,7 @@ import threading
 import time
 
 BLOCK_ID = 14786
-BLOCK_VERSION = "1.1"
+BLOCK_VERSION = "1.2"
 CAMS = 8
 DEF_PORT = 8096
 DEF_PREFIX = "CAM"
@@ -34,16 +34,21 @@ RETRY = 30.0         # s bis zum naechsten Versuch bei belegtem Port
 AUTO, EIN, AUS, SPERRE = 0, 1, 2, 3
 MODE_NAMES = {EIN: "EIN", AUS: "AUS", SPERRE: "SPERRE"}
 
+# Reihenfolge = Nummern im Experten: zentral, Seite 1, Seite 2, Kamera 1 ... 8.
 # (identifier, Init, Label DE (ASCII, build.py setzt Umlaute), Label EN)
 GENERAL_INPUTS = [
-    ("port", DEF_PORT, "E1 TCP-Port [Zahl]", "I1 TCP port [number]"),
-    ("prefix", DEF_PREFIX, "E2 Objekt-Kennung im Telegramm [Text]", "I2 Site prefix in telegram [text]"),
-    ("ips", "", "E3 Erlaubte Absender-IPs, leer=alle [Text]", "I3 Allowed sender IPs, empty=all [text]"),
-    ("timeout", 15, "E4 Bewegung Timeout nach letztem Telegramm [s Zahl]", "I4 Motion timeout after last telegram [s number]"),
-    ("lux", -1, "E5 Helligkeit 1, -1=ohne Sensor [Lux Zahl]", "I5 Brightness 1, -1=no sensor [lux number]"),
-    ("thr", 20, "E6 Schwelle dunkel [Lux Zahl]", "I6 Dark threshold [lux number]"),
-    ("hyst", 10, "E7 Hysterese [Lux Zahl]", "I7 Hysteresis [lux number]"),
-    ("base_ok", 1, "E8 Grundhelligkeit Freigabe [1 Bit]", "I8 Basic brightness enable [1 bit]"),
+    ("port", DEF_PORT, "TCP-Port [Zahl]", "TCP port [number]"),
+    ("prefix", DEF_PREFIX, "Objekt-Kennung im Telegramm [Text]", "Site prefix in telegram [text]"),
+    ("ips", "", "Erlaubte Absender-IPs, leer=alle [Text]", "Allowed sender IPs, empty=all [text]"),
+    ("timeout", 15, "Bewegung Timeout nach letztem Telegramm [s Zahl]", "Motion timeout after last telegram [s number]"),
+    ("lux", -1, "Helligkeit 1, -1=ohne Sensor [Lux Zahl]", "Brightness 1, -1=no sensor [lux number]"),
+    ("lux2", -1, "Helligkeit 2, -1=ohne Sensor [Lux Zahl]", "Brightness 2, -1=no sensor [lux number]"),
+    ("lux3", -1, "Helligkeit 3, -1=ohne Sensor [Lux Zahl]", "Brightness 3, -1=no sensor [lux number]"),
+    ("lux_tmo", 120, "Helligkeit Ausfall ohne Telegramm nach, 0=nie [min Zahl]", "Brightness sensor failed without telegram after, 0=never [min number]"),
+    ("thr", 20, "Schwelle dunkel [Lux Zahl]", "Dark threshold [lux number]"),
+    ("hyst", 10, "Hysterese [Lux Zahl]", "Hysteresis [lux number]"),
+    ("base_ok", 1, "Grundhelligkeit Freigabe [1 Bit]", "Basic brightness enable [1 bit]"),
+    ("fallback", 12, "Rueckfallzeit EIN/AUS auf AUTO, 0=nie [h Zahl]", "Fallback time ON/OFF to AUTO, 0=never [h number]"),
 ]
 SIDE_INPUTS = [
     ("run", 180, "Nachlaufzeit [s Zahl]", "run-on time [s number]"),
@@ -55,15 +60,26 @@ SIDE_INPUTS = [
 CAM_INPUTS = [
     ("id", "", "Kennung [Text]", "identifier [text]"),
     ("side", 1, "Seite 1, 2, 3=beide [Zahl]", "side 1, 2, 3=both [number]"),
+    ("mode", 0, "Modus 0=AUTO 1=EIN 2=AUS 3=SPERRE [Zahl]", "mode 0=AUTO 1=ON 2=OFF 3=LOCK [number]"),
+    ("state", 0, "Licht Status/Rueckmeldung [1 Bit]", "light status/feedback [1 bit]"),
 ]
-# ab E35 angehaengt (1.1), damit E1-E34 gleich bleiben
-FALLBACK_INPUT = ("fallback", 12, "E35 Rueckfallzeit EIN/AUS auf AUTO, 0=nie [h Zahl]", "I35 Fallback time ON/OFF to AUTO, 0=never [h number]")
-CAM_MODE_INPUT = ("mode", 0, "Modus 0=AUTO 1=EIN 2=AUS 3=SPERRE [Zahl]", "mode 0=AUTO 1=ON 2=OFF 3=LOCK [number]")
-CAM_STATE_INPUT = ("state", 0, "Licht Status/Rueckmeldung [1 Bit]", "light status/feedback [1 bit]")
-LUX_INPUTS = [
-    ("lux2", -1, "E52 Helligkeit 2, -1=ohne Sensor [Lux Zahl]", "I52 Brightness 2, -1=no sensor [lux number]"),
-    ("lux3", -1, "E53 Helligkeit 3, -1=ohne Sensor [Lux Zahl]", "I53 Brightness 3, -1=no sensor [lux number]"),
-    ("lux_tmo", 120, "E54 Helligkeit Ausfall ohne Telegramm nach, 0=nie [min Zahl]", "I54 Brightness sensor failed without telegram after, 0=never [min number]"),
+GENERAL_OUTPUTS = [
+    ("status", "", "Status [Text]", "Status [text]"),
+    ("last", "", "Letztes Telegramm [Text]", "Last telegram [text]"),
+    ("dark", 0, "Dunkel [1 Bit]", "Dark [1 bit]"),
+    ("lux_used", -1, "Helligkeit verwendet, -1=kein Sensor [Lux Zahl]", "Brightness used, -1=no sensor [lux number]"),
+]
+SIDE_OUTPUTS = [
+    ("mot", 0, "Bewegung [1 Bit]", "motion [1 bit]"),
+    ("light", 0, "Licht [1 Bit]", "light [1 bit]"),
+    ("val", 0, "Dimmwert [1 Byte %]", "dim value [1 byte %]"),
+    ("hand", 0, "Handbetrieb [1 Bit]", "manual mode [1 bit]"),
+]
+CAM_OUTPUTS = [
+    ("mot", 0, "Bewegung [1 Bit]", "motion [1 bit]"),
+    ("light", 0, "Licht [1 Bit]", "light [1 bit]"),
+    ("val", 0, "Dimmwert [1 Byte %]", "dim value [1 byte %]"),
+    ("fb", 0, "Modus-Rueckmeldung 0/1/2/3 [Zahl]", "mode feedback 0/1/2/3 [number]"),
 ]
 LUX = ("lux", "lux2", "lux3")
 # autoX: Licht war vom Baustein eingeschaltet; start: Uhrzeit (Epoche) der Moduswahl
@@ -72,43 +88,17 @@ for _c in range(1, CAMS + 1):
     STORES += [("auto_c%d" % _c, 0), ("mode_c%d" % _c, 0), ("start_c%d" % _c, 0)]
 
 
-def _build_lists():
-    ins = list(GENERAL_INPUTS)
+def _build(general, side, cam, pre_de, pre_en):
+    rows = list(general)
     for s in (1, 2):
-        for ident, init, lde, len_ in SIDE_INPUTS:
-            n = len(ins) + 1
-            ins.append(("s%d_%s" % (s, ident), init, "E%d Seite %d %s" % (n, s, lde), "I%d Side %d %s" % (n, s, len_)))
+        rows += [("s%d_%s" % (s, i), v, "Seite %d %s" % (s, d), "Side %d %s" % (s, e)) for i, v, d, e in side]
     for c in range(1, CAMS + 1):
-        for ident, init, lde, len_ in CAM_INPUTS:
-            n = len(ins) + 1
-            ins.append(("c%d_%s" % (c, ident), init, "E%d Kamera %d %s" % (n, c, lde), "I%d Camera %d %s" % (n, c, len_)))
-    ins.append(FALLBACK_INPUT)
-    for ident, init, lde, len_ in (CAM_MODE_INPUT, CAM_STATE_INPUT):
-        for c in range(1, CAMS + 1):
-            n = len(ins) + 1
-            ins.append(("c%d_%s" % (c, ident), init, "E%d Kamera %d %s" % (n, c, lde), "I%d Camera %d %s" % (n, c, len_)))
-    ins += LUX_INPUTS
-    raw = [("s1_light", 0, "Seite 1 Licht [1 Bit]", "Side 1 light [1 bit]"),
-           ("s2_light", 0, "Seite 2 Licht [1 Bit]", "Side 2 light [1 bit]"),
-           ("s1_val", 0, "Seite 1 Dimmwert [1 Byte %]", "Side 1 dim value [1 byte %]"),
-           ("s2_val", 0, "Seite 2 Dimmwert [1 Byte %]", "Side 2 dim value [1 byte %]"),
-           ("s1_mot", 0, "Seite 1 Bewegung [1 Bit]", "Side 1 motion [1 bit]"),
-           ("s2_mot", 0, "Seite 2 Bewegung [1 Bit]", "Side 2 motion [1 bit]")]
-    raw += [("c%d_mot" % c, 0, "Kamera %d Bewegung [1 Bit]" % c, "Camera %d motion [1 bit]" % c) for c in range(1, CAMS + 1)]
-    raw += [("dark", 0, "Dunkel [1 Bit]", "Dark [1 bit]"),
-            ("s1_hand", 0, "Seite 1 Handbetrieb [1 Bit]", "Side 1 manual mode [1 bit]"),
-            ("s2_hand", 0, "Seite 2 Handbetrieb [1 Bit]", "Side 2 manual mode [1 bit]"),
-            ("status", "", "Status [Text]", "Status [text]"),
-            ("last", "", "Letztes Telegramm [Text]", "Last telegram [text]")]
-    for ident, lde, len_ in (("light", "Licht [1 Bit]", "light [1 bit]"), ("val", "Dimmwert [1 Byte %]", "dim value [1 byte %]"),
-                             ("fb", "Modus-Rueckmeldung 0/1/2/3 [Zahl]", "mode feedback 0/1/2/3 [number]")):
-        raw += [("c%d_%s" % (c, ident), 0, "Kamera %d %s" % (c, lde), "Camera %d %s" % (c, len_)) for c in range(1, CAMS + 1)]
-    raw.append(("lux_used", -1, "Helligkeit verwendet, -1=kein Sensor [Lux Zahl]", "Brightness used, -1=no sensor [lux number]"))
-    outs = [(i, v, "A%d %s" % (n + 1, d), "O%d %s" % (n + 1, e)) for n, (i, v, d, e) in enumerate(raw)]
-    return ins, outs
+        rows += [("c%d_%s" % (c, i), v, "Kamera %d %s" % (c, d), "Camera %d %s" % (c, e)) for i, v, d, e in cam]
+    return [(i, v, "%s%d %s" % (pre_de, n, d), "%s%d %s" % (pre_en, n, e)) for n, (i, v, d, e) in enumerate(rows, 1)]
 
 
-INPUTS, OUTPUTS = _build_lists()
+INPUTS = _build(GENERAL_INPUTS, SIDE_INPUTS, CAM_INPUTS, "E", "I")
+OUTPUTS = _build(GENERAL_OUTPUTS, SIDE_OUTPUTS, CAM_OUTPUTS, "A", "O")
 TEXT_OUTPUTS = ("status", "last")
 CHANNELS = ["s1", "s2"] + ["c%d" % c for c in range(1, CAMS + 1)]
 LIGHT_OUTPUTS = tuple("%s_%s" % (k, x) for k in CHANNELS for x in ("light", "val"))

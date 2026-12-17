@@ -1,7 +1,7 @@
 <!DOCTYPE html><html lang='de'><head><meta charset='utf-8'><title>14786 Kamera-Bewegung Licht (TCP)</title><style>body{font:14px/1.5 Arial,sans-serif;margin:16px;max-width:900px}table{border-collapse:collapse;width:100%}td,th{border:1px solid #ccc;padding:4px 6px;text-align:left;vertical-align:top}th{background:#eef}code{background:#f3f3f3;padding:0 3px}.w{background:#fff6e0;border-left:4px solid #e0a000;padding:6px 10px}</style></head><body>
-<h1>14786 Kamera-Bewegung Licht (TCP)</h1><p><b>ID 14786 &middot; Version 1.1</b></p><p>Kameras melden Bewegung als Text per TCP direkt an den HomeServer. Der Baustein schaltet damit Licht je Kamera und auf zwei Seiten (z. B. vorne/hinten), abhängig von der Helligkeit, mit Modus EIN/AUS/AUTO/SPERRE je Kamera. Bis zu 8 Kameras.</p><p class='w'>Stand 1.1: mit simulierten Kameras geprüft, noch nicht an einem echten HomeServer. Zuerst prüfen, ob der Port von den Kameras aus erreichbar ist (Ausgang „Letztes Telegramm“).</p>
+<h1>14786 Kamera-Bewegung Licht (TCP)</h1><p><b>ID 14786 &middot; Version 1.2</b></p><p>Kameras melden Bewegung als Text per TCP direkt an den HomeServer. Der Baustein schaltet damit Licht je Kamera und auf zwei Seiten (z. B. vorne/hinten), abhängig von der Helligkeit, mit Modus EIN/AUS/AUTO/SPERRE je Kamera. Bis zu 8 Kameras.</p><p class='w'>Stand 1.2: mit simulierten Kameras geprüft, noch nicht an einem echten HomeServer. Zuerst prüfen, ob der Port von den Kameras aus erreichbar ist (Ausgang „Letztes Telegramm“).</p>
 <h2>Telegramm</h2><ul><li><code>&lt;Objekt&gt;;&lt;Kennung&gt;;1</code>, z. B. <code>CAM;einfahrt;1</code> – Objekt = E2, Kennung = Eingang der Kamera.</li><li>Die Kamera wiederholt das Telegramm, solange die Regel aktiv ist. Eine Aus-Meldung braucht es nicht: ohne Telegramm endet die Bewegung nach E4. Wer mag, sendet <code>;0</code> – dann endet sie sofort.</li><li>Zeilenende ist egal. Es gibt keine Anmeldung; mit E3 nimmt der Baustein nur Telegramme bestimmter Adressen an. Den Port nicht ins Internet freigeben.</li></ul>
-<h2>Modus je Kamera</h2><ul><li><b>0 AUTO:</b> Helligkeit und Bewegung schalten. <b>1 EIN:</b> dauerhaft an mit dem Dimmwert „Bewegung“. <b>2 AUS:</b> dauerhaft aus. <b>3 SPERRE:</b> der aktuelle Zustand bleibt, es wird weder EIN noch AUS gesendet. Die Bewegung wird immer gemeldet.</li><li>EIN und AUS fallen nach E35 auf AUTO zurück, SPERRE nicht. Derselbe Modus noch einmal gewählt startet die Zeit nicht neu.</li><li>Beim Wechsel auf AUTO wird das Licht sofort nach Helligkeit und Bewegung neu bewertet, ein Handbetrieb ist damit beendet.</li><li><b>Gemeinsames Seitenlicht:</b> an, sobald eine Kamera der Seite auf EIN steht; sonst lösen nur Kameras auf AUTO aus. Stehen alle auf AUS, ist es aus.</li><li><b>HS-Neustart:</b> Modus und Restzeit bleiben erhalten; ist die Zeit inzwischen abgelaufen, gilt AUTO.</li><li>EIN und AUS werden beim Wechsel einmal gesendet. Wird danach am Taster geschaltet, hält der Baustein nicht dagegen.</li></ul>
+<h2>Modus je Kamera</h2><ul><li><b>0 AUTO:</b> Helligkeit und Bewegung schalten. <b>1 EIN:</b> dauerhaft an mit dem Dimmwert „Bewegung“. <b>2 AUS:</b> dauerhaft aus. <b>3 SPERRE:</b> der aktuelle Zustand bleibt, es wird weder EIN noch AUS gesendet. Die Bewegung wird immer gemeldet.</li><li>EIN und AUS fallen nach E12 auf AUTO zurück, SPERRE nicht. Derselbe Modus noch einmal gewählt startet die Zeit nicht neu.</li><li>Beim Wechsel auf AUTO wird das Licht sofort nach Helligkeit und Bewegung neu bewertet, ein Handbetrieb ist damit beendet.</li><li><b>Gemeinsames Seitenlicht:</b> an, sobald eine Kamera der Seite auf EIN steht; sonst lösen nur Kameras auf AUTO aus. Stehen alle auf AUS, ist es aus.</li><li><b>HS-Neustart:</b> Modus und Restzeit bleiben erhalten; ist die Zeit inzwischen abgelaufen, gilt AUTO.</li><li>EIN und AUS werden beim Wechsel einmal gesendet. Wird danach am Taster geschaltet, hält der Baustein nicht dagegen.</li></ul>
 <h2>Licht je Seite und je Kamera (AUTO)</h2><ul><li><b>EIN</b> bei Bewegung und dunkel. <b>AUS</b>, wenn nach dem Ende der Bewegung die Nachlaufzeit abgelaufen ist. Das Licht brennt nach dem letzten Telegramm also Timeout + Nachlaufzeit.</li><li><b>Von Hand eingeschaltet</b> (Status wird 1, ohne dass die Automatik geschaltet hat): Die Automatik schaltet nicht aus, bis der Status wieder 0 ist.</li><li><b>Von Hand ausgeschaltet</b>, während die Automatik an hatte: bleibt aus, bis die Bewegung einmal zu Ende war.</li><li>Ein Druck auf EIN, während die Automatik das Licht schon eingeschaltet hat, ändert den Status nicht und ist deshalb nicht erkennbar – das Licht geht nach der Nachlaufzeit aus.</li><li><b>HS-Neustart:</b> Der Baustein sendet kein AUS. Licht, das vorher die Automatik eingeschaltet hatte, übernimmt er (Nachlauf neu), anderes gilt als Handlicht.</li></ul>
 <h2>Einrichtung Axis-Kamera</h2><ul><li>Empfänger vom Typ TCP mit HomeServer-Adresse und Port E1 anlegen.</li><li>Regel: Bedingung = Szenario der AXIS Object Analytics, Aktion = Benachrichtigung über TCP senden, solange die Regel aktiv ist, alle 5 s; Nachricht = Telegramm.</li></ul>
 <h2>Eingänge</h2><table><tr><th>Eingang</th><th>Start</th><th>Hinweis</th></tr>
@@ -10,98 +10,98 @@
 <tr><td>E3 Erlaubte Absender-IPs, leer=alle [Text]</td><td></td><td>Adressen mit Komma getrennt, oder Netzanfang mit Punkt am Ende, z. B. <code>192.0.2.</code></td></tr>
 <tr><td>E4 Bewegung Timeout nach letztem Telegramm [s Zahl]</td><td>15</td><td>2–3× Sendeintervall der Kamera, z. B. 15 s bei 5 s.</td></tr>
 <tr><td>E5 Helligkeit 1, -1=ohne Sensor [Lux Zahl]</td><td>-1</td><td>Von der Wetterstation. Es zählt der höchste gültige Wert von Helligkeit 1 bis 3. -1 = nicht vorhanden; alle -1 = immer dunkel. Ein KO mit Wert 0 gilt als dunkel, bis der erste Messwert kommt.</td></tr>
-<tr><td>E6 Schwelle dunkel [Lux Zahl]</td><td>20</td><td>Darunter gilt es als dunkel.</td></tr>
-<tr><td>E7 Hysterese [Lux Zahl]</td><td>10</td><td>Hell erst ab Schwelle + Hysterese. Größer wählen als der Anteil, den das eigene Licht am Sensor ausmacht.</td></tr>
-<tr><td>E8 Grundhelligkeit Freigabe [1 Bit]</td><td>1</td><td>0 schaltet die Grundhelligkeit beider Seiten ab, z. B. nachts per Zeitschaltuhr. Bewegung schaltet weiter.</td></tr>
-<tr><td>E9 Seite 1 Nachlaufzeit [s Zahl]</td><td>180</td><td>Läuft ab Ende der Bewegung; neue Bewegung startet sie neu.</td></tr>
-<tr><td>E10 Seite 1 Sperre Automatik [1 Bit]</td><td>0</td><td>1 = wie Modus SPERRE für die Seite und alle ihre Kameras (bei Seite 3: Sperre der Seite 1): Zustand eingefroren, es wird weder EIN noch AUS gesendet.</td></tr>
-<tr><td>E11 Seite 1 Licht Status/Rückmeldung [1 Bit]</td><td>0</td><td>Status-KO des Aktorkanals, nicht das Schalt-KO. Nötig für den Handbetrieb.</td></tr>
-<tr><td>E12 Seite 1 Dimmwert bei Bewegung [% Zahl]</td><td>100</td><td>Wert am Dimmwert-Ausgang bei Bewegung.</td></tr>
-<tr><td>E13 Seite 1 Grundhelligkeit bei dunkel, 0=aus [% Zahl]</td><td>0</td><td>Wert bei Dunkelheit ohne Bewegung. 0 = keine Grundhelligkeit.</td></tr>
-<tr><td>E14 Seite 2 Nachlaufzeit [s Zahl]</td><td>180</td><td>Läuft ab Ende der Bewegung; neue Bewegung startet sie neu.</td></tr>
-<tr><td>E15 Seite 2 Sperre Automatik [1 Bit]</td><td>0</td><td>1 = wie Modus SPERRE für die Seite und alle ihre Kameras (bei Seite 3: Sperre der Seite 1): Zustand eingefroren, es wird weder EIN noch AUS gesendet.</td></tr>
-<tr><td>E16 Seite 2 Licht Status/Rückmeldung [1 Bit]</td><td>0</td><td>Status-KO des Aktorkanals, nicht das Schalt-KO. Nötig für den Handbetrieb.</td></tr>
-<tr><td>E17 Seite 2 Dimmwert bei Bewegung [% Zahl]</td><td>100</td><td>Wert am Dimmwert-Ausgang bei Bewegung.</td></tr>
-<tr><td>E18 Seite 2 Grundhelligkeit bei dunkel, 0=aus [% Zahl]</td><td>0</td><td>Wert bei Dunkelheit ohne Bewegung. 0 = keine Grundhelligkeit.</td></tr>
-<tr><td>E19 Kamera 1 Kennung [Text]</td><td></td><td>Genau der mittlere Teil des Telegramms. Leer = Platz unbenutzt.</td></tr>
-<tr><td>E20 Kamera 1 Seite 1, 2, 3=beide [Zahl]</td><td>1</td><td>Welche Seite die Kamera schaltet. 3 = beide. Das eigene Kameralicht nimmt Nachlauf und Dimmwerte dieser Seite, bei 3 die der Seite 1.</td></tr>
-<tr><td>E21 Kamera 2 Kennung [Text]</td><td></td><td>Genau der mittlere Teil des Telegramms. Leer = Platz unbenutzt.</td></tr>
-<tr><td>E22 Kamera 2 Seite 1, 2, 3=beide [Zahl]</td><td>1</td><td>Welche Seite die Kamera schaltet. 3 = beide. Das eigene Kameralicht nimmt Nachlauf und Dimmwerte dieser Seite, bei 3 die der Seite 1.</td></tr>
-<tr><td>E23 Kamera 3 Kennung [Text]</td><td></td><td>Genau der mittlere Teil des Telegramms. Leer = Platz unbenutzt.</td></tr>
-<tr><td>E24 Kamera 3 Seite 1, 2, 3=beide [Zahl]</td><td>1</td><td>Welche Seite die Kamera schaltet. 3 = beide. Das eigene Kameralicht nimmt Nachlauf und Dimmwerte dieser Seite, bei 3 die der Seite 1.</td></tr>
-<tr><td>E25 Kamera 4 Kennung [Text]</td><td></td><td>Genau der mittlere Teil des Telegramms. Leer = Platz unbenutzt.</td></tr>
-<tr><td>E26 Kamera 4 Seite 1, 2, 3=beide [Zahl]</td><td>1</td><td>Welche Seite die Kamera schaltet. 3 = beide. Das eigene Kameralicht nimmt Nachlauf und Dimmwerte dieser Seite, bei 3 die der Seite 1.</td></tr>
-<tr><td>E27 Kamera 5 Kennung [Text]</td><td></td><td>Genau der mittlere Teil des Telegramms. Leer = Platz unbenutzt.</td></tr>
-<tr><td>E28 Kamera 5 Seite 1, 2, 3=beide [Zahl]</td><td>1</td><td>Welche Seite die Kamera schaltet. 3 = beide. Das eigene Kameralicht nimmt Nachlauf und Dimmwerte dieser Seite, bei 3 die der Seite 1.</td></tr>
-<tr><td>E29 Kamera 6 Kennung [Text]</td><td></td><td>Genau der mittlere Teil des Telegramms. Leer = Platz unbenutzt.</td></tr>
-<tr><td>E30 Kamera 6 Seite 1, 2, 3=beide [Zahl]</td><td>1</td><td>Welche Seite die Kamera schaltet. 3 = beide. Das eigene Kameralicht nimmt Nachlauf und Dimmwerte dieser Seite, bei 3 die der Seite 1.</td></tr>
-<tr><td>E31 Kamera 7 Kennung [Text]</td><td></td><td>Genau der mittlere Teil des Telegramms. Leer = Platz unbenutzt.</td></tr>
-<tr><td>E32 Kamera 7 Seite 1, 2, 3=beide [Zahl]</td><td>1</td><td>Welche Seite die Kamera schaltet. 3 = beide. Das eigene Kameralicht nimmt Nachlauf und Dimmwerte dieser Seite, bei 3 die der Seite 1.</td></tr>
-<tr><td>E33 Kamera 8 Kennung [Text]</td><td></td><td>Genau der mittlere Teil des Telegramms. Leer = Platz unbenutzt.</td></tr>
-<tr><td>E34 Kamera 8 Seite 1, 2, 3=beide [Zahl]</td><td>1</td><td>Welche Seite die Kamera schaltet. 3 = beide. Das eigene Kameralicht nimmt Nachlauf und Dimmwerte dieser Seite, bei 3 die der Seite 1.</td></tr>
-<tr><td>E35 Rückfallzeit EIN/AUS auf AUTO, 0=nie [h Zahl]</td><td>12</td><td>EIN und AUS fallen nach dieser Zeit auf AUTO zurück. Kommazahl möglich. SPERRE fällt nicht zurück.</td></tr>
-<tr><td>E36 Kamera 1 Modus 0=AUTO 1=EIN 2=AUS 3=SPERRE [Zahl]</td><td>0</td><td>Aus der QC-Szene. Die Rückmeldung der Kamera darf auf demselben KO liegen. Andere Werte werden ignoriert.</td></tr>
-<tr><td>E37 Kamera 2 Modus 0=AUTO 1=EIN 2=AUS 3=SPERRE [Zahl]</td><td>0</td><td>Aus der QC-Szene. Die Rückmeldung der Kamera darf auf demselben KO liegen. Andere Werte werden ignoriert.</td></tr>
-<tr><td>E38 Kamera 3 Modus 0=AUTO 1=EIN 2=AUS 3=SPERRE [Zahl]</td><td>0</td><td>Aus der QC-Szene. Die Rückmeldung der Kamera darf auf demselben KO liegen. Andere Werte werden ignoriert.</td></tr>
-<tr><td>E39 Kamera 4 Modus 0=AUTO 1=EIN 2=AUS 3=SPERRE [Zahl]</td><td>0</td><td>Aus der QC-Szene. Die Rückmeldung der Kamera darf auf demselben KO liegen. Andere Werte werden ignoriert.</td></tr>
-<tr><td>E40 Kamera 5 Modus 0=AUTO 1=EIN 2=AUS 3=SPERRE [Zahl]</td><td>0</td><td>Aus der QC-Szene. Die Rückmeldung der Kamera darf auf demselben KO liegen. Andere Werte werden ignoriert.</td></tr>
-<tr><td>E41 Kamera 6 Modus 0=AUTO 1=EIN 2=AUS 3=SPERRE [Zahl]</td><td>0</td><td>Aus der QC-Szene. Die Rückmeldung der Kamera darf auf demselben KO liegen. Andere Werte werden ignoriert.</td></tr>
-<tr><td>E42 Kamera 7 Modus 0=AUTO 1=EIN 2=AUS 3=SPERRE [Zahl]</td><td>0</td><td>Aus der QC-Szene. Die Rückmeldung der Kamera darf auf demselben KO liegen. Andere Werte werden ignoriert.</td></tr>
-<tr><td>E43 Kamera 8 Modus 0=AUTO 1=EIN 2=AUS 3=SPERRE [Zahl]</td><td>0</td><td>Aus der QC-Szene. Die Rückmeldung der Kamera darf auf demselben KO liegen. Andere Werte werden ignoriert.</td></tr>
-<tr><td>E44 Kamera 1 Licht Status/Rückmeldung [1 Bit]</td><td>0</td><td>Status-KO des Aktorkanals, nicht das Schalt-KO. Nötig für den Handbetrieb.</td></tr>
-<tr><td>E45 Kamera 2 Licht Status/Rückmeldung [1 Bit]</td><td>0</td><td>Status-KO des Aktorkanals, nicht das Schalt-KO. Nötig für den Handbetrieb.</td></tr>
-<tr><td>E46 Kamera 3 Licht Status/Rückmeldung [1 Bit]</td><td>0</td><td>Status-KO des Aktorkanals, nicht das Schalt-KO. Nötig für den Handbetrieb.</td></tr>
-<tr><td>E47 Kamera 4 Licht Status/Rückmeldung [1 Bit]</td><td>0</td><td>Status-KO des Aktorkanals, nicht das Schalt-KO. Nötig für den Handbetrieb.</td></tr>
-<tr><td>E48 Kamera 5 Licht Status/Rückmeldung [1 Bit]</td><td>0</td><td>Status-KO des Aktorkanals, nicht das Schalt-KO. Nötig für den Handbetrieb.</td></tr>
-<tr><td>E49 Kamera 6 Licht Status/Rückmeldung [1 Bit]</td><td>0</td><td>Status-KO des Aktorkanals, nicht das Schalt-KO. Nötig für den Handbetrieb.</td></tr>
+<tr><td>E6 Helligkeit 2, -1=ohne Sensor [Lux Zahl]</td><td>-1</td><td>Weiterer Sensor, wie Helligkeit 1.</td></tr>
+<tr><td>E7 Helligkeit 3, -1=ohne Sensor [Lux Zahl]</td><td>-1</td><td>Weiterer Sensor, wie Helligkeit 1.</td></tr>
+<tr><td>E8 Helligkeit Ausfall ohne Telegramm nach, 0=nie [min Zahl]</td><td>120</td><td>Ein Sensor ohne Telegramm in dieser Zeit wird ignoriert, bis er wieder sendet. Sind alle still, gilt es als dunkel. Sensoren zyklisch senden lassen, sonst 0. Feste Werte zum Testen laufen ebenfalls ab.</td></tr>
+<tr><td>E9 Schwelle dunkel [Lux Zahl]</td><td>20</td><td>Darunter gilt es als dunkel.</td></tr>
+<tr><td>E10 Hysterese [Lux Zahl]</td><td>10</td><td>Hell erst ab Schwelle + Hysterese. Größer wählen als der Anteil, den das eigene Licht am Sensor ausmacht.</td></tr>
+<tr><td>E11 Grundhelligkeit Freigabe [1 Bit]</td><td>1</td><td>0 schaltet die Grundhelligkeit beider Seiten ab, z. B. nachts per Zeitschaltuhr. Bewegung schaltet weiter.</td></tr>
+<tr><td>E12 Rückfallzeit EIN/AUS auf AUTO, 0=nie [h Zahl]</td><td>12</td><td>EIN und AUS fallen nach dieser Zeit auf AUTO zurück. Kommazahl möglich. SPERRE fällt nicht zurück.</td></tr>
+<tr><td>E13 Seite 1 Nachlaufzeit [s Zahl]</td><td>180</td><td>Läuft ab Ende der Bewegung; neue Bewegung startet sie neu.</td></tr>
+<tr><td>E14 Seite 1 Sperre Automatik [1 Bit]</td><td>0</td><td>1 = wie Modus SPERRE für die Seite und alle ihre Kameras (bei Seite 3: Sperre der Seite 1): Zustand eingefroren, es wird weder EIN noch AUS gesendet.</td></tr>
+<tr><td>E15 Seite 1 Licht Status/Rückmeldung [1 Bit]</td><td>0</td><td>Status-KO des Aktorkanals, nicht das Schalt-KO. Nötig für den Handbetrieb.</td></tr>
+<tr><td>E16 Seite 1 Dimmwert bei Bewegung [% Zahl]</td><td>100</td><td>Wert am Dimmwert-Ausgang bei Bewegung.</td></tr>
+<tr><td>E17 Seite 1 Grundhelligkeit bei dunkel, 0=aus [% Zahl]</td><td>0</td><td>Wert bei Dunkelheit ohne Bewegung. 0 = keine Grundhelligkeit.</td></tr>
+<tr><td>E18 Seite 2 Nachlaufzeit [s Zahl]</td><td>180</td><td>Läuft ab Ende der Bewegung; neue Bewegung startet sie neu.</td></tr>
+<tr><td>E19 Seite 2 Sperre Automatik [1 Bit]</td><td>0</td><td>1 = wie Modus SPERRE für die Seite und alle ihre Kameras (bei Seite 3: Sperre der Seite 1): Zustand eingefroren, es wird weder EIN noch AUS gesendet.</td></tr>
+<tr><td>E20 Seite 2 Licht Status/Rückmeldung [1 Bit]</td><td>0</td><td>Status-KO des Aktorkanals, nicht das Schalt-KO. Nötig für den Handbetrieb.</td></tr>
+<tr><td>E21 Seite 2 Dimmwert bei Bewegung [% Zahl]</td><td>100</td><td>Wert am Dimmwert-Ausgang bei Bewegung.</td></tr>
+<tr><td>E22 Seite 2 Grundhelligkeit bei dunkel, 0=aus [% Zahl]</td><td>0</td><td>Wert bei Dunkelheit ohne Bewegung. 0 = keine Grundhelligkeit.</td></tr>
+<tr><td>E23 Kamera 1 Kennung [Text]</td><td></td><td>Genau der mittlere Teil des Telegramms. Leer = Platz unbenutzt.</td></tr>
+<tr><td>E24 Kamera 1 Seite 1, 2, 3=beide [Zahl]</td><td>1</td><td>Welche Seite die Kamera schaltet. 3 = beide. Das eigene Kameralicht nimmt Nachlauf und Dimmwerte dieser Seite, bei 3 die der Seite 1.</td></tr>
+<tr><td>E25 Kamera 1 Modus 0=AUTO 1=EIN 2=AUS 3=SPERRE [Zahl]</td><td>0</td><td>Aus der QC-Szene. Die Rückmeldung der Kamera darf auf demselben KO liegen. Andere Werte werden ignoriert.</td></tr>
+<tr><td>E26 Kamera 1 Licht Status/Rückmeldung [1 Bit]</td><td>0</td><td>Status-KO des Aktorkanals, nicht das Schalt-KO. Nötig für den Handbetrieb.</td></tr>
+<tr><td>E27 Kamera 2 Kennung [Text]</td><td></td><td>Genau der mittlere Teil des Telegramms. Leer = Platz unbenutzt.</td></tr>
+<tr><td>E28 Kamera 2 Seite 1, 2, 3=beide [Zahl]</td><td>1</td><td>Welche Seite die Kamera schaltet. 3 = beide. Das eigene Kameralicht nimmt Nachlauf und Dimmwerte dieser Seite, bei 3 die der Seite 1.</td></tr>
+<tr><td>E29 Kamera 2 Modus 0=AUTO 1=EIN 2=AUS 3=SPERRE [Zahl]</td><td>0</td><td>Aus der QC-Szene. Die Rückmeldung der Kamera darf auf demselben KO liegen. Andere Werte werden ignoriert.</td></tr>
+<tr><td>E30 Kamera 2 Licht Status/Rückmeldung [1 Bit]</td><td>0</td><td>Status-KO des Aktorkanals, nicht das Schalt-KO. Nötig für den Handbetrieb.</td></tr>
+<tr><td>E31 Kamera 3 Kennung [Text]</td><td></td><td>Genau der mittlere Teil des Telegramms. Leer = Platz unbenutzt.</td></tr>
+<tr><td>E32 Kamera 3 Seite 1, 2, 3=beide [Zahl]</td><td>1</td><td>Welche Seite die Kamera schaltet. 3 = beide. Das eigene Kameralicht nimmt Nachlauf und Dimmwerte dieser Seite, bei 3 die der Seite 1.</td></tr>
+<tr><td>E33 Kamera 3 Modus 0=AUTO 1=EIN 2=AUS 3=SPERRE [Zahl]</td><td>0</td><td>Aus der QC-Szene. Die Rückmeldung der Kamera darf auf demselben KO liegen. Andere Werte werden ignoriert.</td></tr>
+<tr><td>E34 Kamera 3 Licht Status/Rückmeldung [1 Bit]</td><td>0</td><td>Status-KO des Aktorkanals, nicht das Schalt-KO. Nötig für den Handbetrieb.</td></tr>
+<tr><td>E35 Kamera 4 Kennung [Text]</td><td></td><td>Genau der mittlere Teil des Telegramms. Leer = Platz unbenutzt.</td></tr>
+<tr><td>E36 Kamera 4 Seite 1, 2, 3=beide [Zahl]</td><td>1</td><td>Welche Seite die Kamera schaltet. 3 = beide. Das eigene Kameralicht nimmt Nachlauf und Dimmwerte dieser Seite, bei 3 die der Seite 1.</td></tr>
+<tr><td>E37 Kamera 4 Modus 0=AUTO 1=EIN 2=AUS 3=SPERRE [Zahl]</td><td>0</td><td>Aus der QC-Szene. Die Rückmeldung der Kamera darf auf demselben KO liegen. Andere Werte werden ignoriert.</td></tr>
+<tr><td>E38 Kamera 4 Licht Status/Rückmeldung [1 Bit]</td><td>0</td><td>Status-KO des Aktorkanals, nicht das Schalt-KO. Nötig für den Handbetrieb.</td></tr>
+<tr><td>E39 Kamera 5 Kennung [Text]</td><td></td><td>Genau der mittlere Teil des Telegramms. Leer = Platz unbenutzt.</td></tr>
+<tr><td>E40 Kamera 5 Seite 1, 2, 3=beide [Zahl]</td><td>1</td><td>Welche Seite die Kamera schaltet. 3 = beide. Das eigene Kameralicht nimmt Nachlauf und Dimmwerte dieser Seite, bei 3 die der Seite 1.</td></tr>
+<tr><td>E41 Kamera 5 Modus 0=AUTO 1=EIN 2=AUS 3=SPERRE [Zahl]</td><td>0</td><td>Aus der QC-Szene. Die Rückmeldung der Kamera darf auf demselben KO liegen. Andere Werte werden ignoriert.</td></tr>
+<tr><td>E42 Kamera 5 Licht Status/Rückmeldung [1 Bit]</td><td>0</td><td>Status-KO des Aktorkanals, nicht das Schalt-KO. Nötig für den Handbetrieb.</td></tr>
+<tr><td>E43 Kamera 6 Kennung [Text]</td><td></td><td>Genau der mittlere Teil des Telegramms. Leer = Platz unbenutzt.</td></tr>
+<tr><td>E44 Kamera 6 Seite 1, 2, 3=beide [Zahl]</td><td>1</td><td>Welche Seite die Kamera schaltet. 3 = beide. Das eigene Kameralicht nimmt Nachlauf und Dimmwerte dieser Seite, bei 3 die der Seite 1.</td></tr>
+<tr><td>E45 Kamera 6 Modus 0=AUTO 1=EIN 2=AUS 3=SPERRE [Zahl]</td><td>0</td><td>Aus der QC-Szene. Die Rückmeldung der Kamera darf auf demselben KO liegen. Andere Werte werden ignoriert.</td></tr>
+<tr><td>E46 Kamera 6 Licht Status/Rückmeldung [1 Bit]</td><td>0</td><td>Status-KO des Aktorkanals, nicht das Schalt-KO. Nötig für den Handbetrieb.</td></tr>
+<tr><td>E47 Kamera 7 Kennung [Text]</td><td></td><td>Genau der mittlere Teil des Telegramms. Leer = Platz unbenutzt.</td></tr>
+<tr><td>E48 Kamera 7 Seite 1, 2, 3=beide [Zahl]</td><td>1</td><td>Welche Seite die Kamera schaltet. 3 = beide. Das eigene Kameralicht nimmt Nachlauf und Dimmwerte dieser Seite, bei 3 die der Seite 1.</td></tr>
+<tr><td>E49 Kamera 7 Modus 0=AUTO 1=EIN 2=AUS 3=SPERRE [Zahl]</td><td>0</td><td>Aus der QC-Szene. Die Rückmeldung der Kamera darf auf demselben KO liegen. Andere Werte werden ignoriert.</td></tr>
 <tr><td>E50 Kamera 7 Licht Status/Rückmeldung [1 Bit]</td><td>0</td><td>Status-KO des Aktorkanals, nicht das Schalt-KO. Nötig für den Handbetrieb.</td></tr>
-<tr><td>E51 Kamera 8 Licht Status/Rückmeldung [1 Bit]</td><td>0</td><td>Status-KO des Aktorkanals, nicht das Schalt-KO. Nötig für den Handbetrieb.</td></tr>
-<tr><td>E52 Helligkeit 2, -1=ohne Sensor [Lux Zahl]</td><td>-1</td><td>Weiterer Sensor, wie Helligkeit 1.</td></tr>
-<tr><td>E53 Helligkeit 3, -1=ohne Sensor [Lux Zahl]</td><td>-1</td><td>Weiterer Sensor, wie Helligkeit 1.</td></tr>
-<tr><td>E54 Helligkeit Ausfall ohne Telegramm nach, 0=nie [min Zahl]</td><td>120</td><td>Ein Sensor ohne Telegramm in dieser Zeit wird ignoriert, bis er wieder sendet. Sind alle still, gilt es als dunkel. Sensoren zyklisch senden lassen, sonst 0. Feste Werte zum Testen laufen ebenfalls ab.</td></tr>
+<tr><td>E51 Kamera 8 Kennung [Text]</td><td></td><td>Genau der mittlere Teil des Telegramms. Leer = Platz unbenutzt.</td></tr>
+<tr><td>E52 Kamera 8 Seite 1, 2, 3=beide [Zahl]</td><td>1</td><td>Welche Seite die Kamera schaltet. 3 = beide. Das eigene Kameralicht nimmt Nachlauf und Dimmwerte dieser Seite, bei 3 die der Seite 1.</td></tr>
+<tr><td>E53 Kamera 8 Modus 0=AUTO 1=EIN 2=AUS 3=SPERRE [Zahl]</td><td>0</td><td>Aus der QC-Szene. Die Rückmeldung der Kamera darf auf demselben KO liegen. Andere Werte werden ignoriert.</td></tr>
+<tr><td>E54 Kamera 8 Licht Status/Rückmeldung [1 Bit]</td><td>0</td><td>Status-KO des Aktorkanals, nicht das Schalt-KO. Nötig für den Handbetrieb.</td></tr>
 </table><h2>Ausgänge</h2><table><tr><th>Ausgang</th><th>Hinweis</th></tr>
-<tr><td>A1 Seite 1 Licht [1 Bit]</td><td>1, solange der Dimmwert größer 0 ist (auch bei Grundhelligkeit).</td></tr>
-<tr><td>A2 Seite 2 Licht [1 Bit]</td><td>1, solange der Dimmwert größer 0 ist (auch bei Grundhelligkeit).</td></tr>
-<tr><td>A3 Seite 1 Dimmwert [1 Byte %]</td><td>0–100 %. Für dimmbare Kanäle statt des 1-Bit-Ausgangs.</td></tr>
-<tr><td>A4 Seite 2 Dimmwert [1 Byte %]</td><td>0–100 %. Für dimmbare Kanäle statt des 1-Bit-Ausgangs.</td></tr>
+<tr><td>A1 Status [Text]</td><td>z. B. „Bereit Port 8096, 5 Kamera(s), dunkel, S1 an, S2 aus“.</td></tr>
+<tr><td>A2 Letztes Telegramm [Text]</td><td>Uhrzeit, Absender, Kennung – auch unbekannte und ungültige. Hilft bei der Inbetriebnahme.</td></tr>
+<tr><td>A3 Dunkel [1 Bit]</td><td></td></tr>
+<tr><td>A4 Helligkeit verwendet, -1=kein Sensor [Lux Zahl]</td><td>Höchster gültiger Wert, mit dem gerade gerechnet wird.</td></tr>
 <tr><td>A5 Seite 1 Bewegung [1 Bit]</td><td>Unabhängig von Helligkeit und Sperre.</td></tr>
-<tr><td>A6 Seite 2 Bewegung [1 Bit]</td><td>Unabhängig von Helligkeit und Sperre.</td></tr>
-<tr><td>A7 Kamera 1 Bewegung [1 Bit]</td><td>Unabhängig von Helligkeit und Sperre.</td></tr>
-<tr><td>A8 Kamera 2 Bewegung [1 Bit]</td><td>Unabhängig von Helligkeit und Sperre.</td></tr>
-<tr><td>A9 Kamera 3 Bewegung [1 Bit]</td><td>Unabhängig von Helligkeit und Sperre.</td></tr>
-<tr><td>A10 Kamera 4 Bewegung [1 Bit]</td><td>Unabhängig von Helligkeit und Sperre.</td></tr>
-<tr><td>A11 Kamera 5 Bewegung [1 Bit]</td><td>Unabhängig von Helligkeit und Sperre.</td></tr>
-<tr><td>A12 Kamera 6 Bewegung [1 Bit]</td><td>Unabhängig von Helligkeit und Sperre.</td></tr>
-<tr><td>A13 Kamera 7 Bewegung [1 Bit]</td><td>Unabhängig von Helligkeit und Sperre.</td></tr>
-<tr><td>A14 Kamera 8 Bewegung [1 Bit]</td><td>Unabhängig von Helligkeit und Sperre.</td></tr>
-<tr><td>A15 Dunkel [1 Bit]</td><td></td></tr>
-<tr><td>A16 Seite 1 Handbetrieb [1 Bit]</td><td>1 = von Hand eingeschaltet, Automatik wartet bis Status 0.</td></tr>
-<tr><td>A17 Seite 2 Handbetrieb [1 Bit]</td><td>1 = von Hand eingeschaltet, Automatik wartet bis Status 0.</td></tr>
-<tr><td>A18 Status [Text]</td><td>z. B. „Bereit Port 8096, 5 Kamera(s), dunkel, S1 an, S2 aus“.</td></tr>
-<tr><td>A19 Letztes Telegramm [Text]</td><td>Uhrzeit, Absender, Kennung – auch unbekannte und ungültige. Hilft bei der Inbetriebnahme.</td></tr>
-<tr><td>A20 Kamera 1 Licht [1 Bit]</td><td>1, solange der Dimmwert größer 0 ist (auch bei Grundhelligkeit).</td></tr>
-<tr><td>A21 Kamera 2 Licht [1 Bit]</td><td>1, solange der Dimmwert größer 0 ist (auch bei Grundhelligkeit).</td></tr>
+<tr><td>A6 Seite 1 Licht [1 Bit]</td><td>1, solange der Dimmwert größer 0 ist (auch bei Grundhelligkeit).</td></tr>
+<tr><td>A7 Seite 1 Dimmwert [1 Byte %]</td><td>0–100 %. Für dimmbare Kanäle statt des 1-Bit-Ausgangs.</td></tr>
+<tr><td>A8 Seite 1 Handbetrieb [1 Bit]</td><td>1 = von Hand eingeschaltet, Automatik wartet bis Status 0.</td></tr>
+<tr><td>A9 Seite 2 Bewegung [1 Bit]</td><td>Unabhängig von Helligkeit und Sperre.</td></tr>
+<tr><td>A10 Seite 2 Licht [1 Bit]</td><td>1, solange der Dimmwert größer 0 ist (auch bei Grundhelligkeit).</td></tr>
+<tr><td>A11 Seite 2 Dimmwert [1 Byte %]</td><td>0–100 %. Für dimmbare Kanäle statt des 1-Bit-Ausgangs.</td></tr>
+<tr><td>A12 Seite 2 Handbetrieb [1 Bit]</td><td>1 = von Hand eingeschaltet, Automatik wartet bis Status 0.</td></tr>
+<tr><td>A13 Kamera 1 Bewegung [1 Bit]</td><td>Unabhängig von Helligkeit und Sperre.</td></tr>
+<tr><td>A14 Kamera 1 Licht [1 Bit]</td><td>1, solange der Dimmwert größer 0 ist (auch bei Grundhelligkeit).</td></tr>
+<tr><td>A15 Kamera 1 Dimmwert [1 Byte %]</td><td>0–100 %. Für dimmbare Kanäle statt des 1-Bit-Ausgangs.</td></tr>
+<tr><td>A16 Kamera 1 Modus-Rückmeldung 0/1/2/3 [Zahl]</td><td>Gewählter Modus; nach dem Rückfall wieder 0. Wird auch beim HS-Start gesendet.</td></tr>
+<tr><td>A17 Kamera 2 Bewegung [1 Bit]</td><td>Unabhängig von Helligkeit und Sperre.</td></tr>
+<tr><td>A18 Kamera 2 Licht [1 Bit]</td><td>1, solange der Dimmwert größer 0 ist (auch bei Grundhelligkeit).</td></tr>
+<tr><td>A19 Kamera 2 Dimmwert [1 Byte %]</td><td>0–100 %. Für dimmbare Kanäle statt des 1-Bit-Ausgangs.</td></tr>
+<tr><td>A20 Kamera 2 Modus-Rückmeldung 0/1/2/3 [Zahl]</td><td>Gewählter Modus; nach dem Rückfall wieder 0. Wird auch beim HS-Start gesendet.</td></tr>
+<tr><td>A21 Kamera 3 Bewegung [1 Bit]</td><td>Unabhängig von Helligkeit und Sperre.</td></tr>
 <tr><td>A22 Kamera 3 Licht [1 Bit]</td><td>1, solange der Dimmwert größer 0 ist (auch bei Grundhelligkeit).</td></tr>
-<tr><td>A23 Kamera 4 Licht [1 Bit]</td><td>1, solange der Dimmwert größer 0 ist (auch bei Grundhelligkeit).</td></tr>
-<tr><td>A24 Kamera 5 Licht [1 Bit]</td><td>1, solange der Dimmwert größer 0 ist (auch bei Grundhelligkeit).</td></tr>
-<tr><td>A25 Kamera 6 Licht [1 Bit]</td><td>1, solange der Dimmwert größer 0 ist (auch bei Grundhelligkeit).</td></tr>
-<tr><td>A26 Kamera 7 Licht [1 Bit]</td><td>1, solange der Dimmwert größer 0 ist (auch bei Grundhelligkeit).</td></tr>
-<tr><td>A27 Kamera 8 Licht [1 Bit]</td><td>1, solange der Dimmwert größer 0 ist (auch bei Grundhelligkeit).</td></tr>
-<tr><td>A28 Kamera 1 Dimmwert [1 Byte %]</td><td>0–100 %. Für dimmbare Kanäle statt des 1-Bit-Ausgangs.</td></tr>
-<tr><td>A29 Kamera 2 Dimmwert [1 Byte %]</td><td>0–100 %. Für dimmbare Kanäle statt des 1-Bit-Ausgangs.</td></tr>
-<tr><td>A30 Kamera 3 Dimmwert [1 Byte %]</td><td>0–100 %. Für dimmbare Kanäle statt des 1-Bit-Ausgangs.</td></tr>
-<tr><td>A31 Kamera 4 Dimmwert [1 Byte %]</td><td>0–100 %. Für dimmbare Kanäle statt des 1-Bit-Ausgangs.</td></tr>
-<tr><td>A32 Kamera 5 Dimmwert [1 Byte %]</td><td>0–100 %. Für dimmbare Kanäle statt des 1-Bit-Ausgangs.</td></tr>
-<tr><td>A33 Kamera 6 Dimmwert [1 Byte %]</td><td>0–100 %. Für dimmbare Kanäle statt des 1-Bit-Ausgangs.</td></tr>
-<tr><td>A34 Kamera 7 Dimmwert [1 Byte %]</td><td>0–100 %. Für dimmbare Kanäle statt des 1-Bit-Ausgangs.</td></tr>
-<tr><td>A35 Kamera 8 Dimmwert [1 Byte %]</td><td>0–100 %. Für dimmbare Kanäle statt des 1-Bit-Ausgangs.</td></tr>
-<tr><td>A36 Kamera 1 Modus-Rückmeldung 0/1/2/3 [Zahl]</td><td>Gewählter Modus; nach dem Rückfall wieder 0. Wird auch beim HS-Start gesendet.</td></tr>
-<tr><td>A37 Kamera 2 Modus-Rückmeldung 0/1/2/3 [Zahl]</td><td>Gewählter Modus; nach dem Rückfall wieder 0. Wird auch beim HS-Start gesendet.</td></tr>
-<tr><td>A38 Kamera 3 Modus-Rückmeldung 0/1/2/3 [Zahl]</td><td>Gewählter Modus; nach dem Rückfall wieder 0. Wird auch beim HS-Start gesendet.</td></tr>
-<tr><td>A39 Kamera 4 Modus-Rückmeldung 0/1/2/3 [Zahl]</td><td>Gewählter Modus; nach dem Rückfall wieder 0. Wird auch beim HS-Start gesendet.</td></tr>
-<tr><td>A40 Kamera 5 Modus-Rückmeldung 0/1/2/3 [Zahl]</td><td>Gewählter Modus; nach dem Rückfall wieder 0. Wird auch beim HS-Start gesendet.</td></tr>
-<tr><td>A41 Kamera 6 Modus-Rückmeldung 0/1/2/3 [Zahl]</td><td>Gewählter Modus; nach dem Rückfall wieder 0. Wird auch beim HS-Start gesendet.</td></tr>
-<tr><td>A42 Kamera 7 Modus-Rückmeldung 0/1/2/3 [Zahl]</td><td>Gewählter Modus; nach dem Rückfall wieder 0. Wird auch beim HS-Start gesendet.</td></tr>
-<tr><td>A43 Kamera 8 Modus-Rückmeldung 0/1/2/3 [Zahl]</td><td>Gewählter Modus; nach dem Rückfall wieder 0. Wird auch beim HS-Start gesendet.</td></tr>
-<tr><td>A44 Helligkeit verwendet, -1=kein Sensor [Lux Zahl]</td><td>Höchster gültiger Wert, mit dem gerade gerechnet wird.</td></tr>
-</table><h2>Versionen</h2><ul><li><b>1.1</b> – Modus AUTO/EIN/AUS/SPERRE je Kamera mit Rückfall auf AUTO und Rückmeldung, eigenes Licht je Kamera und drei Helligkeitssensoren mit Maximum und Ausfallzeit (E35–E54, A20–A44 neu, E1–E34 und A1–A19 gleiche Nummern). Geändert: Sperre je Seite friert den Zustand ein, bisher schaltete sie Automatik-Licht aus.</li><li><b>1.0</b> – erste Version</li></ul></body></html>
+<tr><td>A23 Kamera 3 Dimmwert [1 Byte %]</td><td>0–100 %. Für dimmbare Kanäle statt des 1-Bit-Ausgangs.</td></tr>
+<tr><td>A24 Kamera 3 Modus-Rückmeldung 0/1/2/3 [Zahl]</td><td>Gewählter Modus; nach dem Rückfall wieder 0. Wird auch beim HS-Start gesendet.</td></tr>
+<tr><td>A25 Kamera 4 Bewegung [1 Bit]</td><td>Unabhängig von Helligkeit und Sperre.</td></tr>
+<tr><td>A26 Kamera 4 Licht [1 Bit]</td><td>1, solange der Dimmwert größer 0 ist (auch bei Grundhelligkeit).</td></tr>
+<tr><td>A27 Kamera 4 Dimmwert [1 Byte %]</td><td>0–100 %. Für dimmbare Kanäle statt des 1-Bit-Ausgangs.</td></tr>
+<tr><td>A28 Kamera 4 Modus-Rückmeldung 0/1/2/3 [Zahl]</td><td>Gewählter Modus; nach dem Rückfall wieder 0. Wird auch beim HS-Start gesendet.</td></tr>
+<tr><td>A29 Kamera 5 Bewegung [1 Bit]</td><td>Unabhängig von Helligkeit und Sperre.</td></tr>
+<tr><td>A30 Kamera 5 Licht [1 Bit]</td><td>1, solange der Dimmwert größer 0 ist (auch bei Grundhelligkeit).</td></tr>
+<tr><td>A31 Kamera 5 Dimmwert [1 Byte %]</td><td>0–100 %. Für dimmbare Kanäle statt des 1-Bit-Ausgangs.</td></tr>
+<tr><td>A32 Kamera 5 Modus-Rückmeldung 0/1/2/3 [Zahl]</td><td>Gewählter Modus; nach dem Rückfall wieder 0. Wird auch beim HS-Start gesendet.</td></tr>
+<tr><td>A33 Kamera 6 Bewegung [1 Bit]</td><td>Unabhängig von Helligkeit und Sperre.</td></tr>
+<tr><td>A34 Kamera 6 Licht [1 Bit]</td><td>1, solange der Dimmwert größer 0 ist (auch bei Grundhelligkeit).</td></tr>
+<tr><td>A35 Kamera 6 Dimmwert [1 Byte %]</td><td>0–100 %. Für dimmbare Kanäle statt des 1-Bit-Ausgangs.</td></tr>
+<tr><td>A36 Kamera 6 Modus-Rückmeldung 0/1/2/3 [Zahl]</td><td>Gewählter Modus; nach dem Rückfall wieder 0. Wird auch beim HS-Start gesendet.</td></tr>
+<tr><td>A37 Kamera 7 Bewegung [1 Bit]</td><td>Unabhängig von Helligkeit und Sperre.</td></tr>
+<tr><td>A38 Kamera 7 Licht [1 Bit]</td><td>1, solange der Dimmwert größer 0 ist (auch bei Grundhelligkeit).</td></tr>
+<tr><td>A39 Kamera 7 Dimmwert [1 Byte %]</td><td>0–100 %. Für dimmbare Kanäle statt des 1-Bit-Ausgangs.</td></tr>
+<tr><td>A40 Kamera 7 Modus-Rückmeldung 0/1/2/3 [Zahl]</td><td>Gewählter Modus; nach dem Rückfall wieder 0. Wird auch beim HS-Start gesendet.</td></tr>
+<tr><td>A41 Kamera 8 Bewegung [1 Bit]</td><td>Unabhängig von Helligkeit und Sperre.</td></tr>
+<tr><td>A42 Kamera 8 Licht [1 Bit]</td><td>1, solange der Dimmwert größer 0 ist (auch bei Grundhelligkeit).</td></tr>
+<tr><td>A43 Kamera 8 Dimmwert [1 Byte %]</td><td>0–100 %. Für dimmbare Kanäle statt des 1-Bit-Ausgangs.</td></tr>
+<tr><td>A44 Kamera 8 Modus-Rückmeldung 0/1/2/3 [Zahl]</td><td>Gewählter Modus; nach dem Rückfall wieder 0. Wird auch beim HS-Start gesendet.</td></tr>
+</table><h2>Versionen</h2><ul><li><b>1.2</b> – Ein- und Ausgänge gruppiert: zentral, Seite 1, Seite 2, dann je Kamera ein Block. Nummern geändert: Baustein im Logikblatt löschen, neu einsetzen und neu verbinden. Funktion wie 1.1.</li><li><b>1.1</b> – Modus AUTO/EIN/AUS/SPERRE je Kamera mit Rückfall auf AUTO und Rückmeldung, eigenes Licht je Kamera und drei Helligkeitssensoren mit Maximum und Ausfallzeit. Geändert: Sperre je Seite friert den Zustand ein, bisher schaltete sie Automatik-Licht aus.</li><li><b>1.0</b> – erste Version</li></ul></body></html>
