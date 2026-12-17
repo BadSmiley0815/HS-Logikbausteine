@@ -29,7 +29,7 @@ Stand 17.12.2026 · ID-Bereich 14770–14789 · nächste freie ID **14787**
 | 14783 | [Kamera-Proxy](14783_kameraproxy/) | 0.6 (Prüffassung) | 8095 `/kamera/` |
 | 14784 | [Meldungsspeicher](14784_meldungsspeicher/) | 1.1 |  |
 | 14785 | [Bewässerung 5 Kreise (kaskadierbar)](14785_Bewaesserung/) | 1.1 |  |
-| 14786 | [Kamera-Bewegung Licht (TCP)](14786_kameralicht/) | 1.2 | 8096 TCP direkt |
+| 14786 | [Kamera-Bewegung Licht (TCP)](14786_kameralicht/) | 1.4 | 8096 TCP direkt |
 
 ## Auf einen Blick
 
@@ -87,7 +87,7 @@ Gartenbewässerung, 5 Kreise je Baustein, per Kaskade erweiterbar (Master/Folge)
 
 ### [14786 Kamera-Bewegung Licht (TCP)](14786_kameralicht/)
 
-Licht je Kamera und auf zwei Seiten (z. B. vorne/hinten) nach Bewegung von bis zu 8 Kameras (z. B. AXIS Object Analytics, Text per TCP) und Helligkeit – Modus AUTO/EIN/AUS/SPERRE je Kamera mit Rückfall, Nachlauf, Handbetrieb über Status, Dimmwert und Grundhelligkeit.
+Licht je Kamera und in vier Lichtgruppen nach Bewegung von bis zu 8 Kameras (z. B. AXIS Object Analytics, Text per TCP) und Helligkeit – Modus AUTO/EIN/AUS/SPERRE je Kamera mit Rückfall, Nachlauf, Handbetrieb über Status, Dimmwert und Grundhelligkeit.
 
 ## Regeln
 

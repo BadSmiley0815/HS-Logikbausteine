@@ -25,16 +25,16 @@ class Sim(object):
 
     def __init__(self, echo=True, **kw):
         self.e, self.now, self.echo, self.out = M.Engine(), 1000.0, echo, {}
-        self.e.set_inputs(dict({"c1_id": "vorn", "c1_side": 1, "c2_id": b"Hinten", "c2_side": 2, "c3_id": "beide", "c3_side": 3,
-                                "lux": 5, "s1_run": 60, "s2_run": 30}, **kw))
-        self.act = {1: 0, 2: 0}
+        self.e.set_inputs(dict({"c1_id": "vorn", "c1_grp": 1, "c2_id": b"Hinten", "c2_grp": 2, "c3_id": "beide", "c3_grp": 3,
+                                "lux": 5, "g1_run": 60, "g2_run": 30}, **kw))
+        self.act = {1: 0, 2: 0, 3: 0, 4: 0}
 
     def set(self, **kw):
         self.e.set_inputs(kw)
 
     def hand(self, n, v):
         self.act[n] = v
-        self.set(**{"s%d_state" % n: v})
+        self.set(**{"g%d_state" % n: v})
 
     def run(self, sec, cam=None, every=5):
         for i in range(int(sec)):
@@ -42,111 +42,111 @@ class Sim(object):
                 self.e.telegram(cam, 1, self.now)
             old = dict(self.out)
             self.out = self.e.tick(self.now)
-            for n in (1, 2):
-                k = "s%d_light" % n
+            for n in (1, 2, 3, 4):
+                k = "g%d_light" % n
                 if self.echo and self.out[k] != old.get(k, 0):
                     self.act[n] = self.out[k]
             self.now += 1
             if self.echo:
-                self.set(s1_state=self.act[1], s2_state=self.act[2])
+                self.set(**{"g%d_state" % n: a for n, a in self.act.items()})
         return self.out
 
 
 s = Sim()
 o = s.run(3)
-check("Ruhe: alles aus, dunkel", not any(v for k, v in o.items() if k not in ("dark", "lux_used")) and o["dark"] == 1, o)
+check("Ruhe: alles aus, dunkel", not any(v for k, v in o.items() if k not in ("dark", "lux_used") and k not in M.MODE_BITS) and o["dark"] == 1, o)
 o = s.run(20, "vorn")
-check("Bewegung vorn: Licht 1 an, 100 %, Licht 2 aus", (o["s1_light"], o["s1_val"], o["s1_mot"], o["c1_mot"], o["s2_light"], o["s2_mot"]) == (1, 100, 1, 1, 0, 0), o)
+check("Bewegung vorn: Licht 1 an, 100 %, Licht 2 aus", (o["g1_light"], o["g1_val"], o["g1_mot"], o["c1_mot"], o["g2_light"], o["g2_mot"]) == (1, 100, 1, 1, 0, 0), o)
 o = s.run(9)
-check("Timeout: 14 s nach letztem Telegramm noch Bewegung", o["s1_mot"] == 1, o)
+check("Timeout: 14 s nach letztem Telegramm noch Bewegung", o["g1_mot"] == 1, o)
 o = s.run(2)
-check("Timeout: danach Bewegung aus, Licht an", (o["s1_mot"], o["s1_light"]) == (0, 1), o)
+check("Timeout: danach Bewegung aus, Licht an", (o["g1_mot"], o["g1_light"]) == (0, 1), o)
 o = s.run(50)
-check("Nachlauf laeuft noch", o["s1_light"] == 1)
+check("Nachlauf laeuft noch", o["g1_light"] == 1)
 s.run(5, "vorn")
 o = s.run(65)
-check("Nachtrigger verlaengert", o["s1_light"] == 1)
+check("Nachtrigger verlaengert", o["g1_light"] == 1)
 o = s.run(15)
-check("Nachlauf zu Ende: aus, kein Handbetrieb", (o["s1_light"], o["s1_val"], o["s1_hand"]) == (0, 0, 0), o)
+check("Nachlauf zu Ende: aus, kein Handbetrieb", (o["g1_light"], o["g1_val"], o["g1_hand"]) == (0, 0, 0), o)
 o = s.run(10)
-check("bleibt aus, kein Handbetrieb durch spaeten Status", (o["s1_light"], o["s1_hand"]) == (0, 0), o)
+check("bleibt aus, kein Handbetrieb durch spaeten Status", (o["g1_light"], o["g1_hand"]) == (0, 0), o)
 o = s.run(5, "beide")
-check("Seite 3: beide Lichter", (o["s1_light"], o["s2_light"], o["c3_mot"]) == (1, 1, 1), o)
+check("Maske 3: beide Gruppen", (o["g1_light"], o["g2_light"], o["c3_mot"]) == (1, 1, 1), o)
 check("unbekannte Kennung abgelehnt", s.e.telegram("fremd", 1, s.now) is False)
 s = Sim()
 s.run(2, "hinten")
-check("Kennung als bytes und Grossschreibung", s.out["s2_light"] == 1, s.out)
+check("Kennung als bytes und Grossschreibung", s.out["g2_light"] == 1, s.out)
 s.e.telegram("hinten", 0, s.now)
-check(";0 beendet Bewegung sofort, Nachlauf bleibt", (lambda q: (q["s2_mot"], q["s2_light"]))(s.run(1)) == (0, 1))
+check(";0 beendet Bewegung sofort, Nachlauf bleibt", (lambda q: (q["g2_mot"], q["g2_light"]))(s.run(1)) == (0, 1))
 
 s = Sim(lux=25)
 check("Hysterese: Start zwischen den Schwellen = hell", s.run(1)["dark"] == 0)
-check("hell: Bewegung ja, Licht nein", (lambda q: (q["s1_mot"], q["s1_light"]))(s.run(5, "vorn")) == (1, 0))
+check("hell: Bewegung ja, Licht nein", (lambda q: (q["g1_mot"], q["g1_light"]))(s.run(5, "vorn")) == (1, 0))
 s.set(lux=19.9)
 check("unter Schwelle dunkel", s.run(1)["dark"] == 1)
 s.set(lux=29.9)
 check("in der Hysterese bleibt dunkel", s.run(1)["dark"] == 1)
 s.set(lux=30)
 check("ab Schwelle + Hysterese hell", s.run(1)["dark"] == 0)
-check("Licht geht trotz Bewegung nach dem Hellwerden aus", s.run(90, "vorn")["s1_light"] == 0)
+check("Licht geht trotz Bewegung nach dem Hellwerden aus", s.run(90, "vorn")["g1_light"] == 0)
 check("ohne Sensor immer dunkel", Sim(lux=-1).run(1)["dark"] == 1)
 
-s = Sim(s1_lock=1)
+s = Sim(g1_lock=1)
 o = s.run(10, "beide")
-check("Sperre wirkt nur auf ihre Seite, Bewegung bleibt sichtbar", (o["s1_light"], o["s1_mot"], o["s2_light"]) == (0, 1, 1), o)
+check("Sperre wirkt nur auf ihre Gruppe, Bewegung bleibt sichtbar", (o["g1_light"], o["g1_mot"], o["g2_light"]) == (0, 1, 1), o)
 s = Sim()
 s.run(10, "vorn")
-s.set(s1_lock=1)
+s.set(g1_lock=1)
 o = s.run(300)
-check("Sperre friert Licht EIN ein (Seite und Kamera)", (o["s1_light"], o["c1_light"], o["s1_val"]) == (1, 1, 100), o)
-s.set(s1_lock=0)
-check("Sperre weg: sofort neu bewertet, aus", s.run(1)["s1_light"] == 0)
+check("Sperre friert Licht EIN ein (Gruppe und Kamera)", (o["g1_light"], o["c1_light"], o["g1_val"]) == (1, 1, 100), o)
+s.set(g1_lock=0)
+check("Sperre weg: sofort neu bewertet, aus", s.run(1)["g1_light"] == 0)
 
 s = Sim()
 s.run(3)
 s.hand(1, 1)
 o = s.run(2)
-check("Hand EIN erkannt, Ausgang bleibt 0", (o["s1_hand"], o["s1_light"]) == (1, 0), o)
+check("Hand EIN erkannt, Ausgang bleibt 0", (o["g1_hand"], o["g1_light"]) == (1, 0), o)
 seen = set()
 for _ in range(300):
-    seen.add(s.run(1, "vorn" if _ < 60 else None, 1)["s1_light"])
-check("Handlicht: Automatik schaltet weder ein noch aus", seen == {0} and s.out["s1_hand"] == 1)
+    seen.add(s.run(1, "vorn" if _ < 60 else None, 1)["g1_light"])
+check("Handlicht: Automatik schaltet weder ein noch aus", seen == {0} and s.out["g1_hand"] == 1)
 s.hand(1, 0)
-check("Hand AUS beendet Handbetrieb", s.run(2)["s1_hand"] == 0)
-check("danach Automatik wieder aktiv", s.run(3, "vorn")["s1_light"] == 1)
+check("Hand AUS beendet Handbetrieb", s.run(2)["g1_hand"] == 0)
+check("danach Automatik wieder aktiv", s.run(3, "vorn")["g1_light"] == 1)
 s.run(10, "vorn")
 s.hand(1, 0)
 o = s.run(30, "vorn")
-check("von Hand aus waehrend Bewegung: bleibt aus", (o["s1_light"], o["s1_mot"]) == (0, 1), o)
+check("von Hand aus waehrend Bewegung: bleibt aus", (o["g1_light"], o["g1_mot"]) == (0, 1), o)
 s.run(20)
-check("nach Bewegungsende schaltet neue Bewegung wieder", s.run(3, "vorn")["s1_light"] == 1)
+check("nach Bewegungsende schaltet neue Bewegung wieder", s.run(3, "vorn")["g1_light"] == 1)
 
 s = Sim(echo=False)
 s.run(5, "vorn")
-check("ohne Status-Eingang: an und nach Nachlauf aus", s.out["s1_light"] == 1 and s.run(80)["s1_light"] == 0)
+check("ohne Status-Eingang: an und nach Nachlauf aus", s.out["g1_light"] == 1 and s.run(80)["g1_light"] == 0)
 
-s = Sim(s1_base=30)
+s = Sim(g1_base=30)
 o = s.run(8)
-check("Grundhelligkeit 30 %", (o["s1_val"], o["s1_light"], o["s2_val"], o["s1_hand"]) == (30, 1, 0, 0), o)
-check("Bewegung hebt auf 100 %", s.run(5, "vorn")["s1_val"] == 100)
-check("nach Nachlauf zurueck auf 30 %", s.run(90)["s1_val"] == 30)
+check("Grundhelligkeit 30 %", (o["g1_val"], o["g1_light"], o["g2_val"], o["g1_hand"]) == (30, 1, 0, 0), o)
+check("Bewegung hebt auf 100 %", s.run(5, "vorn")["g1_val"] == 100)
+check("nach Nachlauf zurueck auf 30 %", s.run(90)["g1_val"] == 30)
 s.set(base_ok=0)
-check("Freigabe weg: aus", s.run(8)["s1_light"] == 0)
-check("ohne Freigabe schaltet Bewegung trotzdem", s.run(3, "vorn")["s1_val"] == 100)
+check("Freigabe weg: aus", s.run(8)["g1_light"] == 0)
+check("ohne Freigabe schaltet Bewegung trotzdem", s.run(3, "vorn")["g1_val"] == 100)
 s.set(base_ok=1)
 s.run(90)
 s.hand(1, 0)
-check("Grundlicht von Hand aus: bleibt aus", s.run(60)["s1_val"] == 0)
+check("Grundlicht von Hand aus: bleibt aus", s.run(60)["g1_val"] == 0)
 s.set(lux=100); s.run(3); s.set(lux=5)
-check("... bis zum naechsten Dunkelwerden", s.run(3)["s1_val"] == 30)
+check("... bis zum naechsten Dunkelwerden", s.run(3)["g1_val"] == 30)
 
 s = Sim()
-s.e.ch["s1"].resume = True
+s.e.ch["g1"].resume = True
 s.run(3)
 s.hand(1, 1)
 o = s.run(3)
-check("Neustart: Automatik-Licht uebernommen", (o["s1_light"], o["s1_hand"]) == (1, 0), o)
-check("... und nach Nachlauf aus", s.run(70)["s1_light"] == 0)
+check("Neustart: Automatik-Licht uebernommen", (o["g1_light"], o["g1_hand"]) == (1, 0), o)
+check("... und nach Nachlauf aus", s.run(70)["g1_light"] == 0)
 
 # ---- mehrere Helligkeitssensoren
 s = Sim(lux=5, lux2=8, lux3=15)
@@ -190,25 +190,25 @@ s = Sim()
 s.run(3)
 o = s.run(5, "vorn")
 check("Kamera schaltet eigenes Licht, andere nicht", L(o, "c1_light", "c1_val", "c2_light", "c3_light") == (1, 100, 0, 0), o)
-check("Kameralicht nach Nachlauf der Seite aus", s.run(80)["c1_light"] == 0)
-s = Sim(lux=500, s1_dim=80)
+check("Kameralicht nach Nachlauf der Gruppe aus", s.run(80)["c1_light"] == 0)
+s = Sim(lux=500, g1_dim=80)
 s.run(3)
 s.e.set_mode(1, 1.0, s.now)
 o = s.run(1)
-check("EIN: an trotz Helligkeit und ohne Bewegung, Dimmwert", L(o, "c1_light", "c1_val", "c1_fb", "s1_light", "s1_val", "c2_light", "s2_light") == (1, 80, 1, 1, 80, 0, 0), o)
+check("EIN: an trotz Helligkeit und ohne Bewegung, Dimmwert", L(o, "c1_light", "c1_val", "c1_fb", "g1_light", "g1_val", "c2_light", "g2_light") == (1, 80, 1, 1, 80, 0, 0), o)
 check("EIN bleibt ueber Stunden", s.run(11 * H)["c1_light"] == 1)
 check("gleicher Modus noch einmal startet die Zeit nicht neu", s.e.set_mode(1, 1, s.now) is False)
 o = s.run(H - 2)
 check("kurz vor 12 h noch EIN", L(o, "c1_fb", "c1_light") == (1, 1), o)
 o = s.run(2)
-check("nach 12 h AUTO, hell: sofort aus", L(o, "c1_fb", "c1_light", "s1_light", "s1_hand") == (0, 0, 0, 0), o)
-check("danach kein Handbetrieb", s.run(20)["s1_hand"] == 0)
+check("nach 12 h AUTO, hell: sofort aus", L(o, "c1_fb", "c1_light", "g1_light", "g1_hand") == (0, 0, 0, 0), o)
+check("danach kein Handbetrieb", s.run(20)["g1_hand"] == 0)
 s = Sim(fallback=0)
 s.e.set_mode(1, 1, s.now)
 check("Rueckfallzeit 0: bleibt EIN", s.run(30 * H)["c1_fb"] == 1)
 s.set(fallback=b"0,5")
 check("Rueckfallzeit im Betrieb geaendert, Kommazahl", s.run(2)["c1_fb"] == 0)
-s = Sim(fallback=1, s1_dim=0)
+s = Sim(fallback=1, g1_dim=0)
 s.run(2)
 s.e.set_mode(1, 1, s.now)
 check("EIN mit Dimmwert 0 schaltet trotzdem ein", L(s.run(1), "c1_light", "c1_val") == (1, 100))
@@ -217,9 +217,9 @@ s = Sim()
 s.run(20, "vorn")
 s.e.set_mode(1, 2, s.now)
 o = s.run(1, "vorn")
-check("AUS: Kameralicht sofort aus, Bewegung gemeldet, Seitenlicht (Kamera 3 AUTO) im Nachlauf", L(o, "c1_light", "c1_val", "s1_light", "c1_mot", "s1_mot", "c1_fb") == (0, 0, 1, 1, 1, 2), o)
+check("AUS: Kameralicht sofort aus, Bewegung gemeldet, Gruppenlicht (Kamera 3 AUTO) im Nachlauf", L(o, "c1_light", "c1_val", "g1_light", "c1_mot", "g1_mot", "c1_fb") == (0, 0, 1, 1, 1, 2), o)
 o = s.run(60, "vorn")
-check("AUS bei dauernder Bewegung, Seitenlicht nach Nachlauf aus", L(o, "c1_light", "s1_light", "c1_mot", "s1_mot") == (0, 0, 1, 1), o)
+check("AUS bei dauernder Bewegung, Gruppenlicht nach Nachlauf aus", L(o, "c1_light", "g1_light", "c1_mot", "g1_mot") == (0, 0, 1, 1), o)
 s.e.set_mode(1, 0, s.now)
 check("AUS -> AUTO bei Bewegung und dunkel: sofort an", s.run(1, "vorn")["c1_light"] == 1)
 s.e.set_mode(1, 1, s.now); s.run(5, "vorn"); s.e.set_mode(1, 0, s.now)
@@ -227,7 +227,7 @@ check("EIN -> AUTO bei Bewegung und dunkel: bleibt an", s.run(5, "vorn")["c1_lig
 check("... und geht nach dem Nachlauf aus", s.run(80)["c1_light"] == 0)
 s.e.set_mode(1, 1, s.now); s.run(5); s.e.set_mode(1, 0, s.now)
 check("EIN -> AUTO ohne Bewegung: sofort aus", s.run(1)["c1_light"] == 0)
-s = Sim(s1_base=30)
+s = Sim(g1_base=30)
 s.e.set_mode(1, 2, s.now); s.run(5)
 check("AUS unterdrueckt Grundhelligkeit der Kamera", s.out["c1_val"] == 0)
 s.e.set_mode(1, 0, s.now)
@@ -253,17 +253,71 @@ s = Sim()
 s.run(2)
 s.e.set_mode(1, 2, s.now)
 o = s.run(10, "beide")
-check("Seite: Kamera AUS, zweite auf AUTO loest weiter aus", L(o, "c1_light", "c3_light", "s1_light") == (0, 1, 1), o)
+check("Gruppe: Kamera AUS, zweite auf AUTO loest weiter aus", L(o, "c1_light", "c3_light", "g1_light") == (0, 1, 1), o)
 s = Sim()
 s.run(2)
 s.e.set_mode(1, 2, s.now)
-check("Seite: Bewegung einer AUS-Kamera schaltet die Seite nicht", L(s.run(10, "vorn"), "s1_light", "s1_mot") == (0, 1))
+check("Gruppe: Bewegung einer AUS-Kamera schaltet die Gruppe nicht", L(s.run(10, "vorn"), "g1_light", "g1_mot") == (0, 1))
 s = Sim()
 s.run(2)
 s.set(c1_state=1)
 check("Handbetrieb am Kameralicht", L(s.run(90, "vorn"), "c1_light") == (0,) and s.e.ch["c1"].hand)
 s.e.set_mode(1, 2, s.now); s.e.tick(s.now)
 check("AUS bei Handlicht: Senden erzwungen", s.e.ch["c1"].force and s.out["c1_light"] == 0)
+
+# ---- vier Gruppen, Bitmaske
+check("Bitmaske", [M._groups(v) for v in (0, 1, 3, 6, 8.0, b"15", -1, b"x", 16)] == [[], [1], [1, 2], [2, 3], [4], [1, 2, 3, 4], [], [], []])
+
+
+def Haus(**kw):
+    """Zuordnung wie im Einsatz: weg 3, tuer 3, auto 6, garten1-3 je 8; Nachlauf 60 s."""
+    v = {"g%d_run" % g: 60 for g in (1, 2, 3, 4)}
+    for c, (i, m) in enumerate((("weg", 3), ("tuer", 3), ("garten1", 8), ("garten2", 8), ("garten3", 8), ("auto", 6)), 1):
+        v["c%d_id" % c], v["c%d_grp" % c] = i, m
+    return Sim(**dict(v, **kw))
+
+
+G = lambda o, x="light": tuple(o["g%d_%s" % (g, x)] for g in (1, 2, 3, 4))
+for cam, want in (("weg", (1, 1, 0, 0)), ("tuer", (1, 1, 0, 0)), ("auto", (0, 1, 1, 0)), ("garten1", (0, 0, 0, 1)), ("garten2", (0, 0, 0, 1)), ("garten3", (0, 0, 0, 1))):
+    s = Haus(); s.run(2); o = s.run(10, cam)
+    check("Gruppen: %s schaltet %s" % (cam, want), G(o) == want and G(o, "mot") == want, o)
+    check("... nach Nachlauf alles aus, kein Handbetrieb", G(s.run(90)) == (0,) * 4 and G(s.out, "hand") == (0,) * 4, s.out)
+s = Haus(); s.run(2); s.run(40, "weg"); o = s.run(200, "auto")
+check("ODER: G2 bleibt durch zweite Kamera an, G1 laeuft aus", G(o) == (0, 1, 1, 0) and G(s.run(30)) == (0, 1, 1, 0), o)
+s = Haus(g1_run=20, g2_run=200, g2_dim=50, g3_dim=70, g3_base=10); s.run(2); o = s.run(10, "auto")
+check("Dimmwerte je Gruppe, Kameralicht nimmt kleinste Gruppe", G(o, "val") == (0, 50, 70, 0) and o["c6_val"] == 50, o)
+o = s.run(100)
+check("Nachlauf je Gruppe, G3 zurueck auf Grundhelligkeit", G(o, "val") == (0, 50, 10, 0), o)
+s = Haus(g2_lock=1); s.run(2); o = s.run(10, "weg")
+check("Sperre G2 friert nur G2 ein, Kamera in G1+G2 schaltet weiter", G(o) == (1, 0, 0, 0) and o["c1_light"] == 1 and o["g2_mot"] == 1, o)
+s.run(90); o = s.run(10, "auto")
+check("... Kamera mit kleinster Gruppe G2 ist gesperrt", G(o) == (0, 0, 1, 0) and o["c6_light"] == 0, o)
+s = Haus(); s.run(2); s.act[3] = 1
+s.e.set_inputs({"g3_state": 1}); s.run(5); o = s.run(100, "auto")
+check("Handbetrieb G3 unabhaengig von G2", G(o, "hand") == (0, 0, 1, 0) and G(o) == (0, 1, 0, 0), o)
+s = Haus(); s.run(2); s.e.set_mode(6, 1, s.now); o = s.run(2)
+check("Modus EIN schaltet alle Gruppen der Kamera", G(o) == (0, 1, 1, 0), o)
+s.e.set_mode(6, 2, s.now); o = s.run(10, "auto")
+check("Modus AUS: G3 ohne weitere Kamera sofort aus, G2 nicht ausgeloest", G(o) == (0, 0, 0, 0) and o["g3_mot"] == 1, o)
+check("... Laufweg schaltet G2 weiter", G(s.run(10, "weg")) == (1, 1, 0, 0))
+s = Haus(c6_grp=0, g1_lock=1, g1_dim=40); s.run(2); o = s.run(10, "auto")
+check("Maske 0: nur Kameralicht, Werte von G1, Sperre G1 wirkt nicht", G(o) == G(o, "mot") == (0,) * 4 and L(o, "c6_mot", "c6_light", "c6_val") == (1, 1, 40), o)
+
+
+def bits(o, c=1):
+    return L(o, "c%d_auto" % c, "c%d_ein" % c, "c%d_aus" % c)
+
+
+s = Sim()
+got = [bits(s.run(1))]
+for v in (1, 2, 3, 0):
+    s.e.set_mode(1, v, s.now)
+    got.append(bits(s.run(1)))
+check("Modus-Bits: AUTO, EIN, AUS, SPERRE (alle 0), AUTO", got == [(1, 0, 0), (0, 1, 0), (0, 0, 1), (0, 0, 0), (1, 0, 0)], got)
+s.e.set_mode(1, 1, s.now)
+o = s.run(12 * H)
+check("Modus-Bits: 12 h EIN, andere Kameras bleiben AUTO", bits(o) == (0, 1, 0) and all(bits(o, c) == (1, 0, 0) for c in range(2, 9)), o)
+check("Modus-Bits: nach 12 h Rueckfall auf AUTO", bits(s.run(1)) == (1, 0, 0))
 
 P = M.Parser("CAM")
 check("Parser: Zeilenende, Leerzeichen, Gross/klein", P.feed(b"CAM;Einfahrt;1\r\ncam ; tuer ; 1\n") == [("einfahrt", 1), ("tuer", 1)])
@@ -326,16 +380,17 @@ def wait(f, t=4):
 
 port = free_port()
 vals = Slots({i[0]: (i[1].encode() if isinstance(i[1], str) else i[1]) for i in M.INPUTS})
-vals.update(port=port, c1_id=b"einfahrt", c2_id=b"garten", c2_side=2, lux=3.0)
+vals.update(port=port, c1_id=b"einfahrt", c2_id=b"garten", c2_grp=2, lux=3.0)
 fw = FW(); m = M.LogicModule(fw)
 m.on_init(vals, Slots({k: v for k, v in M.STORES}))
+n_start = len(fw.calls)
 check("Start: Status bereit, kein AUS an die Lichter gesendet", fw.out["status"].startswith(b"Bereit Port %d, 2 Kamera(s), dunkel" % port)
       and not [c for c in fw.calls if c[0] in M.LIGHT_OUTPUTS], fw.calls)
 send(port, b"CAM;einfahrt;1")
-check("TCP: Licht 1 an, Dimmwert 100, gemerkt", wait(lambda: fw.out.get("s1_light") == 1.0 and fw.store.get("auto1") == 1) and fw.out["s1_val"] == 100.0)
+check("TCP: Licht 1 an, Dimmwert 100, gemerkt", wait(lambda: fw.out.get("g1_light") == 1.0 and fw.store.get("auto1") == 1) and fw.out["g1_val"] == 100.0)
 keep = socket.create_connection(("127.0.0.1", port), 2)
 keep.sendall(b"CAM;gar"); time.sleep(0.1); keep.sendall(b"ten;1\n")
-check("TCP: stehende Verbindung, geteiltes Telegramm", wait(lambda: fw.out.get("s2_light") == 1.0))
+check("TCP: stehende Verbindung, geteiltes Telegramm", wait(lambda: fw.out.get("g2_light") == 1.0))
 send(port, b"CAM;fremd;1")
 check("TCP: unbekannte Kennung im Klartext", wait(lambda: b"unbekannte Kennung: fremd" in fw.out["last"]), fw.out["last"])
 send(port, b"GET / HTTP/1.1\r\n\r\n")
@@ -387,6 +442,20 @@ mode(m, vals, 1, 3)
 check("Modul: SPERRE sendet kein EIN/AUS", not [c for c in fw.calls[n0:] if c[0] in M.LIGHT_OUTPUTS] and fw.out["c1_fb"] == 3.0, fw.calls[n0:])
 
 
+mb = lambda calls: [c for c in calls if c[0] in M.MODE_BITS]
+check("Modul: Modus-Bits beim Start je einmal gesendet", sorted(mb(fw.calls[:n_start])) == sorted((k, float(m == 0)) for k, (c, m) in M.MODE_BITS.items()), mb(fw.calls[:n_start]))
+got = []
+for v in (0, 1, 1, 2, 0):
+    n0 = len(fw.calls); mode(m, vals, 1, v); m.on_timer(None); got.append(mb(fw.calls[n0:]))
+check("Modul: Modus-Bits nur bei Aenderung, erst 0, dann 1", got == [[("c1_auto", 1.0)], [("c1_auto", 0.0), ("c1_ein", 1.0)], [],
+      [("c1_ein", 0.0), ("c1_aus", 1.0)], [("c1_aus", 0.0), ("c1_auto", 1.0)]], got)
+n0 = len(fw.calls)
+[m.on_timer(None) for _ in range(50)]
+check("Modul: kein zyklisches Senden der Modus-Bits", not mb(fw.calls[n0:]), fw.calls[n0:])
+mode(m, vals, 1, 2); n0 = len(fw.calls); m.eng.start[1] -= 12 * 3600; m.on_timer(None)
+check("Modul: Rueckfall sendet die Modus-Bits", mb(fw.calls[n0:]) == [("c1_aus", 0.0), ("c1_auto", 1.0)], fw.calls[n0:])
+
+
 def restart(stored, **kw):
     f2 = FW(); m2 = M.LogicModule(f2)
     v2 = Slots(vals); v2.update(dict({"port": free_port(), "lux": 500.0, "c1_mode": 0}, **kw)); v2.ch = ()
@@ -397,6 +466,10 @@ def restart(stored, **kw):
 ago = lambda h: time.time() - h * 3600
 f2, m2, v2 = restart({"mode_c1": 1, "start_c1": ago(11), "auto_c1": 1})
 rest = 12 * 3600 - (time.monotonic() - m2.eng.start[1])
+f3, m3, v3 = restart({"auto3": 1, "auto4": 1}, lux=3.0, g3_state=1)
+check("Neustart: Licht G3 uebernommen, kein AUS an G3/G4", f3.out.get("g3_light") == 1.0 and f3.out["g3_hand"] == 0.0 and "g4_light" not in f3.out, f3.out)
+m3.srv.stop()
+check("Neustart: Modus-Bit EIN", bits(f2.out) == (0.0, 1.0, 0.0))
 check("Neustart: EIN uebernommen, Restzeit 1 h", f2.out["c1_fb"] == 1.0 and f2.out["c1_light"] == 1.0 and abs(rest - 3600) < 5, rest)
 m2.eng.start[1] -= 3600; m2.on_timer(None)
 check("... nach der Restzeit AUTO und aus", f2.out["c1_fb"] == 0.0 and f2.out["c1_light"] == 0.0 and f2.store["mode_c1"] == 0, f2.out)
@@ -415,12 +488,12 @@ check("Neustart in SPERRE: bleibt, sendet nichts", f2.out["c1_fb"] == 3.0 and no
 m2.srv.stop()
 
 labels = [i[2].split()[0] for i in M.INPUTS] + [i[2].split()[0] for i in M.OUTPUTS]
-check("Nummern fortlaufend und gruppiert: zentral, Seiten, Kameras", labels == ["E%d" % (i + 1) for i in range(54)] + ["A%d" % (i + 1) for i in range(44)]
-      and [i[0] for i in M.INPUTS[10:24]] == ["base_ok", "fallback", "s1_run", "s1_lock", "s1_state", "s1_dim", "s1_base",
-                                              "s2_run", "s2_lock", "s2_state", "s2_dim", "s2_base", "c1_id", "c1_side"]
-      and [i[0] for i in M.INPUTS[50:]] == ["c8_id", "c8_side", "c8_mode", "c8_state"]
-      and [o[0] for o in M.OUTPUTS[3:14]] == ["lux_used", "s1_mot", "s1_light", "s1_val", "s1_hand", "s2_mot", "s2_light", "s2_val", "s2_hand", "c1_mot", "c1_light"]
-      and [o[0] for o in M.OUTPUTS[40:]] == ["c8_mot", "c8_light", "c8_val", "c8_fb"])
+G_I, G_O = ("run", "lock", "state", "dim", "base"), ("mot", "light", "val", "hand")
+C_I, C_O = ("id", "grp", "mode", "state"), ("mot", "light", "val", "fb")
+block = lambda p, n, ks: ["%s%d_%s" % (p, x, k) for x in range(1, n + 1) for k in ks]
+check("Nummern E1-E64, A1-A76 fortlaufend", labels == ["E%d" % (i + 1) for i in range(64)] + ["A%d" % (i + 1) for i in range(76)])
+check("Reihenfolge: zentral, Gruppen, Kameras, Modus-Bits am Ende", [i[0] for i in M.INPUTS[12:]] == block("g", 4, G_I) + block("c", 8, C_I)
+      and [o[0] for o in M.OUTPUTS[4:]] == block("g", 4, G_O) + block("c", 8, C_O) + block("c", 8, ("auto", "ein", "aus")))
 check("Datentyp in jeder Bezeichnung", all(i[k].rstrip().endswith("]") for i in M.INPUTS + M.OUTPUTS for k in (2, 3)))
 real = M.Server
 

@@ -4,12 +4,14 @@
 #
 # Kameras (z. B. Axis mit AXIS Object Analytics) melden Bewegung als Text per
 # TCP direkt an den Baustein:  <Objekt>;<Kennung>;1   z. B.  CAM;einfahrt;1
-#   - bis zu 8 Kameras, jede Seite 1, Seite 2 oder beiden zugeordnet
+#   - bis zu 8 Kameras, jede beliebig vielen der 4 Lichtgruppen zugeordnet
+#     (Bitmaske 1=G1 2=G2 4=G3 8=G4, 0=nur eigenes Kameralicht)
 #   - keine Aus-Meldung noetig: aktiv, solange Telegramme kommen (Timeout)
-#   - Licht je Seite und je Kamera: EIN bei Bewegung UND dunkel, AUS nach Nachlauf
+#   - Licht je Gruppe und je Kamera: EIN bei Bewegung UND dunkel, AUS nach Nachlauf
 #   - Modus je Kamera: 0 AUTO, 1 EIN, 2 AUS, 3 SPERRE (Zustand einfrieren);
-#     EIN und AUS fallen nach einstellbarer Zeit auf AUTO zurueck
-#   - Helligkeit (Maximum aus bis zu 3 Sensoren) mit Schwelle + Hysterese, Sperre je Seite
+#     EIN und AUS fallen nach einstellbarer Zeit auf AUTO zurueck;
+#     dazu je Kamera drei 1-Bit-Ausgaenge (AUTO/EIN/AUS aktiv) fuer Status-LEDs
+#   - Helligkeit (Maximum aus bis zu 3 Sensoren) mit Schwelle + Hysterese, Sperre je Gruppe
 #   - Handbetrieb ueber Status-Eingang: Automatik schaltet Handlicht nicht aus
 #   - Dimmwerte: Bewegung und (optional) Grundhelligkeit
 # Code bewusst ASCII; Umlaute nur in den Labels (build.py).
@@ -22,8 +24,9 @@ import threading
 import time
 
 BLOCK_ID = 14786
-BLOCK_VERSION = "1.2"
+BLOCK_VERSION = "1.4"
 CAMS = 8
+GROUPS = 4
 DEF_PORT = 8096
 DEF_PREFIX = "CAM"
 GRACE = 5.0          # s nach eigenem Schaltbefehl: Status darf nachlaufen
@@ -34,7 +37,8 @@ RETRY = 30.0         # s bis zum naechsten Versuch bei belegtem Port
 AUTO, EIN, AUS, SPERRE = 0, 1, 2, 3
 MODE_NAMES = {EIN: "EIN", AUS: "AUS", SPERRE: "SPERRE"}
 
-# Reihenfolge = Nummern im Experten: zentral, Seite 1, Seite 2, Kamera 1 ... 8.
+# Reihenfolge = Nummern im Experten: zentral, Gruppe 1 ... 4, Kamera 1 ... 8,
+# am Ende als ein Block die Modus-Bits aller Kameras.
 # (identifier, Init, Label DE (ASCII, build.py setzt Umlaute), Label EN)
 GENERAL_INPUTS = [
     ("port", DEF_PORT, "TCP-Port [Zahl]", "TCP port [number]"),
@@ -50,7 +54,7 @@ GENERAL_INPUTS = [
     ("base_ok", 1, "Grundhelligkeit Freigabe [1 Bit]", "Basic brightness enable [1 bit]"),
     ("fallback", 12, "Rueckfallzeit EIN/AUS auf AUTO, 0=nie [h Zahl]", "Fallback time ON/OFF to AUTO, 0=never [h number]"),
 ]
-SIDE_INPUTS = [
+GROUP_INPUTS = [
     ("run", 180, "Nachlaufzeit [s Zahl]", "run-on time [s number]"),
     ("lock", 0, "Sperre Automatik [1 Bit]", "lock automatic [1 bit]"),
     ("state", 0, "Licht Status/Rueckmeldung [1 Bit]", "light status/feedback [1 bit]"),
@@ -59,7 +63,7 @@ SIDE_INPUTS = [
 ]
 CAM_INPUTS = [
     ("id", "", "Kennung [Text]", "identifier [text]"),
-    ("side", 1, "Seite 1, 2, 3=beide [Zahl]", "side 1, 2, 3=both [number]"),
+    ("grp", 1, "Gruppen Summe aus 1=G1 2=G2 4=G3 8=G4, 0=keine [Zahl]", "groups sum of 1=G1 2=G2 4=G3 8=G4, 0=none [number]"),
     ("mode", 0, "Modus 0=AUTO 1=EIN 2=AUS 3=SPERRE [Zahl]", "mode 0=AUTO 1=ON 2=OFF 3=LOCK [number]"),
     ("state", 0, "Licht Status/Rueckmeldung [1 Bit]", "light status/feedback [1 bit]"),
 ]
@@ -69,7 +73,7 @@ GENERAL_OUTPUTS = [
     ("dark", 0, "Dunkel [1 Bit]", "Dark [1 bit]"),
     ("lux_used", -1, "Helligkeit verwendet, -1=kein Sensor [Lux Zahl]", "Brightness used, -1=no sensor [lux number]"),
 ]
-SIDE_OUTPUTS = [
+GROUP_OUTPUTS = [
     ("mot", 0, "Bewegung [1 Bit]", "motion [1 bit]"),
     ("light", 0, "Licht [1 Bit]", "light [1 bit]"),
     ("val", 0, "Dimmwert [1 Byte %]", "dim value [1 byte %]"),
@@ -81,26 +85,38 @@ CAM_OUTPUTS = [
     ("val", 0, "Dimmwert [1 Byte %]", "dim value [1 byte %]"),
     ("fb", 0, "Modus-Rueckmeldung 0/1/2/3 [Zahl]", "mode feedback 0/1/2/3 [number]"),
 ]
+# Bit = 1, wenn der Modus aktiv ist; bei SPERRE sind alle drei 0
+CAM_MODE_OUTPUTS = [
+    ("auto", AUTO, "Modus AUTO aktiv [1 Bit]", "mode AUTO active [1 bit]"),
+    ("ein", EIN, "Modus EIN aktiv [1 Bit]", "mode ON active [1 bit]"),
+    ("aus", AUS, "Modus AUS aktiv [1 Bit]", "mode OFF active [1 bit]"),
+]
 LUX = ("lux", "lux2", "lux3")
 # autoX: Licht war vom Baustein eingeschaltet; start: Uhrzeit (Epoche) der Moduswahl
-STORES = [("auto1", 0), ("auto2", 0)]
+STORES = [("auto%d" % _g, 0) for _g in range(1, GROUPS + 1)]
 for _c in range(1, CAMS + 1):
     STORES += [("auto_c%d" % _c, 0), ("mode_c%d" % _c, 0), ("start_c%d" % _c, 0)]
 
 
-def _build(general, side, cam, pre_de, pre_en):
+def _build(general, group, cam, pre_de, pre_en):
     rows = list(general)
-    for s in (1, 2):
-        rows += [("s%d_%s" % (s, i), v, "Seite %d %s" % (s, d), "Side %d %s" % (s, e)) for i, v, d, e in side]
+    for g in range(1, GROUPS + 1):
+        rows += [("g%d_%s" % (g, i), v, "Gruppe %d %s" % (g, d), "Group %d %s" % (g, e)) for i, v, d, e in group]
     for c in range(1, CAMS + 1):
         rows += [("c%d_%s" % (c, i), v, "Kamera %d %s" % (c, d), "Camera %d %s" % (c, e)) for i, v, d, e in cam]
     return [(i, v, "%s%d %s" % (pre_de, n, d), "%s%d %s" % (pre_en, n, e)) for n, (i, v, d, e) in enumerate(rows, 1)]
 
 
-INPUTS = _build(GENERAL_INPUTS, SIDE_INPUTS, CAM_INPUTS, "E", "I")
-OUTPUTS = _build(GENERAL_OUTPUTS, SIDE_OUTPUTS, CAM_OUTPUTS, "A", "O")
+INPUTS = _build(GENERAL_INPUTS, GROUP_INPUTS, CAM_INPUTS, "E", "I")
+OUTPUTS = _build(GENERAL_OUTPUTS, GROUP_OUTPUTS, CAM_OUTPUTS, "A", "O")
+MODE_BITS = {}               # Ausgang -> (Kamera, Modus)
+for _c in range(1, CAMS + 1):
+    for _i, _m, _d, _e in CAM_MODE_OUTPUTS:
+        _n = len(OUTPUTS) + 1
+        MODE_BITS["c%d_%s" % (_c, _i)] = (_c, _m)
+        OUTPUTS.append(("c%d_%s" % (_c, _i), 0, "A%d Kamera %d %s" % (_n, _c, _d), "O%d Camera %d %s" % (_n, _c, _e)))
 TEXT_OUTPUTS = ("status", "last")
-CHANNELS = ["s1", "s2"] + ["c%d" % c for c in range(1, CAMS + 1)]
+CHANNELS = ["g%d" % g for g in range(1, GROUPS + 1)] + ["c%d" % c for c in range(1, CAMS + 1)]
 LIGHT_OUTPUTS = tuple("%s_%s" % (k, x) for k in CHANNELS for x in ("light", "val"))
 
 
@@ -130,6 +146,12 @@ def _bit(v):
 
 def _pct(v):
     return int(round(min(100.0, max(0.0, _f(v, 0)))))
+
+
+def _groups(v):
+    """Bitmaske -> Liste der Gruppen, z. B. 6 -> [2, 3]; negativ oder unlesbar = keine."""
+    m = max(0, int(round(_f(v, 0))))
+    return [g for g in range(1, GROUPS + 1) if m >> (g - 1) & 1]
 
 
 def ip_allowed(ip, rules):
@@ -162,7 +184,7 @@ class Parser(object):
 
 # ------------------------------------------------------------------ Logik
 class Channel(object):
-    """Ein Lichtkanal: Seite 1/2 oder eine Kamera."""
+    """Ein Lichtkanal: eine Gruppe oder eine Kamera."""
 
     def __init__(self):
         self.on = False          # der Baustein hat das Licht eingeschaltet
@@ -200,7 +222,7 @@ class Engine(object):
         for c in range(1, CAMS + 1):
             ident = _text(self.p["c%d_id" % c]).strip().lower()
             if ident:
-                out.append((c, ident, int(_f(self.p["c%d_side" % c], 1))))
+                out.append((c, ident, _groups(self.p["c%d_grp" % c])))
         return out
 
     def telegram(self, ident, val, now):
@@ -247,8 +269,8 @@ class Engine(object):
             self.dark = False
 
     def _channel(self, key, n, mode, motion, now):
-        """key = Kanal, n = Seite, deren Nachlauf/Dimmwerte gelten."""
-        s, p = self.ch[key], lambda k: self.p["s%d_%s" % (n, k)]
+        """key = Kanal, n = Gruppe, deren Nachlauf/Dimmwerte gelten."""
+        s, p = self.ch[key], lambda k: self.p["g%d_%s" % (n, k)]
         old, s.mode = s.mode, mode
         if mode == SPERRE:                               # einfrieren: nichts aendern, nichts senden
             return
@@ -309,33 +331,37 @@ class Engine(object):
         self._update_dark(now)
         tmo = max(1.0, _f(self.p["timeout"], 15))
         out = {"c%d_%s" % (c, k): 0 for c in range(1, CAMS + 1) for k in ("mot", "light", "val")}
-        mot, trig, modes = {1: False, 2: False}, {1: False, 2: False}, {1: [], 2: []}
-        lock = {n: _bit(self.p["s%d_lock" % n]) for n in (1, 2)}
-        for c, ident, side in self.cams():
+        nums = range(1, GROUPS + 1)
+        mot, trig, modes = {n: False for n in nums}, {n: False for n in nums}, {n: [] for n in nums}
+        lock = {n: _bit(self.p["g%d_lock" % n]) for n in nums}
+        for c, ident, groups in self.cams():
             t, mode = self.cam_last.get(ident), self.mode[c]
             m = t is not None and now - t < tmo
             out["c%d_mot" % c] = int(m)
-            for n in (1, 2):
-                if side == n or side == 3:
-                    mot[n] |= m
-                    trig[n] |= m and mode == AUTO
-                    modes[n].append(mode)
-            n = 2 if side == 2 else 1
-            self._channel("c%d" % c, n, SPERRE if lock[n] else mode, m, now)
+            for n in groups:
+                mot[n] |= m
+                trig[n] |= m and mode == AUTO
+                modes[n].append(mode)
+            # eigenes Kameralicht: Werte und Sperre der kleinsten Gruppe;
+            # ohne Gruppe die Werte der Gruppe 1, aber nicht deren Sperre
+            n = groups[0] if groups else 1
+            self._channel("c%d" % c, n, SPERRE if groups and lock[n] else mode, m, now)
             out["c%d_light" % c], out["c%d_val" % c] = int(self.ch["c%d" % c].on), self.ch["c%d" % c].val
-        for n in (1, 2):
+        for n in nums:
             ms = modes[n]
-            # Seite: EIN, sobald eine Kamera EIN ist; sonst zaehlen nur Kameras auf AUTO
+            # Gruppe: EIN, sobald eine Kamera EIN ist; sonst zaehlen nur Kameras auf AUTO
             mode = (SPERRE if lock[n] else EIN if EIN in ms else AUTO if AUTO in ms or not ms
                     else SPERRE if AUS not in ms else AUS)
-            self._channel("s%d" % n, n, mode, trig[n], now)
-            s = self.ch["s%d" % n]
-            out["s%d_mot" % n] = int(mot[n])
-            out["s%d_light" % n] = int(s.on)
-            out["s%d_val" % n] = s.val
-            out["s%d_hand" % n] = int(s.hand)
+            self._channel("g%d" % n, n, mode, trig[n], now)
+            s = self.ch["g%d" % n]
+            out["g%d_mot" % n] = int(mot[n])
+            out["g%d_light" % n] = int(s.on)
+            out["g%d_val" % n] = s.val
+            out["g%d_hand" % n] = int(s.hand)
         for c in range(1, CAMS + 1):
             out["c%d_fb" % c] = self.mode[c]
+        for k, (c, m) in MODE_BITS.items():
+            out[k] = int(self.mode[c] == m)
         out["dark"], out["lux_used"] = int(bool(self.dark)), self.lux_used
         return out
 
@@ -478,7 +504,7 @@ class LogicModule:
 
     @staticmethod
     def _auto_store(key):
-        return "auto" + key[1] if key[0] == "s" else "auto_" + key
+        return "auto" + key[1] if key[0] == "g" else "auto_" + key
 
     def on_timer(self, timer):
         try:
@@ -546,9 +572,9 @@ class LogicModule:
         n = len(self.eng.cams())
         t = ["Bereit Port %d" % self.srv.port, "%d Kamera(s)" % n if n else "keine Kamera eingetragen",
              "dunkel" if out["dark"] else "hell"]
-        for s in (1, 2):
-            t.append("S%d %s" % (s, "Hand" if out["s%d_hand" % s] else "gesperrt" if _bit(self.eng.p["s%d_lock" % s])
-                                 else "an" if out["s%d_light" % s] else "aus"))
+        for g in range(1, GROUPS + 1):
+            t.append("G%d %s" % (g, "Hand" if out["g%d_hand" % g] else "gesperrt" if _bit(self.eng.p["g%d_lock" % g])
+                                 else "an" if out["g%d_light" % g] else "aus"))
         t += ["K%d %s" % (c, MODE_NAMES[self.eng.mode[c]]) for c, _i, _s in self.eng.cams() if self.eng.mode[c]]
         return ", ".join(t)
 
@@ -565,7 +591,8 @@ class LogicModule:
             if s.force:
                 force.update((key + "_light", key + "_val"))
                 s.force = False
-        for ident, _i, _d, _e in OUTPUTS:
+        # Modus-Bits: erst das alte auf 0, dann das neue auf 1 - nie zwei gleichzeitig 1
+        for ident, _i, _d, _e in sorted(OUTPUTS, key=lambda o: o[0] in MODE_BITS and out[o[0]] == 1):
             v = out[ident]
             v = _text(v).encode("ascii", "replace")[:200] if ident in TEXT_OUTPUTS else float(v)
             if self.sent.get(ident) != v or ident in force:

@@ -1,7 +1,7 @@
-5000|"Lighting\14786 Camera motion light (TCP)"|1|54|"I1 TCP port [number]"|"I2 Site prefix in telegram [text]"|"I3 Allowed sender IPs, empty=all [text]"|"I4 Motion timeout after last telegram [s number]"|"I5 Brightness 1, -1=no sensor [lux number]"|"I6 Brightness 2, -1=no sensor [lux number]"|"I7 Brightness 3, -1=no sensor [lux number]"|"I8 Brightness sensor failed without telegram after, 0=never [min number]"|"I9 Dark threshold [lux number]"|"I10 Hysteresis [lux number]"|"I11 Basic brightness enable [1 bit]"|"I12 Fallback time ON/OFF to AUTO, 0=never [h number]"|"I13 Side 1 run-on time [s number]"|"I14 Side 1 lock automatic [1 bit]"|"I15 Side 1 light status/feedback [1 bit]"|"I16 Side 1 dim value on motion [% number]"|"I17 Side 1 basic brightness when dark, 0=off [% number]"|"I18 Side 2 run-on time [s number]"|"I19 Side 2 lock automatic [1 bit]"|"I20 Side 2 light status/feedback [1 bit]"|"I21 Side 2 dim value on motion [% number]"|"I22 Side 2 basic brightness when dark, 0=off [% number]"|"I23 Camera 1 identifier [text]"|"I24 Camera 1 side 1, 2, 3=both [number]"|"I25 Camera 1 mode 0=AUTO 1=ON 2=OFF 3=LOCK [number]"|"I26 Camera 1 light status/feedback [1 bit]"|"I27 Camera 2 identifier [text]"|"I28 Camera 2 side 1, 2, 3=both [number]"|"I29 Camera 2 mode 0=AUTO 1=ON 2=OFF 3=LOCK [number]"|"I30 Camera 2 light status/feedback [1 bit]"|"I31 Camera 3 identifier [text]"|"I32 Camera 3 side 1, 2, 3=both [number]"|"I33 Camera 3 mode 0=AUTO 1=ON 2=OFF 3=LOCK [number]"|"I34 Camera 3 light status/feedback [1 bit]"|"I35 Camera 4 identifier [text]"|"I36 Camera 4 side 1, 2, 3=both [number]"|"I37 Camera 4 mode 0=AUTO 1=ON 2=OFF 3=LOCK [number]"|"I38 Camera 4 light status/feedback [1 bit]"|"I39 Camera 5 identifier [text]"|"I40 Camera 5 side 1, 2, 3=both [number]"|"I41 Camera 5 mode 0=AUTO 1=ON 2=OFF 3=LOCK [number]"|"I42 Camera 5 light status/feedback [1 bit]"|"I43 Camera 6 identifier [text]"|"I44 Camera 6 side 1, 2, 3=both [number]"|"I45 Camera 6 mode 0=AUTO 1=ON 2=OFF 3=LOCK [number]"|"I46 Camera 6 light status/feedback [1 bit]"|"I47 Camera 7 identifier [text]"|"I48 Camera 7 side 1, 2, 3=both [number]"|"I49 Camera 7 mode 0=AUTO 1=ON 2=OFF 3=LOCK [number]"|"I50 Camera 7 light status/feedback [1 bit]"|"I51 Camera 8 identifier [text]"|"I52 Camera 8 side 1, 2, 3=both [number]"|"I53 Camera 8 mode 0=AUTO 1=ON 2=OFF 3=LOCK [number]"|"I54 Camera 8 light status/feedback [1 bit]"|44|"O1 Status [text]"|"O2 Last telegram [text]"|"O3 Dark [1 bit]"|"O4 Brightness used, -1=no sensor [lux number]"|"O5 Side 1 motion [1 bit]"|"O6 Side 1 light [1 bit]"|"O7 Side 1 dim value [1 byte %]"|"O8 Side 1 manual mode [1 bit]"|"O9 Side 2 motion [1 bit]"|"O10 Side 2 light [1 bit]"|"O11 Side 2 dim value [1 byte %]"|"O12 Side 2 manual mode [1 bit]"|"O13 Camera 1 motion [1 bit]"|"O14 Camera 1 light [1 bit]"|"O15 Camera 1 dim value [1 byte %]"|"O16 Camera 1 mode feedback 0/1/2/3 [number]"|"O17 Camera 2 motion [1 bit]"|"O18 Camera 2 light [1 bit]"|"O19 Camera 2 dim value [1 byte %]"|"O20 Camera 2 mode feedback 0/1/2/3 [number]"|"O21 Camera 3 motion [1 bit]"|"O22 Camera 3 light [1 bit]"|"O23 Camera 3 dim value [1 byte %]"|"O24 Camera 3 mode feedback 0/1/2/3 [number]"|"O25 Camera 4 motion [1 bit]"|"O26 Camera 4 light [1 bit]"|"O27 Camera 4 dim value [1 byte %]"|"O28 Camera 4 mode feedback 0/1/2/3 [number]"|"O29 Camera 5 motion [1 bit]"|"O30 Camera 5 light [1 bit]"|"O31 Camera 5 dim value [1 byte %]"|"O32 Camera 5 mode feedback 0/1/2/3 [number]"|"O33 Camera 6 motion [1 bit]"|"O34 Camera 6 light [1 bit]"|"O35 Camera 6 dim value [1 byte %]"|"O36 Camera 6 mode feedback 0/1/2/3 [number]"|"O37 Camera 7 motion [1 bit]"|"O38 Camera 7 light [1 bit]"|"O39 Camera 7 dim value [1 byte %]"|"O40 Camera 7 mode feedback 0/1/2/3 [number]"|"O41 Camera 8 motion [1 bit]"|"O42 Camera 8 light [1 bit]"|"O43 Camera 8 dim value [1 byte %]"|"O44 Camera 8 mode feedback 0/1/2/3 [number]"|"1.2"|0|0
-4999|"de"|"Beleuchtung\14786 Kamera-Bewegung Licht (TCP)"|"E1 TCP-Port [Zahl]"|"E2 Objekt-Kennung im Telegramm [Text]"|"E3 Erlaubte Absender-IPs, leer=alle [Text]"|"E4 Bewegung Timeout nach letztem Telegramm [s Zahl]"|"E5 Helligkeit 1, -1=ohne Sensor [Lux Zahl]"|"E6 Helligkeit 2, -1=ohne Sensor [Lux Zahl]"|"E7 Helligkeit 3, -1=ohne Sensor [Lux Zahl]"|"E8 Helligkeit Ausfall ohne Telegramm nach, 0=nie [min Zahl]"|"E9 Schwelle dunkel [Lux Zahl]"|"E10 Hysterese [Lux Zahl]"|"E11 Grundhelligkeit Freigabe [1 Bit]"|"E12 Rückfallzeit EIN/AUS auf AUTO, 0=nie [h Zahl]"|"E13 Seite 1 Nachlaufzeit [s Zahl]"|"E14 Seite 1 Sperre Automatik [1 Bit]"|"E15 Seite 1 Licht Status/Rückmeldung [1 Bit]"|"E16 Seite 1 Dimmwert bei Bewegung [% Zahl]"|"E17 Seite 1 Grundhelligkeit bei dunkel, 0=aus [% Zahl]"|"E18 Seite 2 Nachlaufzeit [s Zahl]"|"E19 Seite 2 Sperre Automatik [1 Bit]"|"E20 Seite 2 Licht Status/Rückmeldung [1 Bit]"|"E21 Seite 2 Dimmwert bei Bewegung [% Zahl]"|"E22 Seite 2 Grundhelligkeit bei dunkel, 0=aus [% Zahl]"|"E23 Kamera 1 Kennung [Text]"|"E24 Kamera 1 Seite 1, 2, 3=beide [Zahl]"|"E25 Kamera 1 Modus 0=AUTO 1=EIN 2=AUS 3=SPERRE [Zahl]"|"E26 Kamera 1 Licht Status/Rückmeldung [1 Bit]"|"E27 Kamera 2 Kennung [Text]"|"E28 Kamera 2 Seite 1, 2, 3=beide [Zahl]"|"E29 Kamera 2 Modus 0=AUTO 1=EIN 2=AUS 3=SPERRE [Zahl]"|"E30 Kamera 2 Licht Status/Rückmeldung [1 Bit]"|"E31 Kamera 3 Kennung [Text]"|"E32 Kamera 3 Seite 1, 2, 3=beide [Zahl]"|"E33 Kamera 3 Modus 0=AUTO 1=EIN 2=AUS 3=SPERRE [Zahl]"|"E34 Kamera 3 Licht Status/Rückmeldung [1 Bit]"|"E35 Kamera 4 Kennung [Text]"|"E36 Kamera 4 Seite 1, 2, 3=beide [Zahl]"|"E37 Kamera 4 Modus 0=AUTO 1=EIN 2=AUS 3=SPERRE [Zahl]"|"E38 Kamera 4 Licht Status/Rückmeldung [1 Bit]"|"E39 Kamera 5 Kennung [Text]"|"E40 Kamera 5 Seite 1, 2, 3=beide [Zahl]"|"E41 Kamera 5 Modus 0=AUTO 1=EIN 2=AUS 3=SPERRE [Zahl]"|"E42 Kamera 5 Licht Status/Rückmeldung [1 Bit]"|"E43 Kamera 6 Kennung [Text]"|"E44 Kamera 6 Seite 1, 2, 3=beide [Zahl]"|"E45 Kamera 6 Modus 0=AUTO 1=EIN 2=AUS 3=SPERRE [Zahl]"|"E46 Kamera 6 Licht Status/Rückmeldung [1 Bit]"|"E47 Kamera 7 Kennung [Text]"|"E48 Kamera 7 Seite 1, 2, 3=beide [Zahl]"|"E49 Kamera 7 Modus 0=AUTO 1=EIN 2=AUS 3=SPERRE [Zahl]"|"E50 Kamera 7 Licht Status/Rückmeldung [1 Bit]"|"E51 Kamera 8 Kennung [Text]"|"E52 Kamera 8 Seite 1, 2, 3=beide [Zahl]"|"E53 Kamera 8 Modus 0=AUTO 1=EIN 2=AUS 3=SPERRE [Zahl]"|"E54 Kamera 8 Licht Status/Rückmeldung [1 Bit]"|"A1 Status [Text]"|"A2 Letztes Telegramm [Text]"|"A3 Dunkel [1 Bit]"|"A4 Helligkeit verwendet, -1=kein Sensor [Lux Zahl]"|"A5 Seite 1 Bewegung [1 Bit]"|"A6 Seite 1 Licht [1 Bit]"|"A7 Seite 1 Dimmwert [1 Byte %]"|"A8 Seite 1 Handbetrieb [1 Bit]"|"A9 Seite 2 Bewegung [1 Bit]"|"A10 Seite 2 Licht [1 Bit]"|"A11 Seite 2 Dimmwert [1 Byte %]"|"A12 Seite 2 Handbetrieb [1 Bit]"|"A13 Kamera 1 Bewegung [1 Bit]"|"A14 Kamera 1 Licht [1 Bit]"|"A15 Kamera 1 Dimmwert [1 Byte %]"|"A16 Kamera 1 Modus-Rückmeldung 0/1/2/3 [Zahl]"|"A17 Kamera 2 Bewegung [1 Bit]"|"A18 Kamera 2 Licht [1 Bit]"|"A19 Kamera 2 Dimmwert [1 Byte %]"|"A20 Kamera 2 Modus-Rückmeldung 0/1/2/3 [Zahl]"|"A21 Kamera 3 Bewegung [1 Bit]"|"A22 Kamera 3 Licht [1 Bit]"|"A23 Kamera 3 Dimmwert [1 Byte %]"|"A24 Kamera 3 Modus-Rückmeldung 0/1/2/3 [Zahl]"|"A25 Kamera 4 Bewegung [1 Bit]"|"A26 Kamera 4 Licht [1 Bit]"|"A27 Kamera 4 Dimmwert [1 Byte %]"|"A28 Kamera 4 Modus-Rückmeldung 0/1/2/3 [Zahl]"|"A29 Kamera 5 Bewegung [1 Bit]"|"A30 Kamera 5 Licht [1 Bit]"|"A31 Kamera 5 Dimmwert [1 Byte %]"|"A32 Kamera 5 Modus-Rückmeldung 0/1/2/3 [Zahl]"|"A33 Kamera 6 Bewegung [1 Bit]"|"A34 Kamera 6 Licht [1 Bit]"|"A35 Kamera 6 Dimmwert [1 Byte %]"|"A36 Kamera 6 Modus-Rückmeldung 0/1/2/3 [Zahl]"|"A37 Kamera 7 Bewegung [1 Bit]"|"A38 Kamera 7 Licht [1 Bit]"|"A39 Kamera 7 Dimmwert [1 Byte %]"|"A40 Kamera 7 Modus-Rückmeldung 0/1/2/3 [Zahl]"|"A41 Kamera 8 Bewegung [1 Bit]"|"A42 Kamera 8 Licht [1 Bit]"|"A43 Kamera 8 Dimmwert [1 Byte %]"|"A44 Kamera 8 Modus-Rückmeldung 0/1/2/3 [Zahl]"
-4999|"en"|"Lighting\14786 Camera motion light (TCP)"|"I1 TCP port [number]"|"I2 Site prefix in telegram [text]"|"I3 Allowed sender IPs, empty=all [text]"|"I4 Motion timeout after last telegram [s number]"|"I5 Brightness 1, -1=no sensor [lux number]"|"I6 Brightness 2, -1=no sensor [lux number]"|"I7 Brightness 3, -1=no sensor [lux number]"|"I8 Brightness sensor failed without telegram after, 0=never [min number]"|"I9 Dark threshold [lux number]"|"I10 Hysteresis [lux number]"|"I11 Basic brightness enable [1 bit]"|"I12 Fallback time ON/OFF to AUTO, 0=never [h number]"|"I13 Side 1 run-on time [s number]"|"I14 Side 1 lock automatic [1 bit]"|"I15 Side 1 light status/feedback [1 bit]"|"I16 Side 1 dim value on motion [% number]"|"I17 Side 1 basic brightness when dark, 0=off [% number]"|"I18 Side 2 run-on time [s number]"|"I19 Side 2 lock automatic [1 bit]"|"I20 Side 2 light status/feedback [1 bit]"|"I21 Side 2 dim value on motion [% number]"|"I22 Side 2 basic brightness when dark, 0=off [% number]"|"I23 Camera 1 identifier [text]"|"I24 Camera 1 side 1, 2, 3=both [number]"|"I25 Camera 1 mode 0=AUTO 1=ON 2=OFF 3=LOCK [number]"|"I26 Camera 1 light status/feedback [1 bit]"|"I27 Camera 2 identifier [text]"|"I28 Camera 2 side 1, 2, 3=both [number]"|"I29 Camera 2 mode 0=AUTO 1=ON 2=OFF 3=LOCK [number]"|"I30 Camera 2 light status/feedback [1 bit]"|"I31 Camera 3 identifier [text]"|"I32 Camera 3 side 1, 2, 3=both [number]"|"I33 Camera 3 mode 0=AUTO 1=ON 2=OFF 3=LOCK [number]"|"I34 Camera 3 light status/feedback [1 bit]"|"I35 Camera 4 identifier [text]"|"I36 Camera 4 side 1, 2, 3=both [number]"|"I37 Camera 4 mode 0=AUTO 1=ON 2=OFF 3=LOCK [number]"|"I38 Camera 4 light status/feedback [1 bit]"|"I39 Camera 5 identifier [text]"|"I40 Camera 5 side 1, 2, 3=both [number]"|"I41 Camera 5 mode 0=AUTO 1=ON 2=OFF 3=LOCK [number]"|"I42 Camera 5 light status/feedback [1 bit]"|"I43 Camera 6 identifier [text]"|"I44 Camera 6 side 1, 2, 3=both [number]"|"I45 Camera 6 mode 0=AUTO 1=ON 2=OFF 3=LOCK [number]"|"I46 Camera 6 light status/feedback [1 bit]"|"I47 Camera 7 identifier [text]"|"I48 Camera 7 side 1, 2, 3=both [number]"|"I49 Camera 7 mode 0=AUTO 1=ON 2=OFF 3=LOCK [number]"|"I50 Camera 7 light status/feedback [1 bit]"|"I51 Camera 8 identifier [text]"|"I52 Camera 8 side 1, 2, 3=both [number]"|"I53 Camera 8 mode 0=AUTO 1=ON 2=OFF 3=LOCK [number]"|"I54 Camera 8 light status/feedback [1 bit]"|"O1 Status [text]"|"O2 Last telegram [text]"|"O3 Dark [1 bit]"|"O4 Brightness used, -1=no sensor [lux number]"|"O5 Side 1 motion [1 bit]"|"O6 Side 1 light [1 bit]"|"O7 Side 1 dim value [1 byte %]"|"O8 Side 1 manual mode [1 bit]"|"O9 Side 2 motion [1 bit]"|"O10 Side 2 light [1 bit]"|"O11 Side 2 dim value [1 byte %]"|"O12 Side 2 manual mode [1 bit]"|"O13 Camera 1 motion [1 bit]"|"O14 Camera 1 light [1 bit]"|"O15 Camera 1 dim value [1 byte %]"|"O16 Camera 1 mode feedback 0/1/2/3 [number]"|"O17 Camera 2 motion [1 bit]"|"O18 Camera 2 light [1 bit]"|"O19 Camera 2 dim value [1 byte %]"|"O20 Camera 2 mode feedback 0/1/2/3 [number]"|"O21 Camera 3 motion [1 bit]"|"O22 Camera 3 light [1 bit]"|"O23 Camera 3 dim value [1 byte %]"|"O24 Camera 3 mode feedback 0/1/2/3 [number]"|"O25 Camera 4 motion [1 bit]"|"O26 Camera 4 light [1 bit]"|"O27 Camera 4 dim value [1 byte %]"|"O28 Camera 4 mode feedback 0/1/2/3 [number]"|"O29 Camera 5 motion [1 bit]"|"O30 Camera 5 light [1 bit]"|"O31 Camera 5 dim value [1 byte %]"|"O32 Camera 5 mode feedback 0/1/2/3 [number]"|"O33 Camera 6 motion [1 bit]"|"O34 Camera 6 light [1 bit]"|"O35 Camera 6 dim value [1 byte %]"|"O36 Camera 6 mode feedback 0/1/2/3 [number]"|"O37 Camera 7 motion [1 bit]"|"O38 Camera 7 light [1 bit]"|"O39 Camera 7 dim value [1 byte %]"|"O40 Camera 7 mode feedback 0/1/2/3 [number]"|"O41 Camera 8 motion [1 bit]"|"O42 Camera 8 light [1 bit]"|"O43 Camera 8 dim value [1 byte %]"|"O44 Camera 8 mode feedback 0/1/2/3 [number]"
-5001|54|44|1|26|1|0|"HSL3.main.ElektroRausch______"
+5000|"Lighting\14786 Camera motion light (TCP)"|1|64|"I1 TCP port [number]"|"I2 Site prefix in telegram [text]"|"I3 Allowed sender IPs, empty=all [text]"|"I4 Motion timeout after last telegram [s number]"|"I5 Brightness 1, -1=no sensor [lux number]"|"I6 Brightness 2, -1=no sensor [lux number]"|"I7 Brightness 3, -1=no sensor [lux number]"|"I8 Brightness sensor failed without telegram after, 0=never [min number]"|"I9 Dark threshold [lux number]"|"I10 Hysteresis [lux number]"|"I11 Basic brightness enable [1 bit]"|"I12 Fallback time ON/OFF to AUTO, 0=never [h number]"|"I13 Group 1 run-on time [s number]"|"I14 Group 1 lock automatic [1 bit]"|"I15 Group 1 light status/feedback [1 bit]"|"I16 Group 1 dim value on motion [% number]"|"I17 Group 1 basic brightness when dark, 0=off [% number]"|"I18 Group 2 run-on time [s number]"|"I19 Group 2 lock automatic [1 bit]"|"I20 Group 2 light status/feedback [1 bit]"|"I21 Group 2 dim value on motion [% number]"|"I22 Group 2 basic brightness when dark, 0=off [% number]"|"I23 Group 3 run-on time [s number]"|"I24 Group 3 lock automatic [1 bit]"|"I25 Group 3 light status/feedback [1 bit]"|"I26 Group 3 dim value on motion [% number]"|"I27 Group 3 basic brightness when dark, 0=off [% number]"|"I28 Group 4 run-on time [s number]"|"I29 Group 4 lock automatic [1 bit]"|"I30 Group 4 light status/feedback [1 bit]"|"I31 Group 4 dim value on motion [% number]"|"I32 Group 4 basic brightness when dark, 0=off [% number]"|"I33 Camera 1 identifier [text]"|"I34 Camera 1 groups sum of 1=G1 2=G2 4=G3 8=G4, 0=none [number]"|"I35 Camera 1 mode 0=AUTO 1=ON 2=OFF 3=LOCK [number]"|"I36 Camera 1 light status/feedback [1 bit]"|"I37 Camera 2 identifier [text]"|"I38 Camera 2 groups sum of 1=G1 2=G2 4=G3 8=G4, 0=none [number]"|"I39 Camera 2 mode 0=AUTO 1=ON 2=OFF 3=LOCK [number]"|"I40 Camera 2 light status/feedback [1 bit]"|"I41 Camera 3 identifier [text]"|"I42 Camera 3 groups sum of 1=G1 2=G2 4=G3 8=G4, 0=none [number]"|"I43 Camera 3 mode 0=AUTO 1=ON 2=OFF 3=LOCK [number]"|"I44 Camera 3 light status/feedback [1 bit]"|"I45 Camera 4 identifier [text]"|"I46 Camera 4 groups sum of 1=G1 2=G2 4=G3 8=G4, 0=none [number]"|"I47 Camera 4 mode 0=AUTO 1=ON 2=OFF 3=LOCK [number]"|"I48 Camera 4 light status/feedback [1 bit]"|"I49 Camera 5 identifier [text]"|"I50 Camera 5 groups sum of 1=G1 2=G2 4=G3 8=G4, 0=none [number]"|"I51 Camera 5 mode 0=AUTO 1=ON 2=OFF 3=LOCK [number]"|"I52 Camera 5 light status/feedback [1 bit]"|"I53 Camera 6 identifier [text]"|"I54 Camera 6 groups sum of 1=G1 2=G2 4=G3 8=G4, 0=none [number]"|"I55 Camera 6 mode 0=AUTO 1=ON 2=OFF 3=LOCK [number]"|"I56 Camera 6 light status/feedback [1 bit]"|"I57 Camera 7 identifier [text]"|"I58 Camera 7 groups sum of 1=G1 2=G2 4=G3 8=G4, 0=none [number]"|"I59 Camera 7 mode 0=AUTO 1=ON 2=OFF 3=LOCK [number]"|"I60 Camera 7 light status/feedback [1 bit]"|"I61 Camera 8 identifier [text]"|"I62 Camera 8 groups sum of 1=G1 2=G2 4=G3 8=G4, 0=none [number]"|"I63 Camera 8 mode 0=AUTO 1=ON 2=OFF 3=LOCK [number]"|"I64 Camera 8 light status/feedback [1 bit]"|76|"O1 Status [text]"|"O2 Last telegram [text]"|"O3 Dark [1 bit]"|"O4 Brightness used, -1=no sensor [lux number]"|"O5 Group 1 motion [1 bit]"|"O6 Group 1 light [1 bit]"|"O7 Group 1 dim value [1 byte %]"|"O8 Group 1 manual mode [1 bit]"|"O9 Group 2 motion [1 bit]"|"O10 Group 2 light [1 bit]"|"O11 Group 2 dim value [1 byte %]"|"O12 Group 2 manual mode [1 bit]"|"O13 Group 3 motion [1 bit]"|"O14 Group 3 light [1 bit]"|"O15 Group 3 dim value [1 byte %]"|"O16 Group 3 manual mode [1 bit]"|"O17 Group 4 motion [1 bit]"|"O18 Group 4 light [1 bit]"|"O19 Group 4 dim value [1 byte %]"|"O20 Group 4 manual mode [1 bit]"|"O21 Camera 1 motion [1 bit]"|"O22 Camera 1 light [1 bit]"|"O23 Camera 1 dim value [1 byte %]"|"O24 Camera 1 mode feedback 0/1/2/3 [number]"|"O25 Camera 2 motion [1 bit]"|"O26 Camera 2 light [1 bit]"|"O27 Camera 2 dim value [1 byte %]"|"O28 Camera 2 mode feedback 0/1/2/3 [number]"|"O29 Camera 3 motion [1 bit]"|"O30 Camera 3 light [1 bit]"|"O31 Camera 3 dim value [1 byte %]"|"O32 Camera 3 mode feedback 0/1/2/3 [number]"|"O33 Camera 4 motion [1 bit]"|"O34 Camera 4 light [1 bit]"|"O35 Camera 4 dim value [1 byte %]"|"O36 Camera 4 mode feedback 0/1/2/3 [number]"|"O37 Camera 5 motion [1 bit]"|"O38 Camera 5 light [1 bit]"|"O39 Camera 5 dim value [1 byte %]"|"O40 Camera 5 mode feedback 0/1/2/3 [number]"|"O41 Camera 6 motion [1 bit]"|"O42 Camera 6 light [1 bit]"|"O43 Camera 6 dim value [1 byte %]"|"O44 Camera 6 mode feedback 0/1/2/3 [number]"|"O45 Camera 7 motion [1 bit]"|"O46 Camera 7 light [1 bit]"|"O47 Camera 7 dim value [1 byte %]"|"O48 Camera 7 mode feedback 0/1/2/3 [number]"|"O49 Camera 8 motion [1 bit]"|"O50 Camera 8 light [1 bit]"|"O51 Camera 8 dim value [1 byte %]"|"O52 Camera 8 mode feedback 0/1/2/3 [number]"|"O53 Camera 1 mode AUTO active [1 bit]"|"O54 Camera 1 mode ON active [1 bit]"|"O55 Camera 1 mode OFF active [1 bit]"|"O56 Camera 2 mode AUTO active [1 bit]"|"O57 Camera 2 mode ON active [1 bit]"|"O58 Camera 2 mode OFF active [1 bit]"|"O59 Camera 3 mode AUTO active [1 bit]"|"O60 Camera 3 mode ON active [1 bit]"|"O61 Camera 3 mode OFF active [1 bit]"|"O62 Camera 4 mode AUTO active [1 bit]"|"O63 Camera 4 mode ON active [1 bit]"|"O64 Camera 4 mode OFF active [1 bit]"|"O65 Camera 5 mode AUTO active [1 bit]"|"O66 Camera 5 mode ON active [1 bit]"|"O67 Camera 5 mode OFF active [1 bit]"|"O68 Camera 6 mode AUTO active [1 bit]"|"O69 Camera 6 mode ON active [1 bit]"|"O70 Camera 6 mode OFF active [1 bit]"|"O71 Camera 7 mode AUTO active [1 bit]"|"O72 Camera 7 mode ON active [1 bit]"|"O73 Camera 7 mode OFF active [1 bit]"|"O74 Camera 8 mode AUTO active [1 bit]"|"O75 Camera 8 mode ON active [1 bit]"|"O76 Camera 8 mode OFF active [1 bit]"|"1.4"|0|0
+4999|"de"|"Beleuchtung\14786 Kamera-Bewegung Licht (TCP)"|"E1 TCP-Port [Zahl]"|"E2 Objekt-Kennung im Telegramm [Text]"|"E3 Erlaubte Absender-IPs, leer=alle [Text]"|"E4 Bewegung Timeout nach letztem Telegramm [s Zahl]"|"E5 Helligkeit 1, -1=ohne Sensor [Lux Zahl]"|"E6 Helligkeit 2, -1=ohne Sensor [Lux Zahl]"|"E7 Helligkeit 3, -1=ohne Sensor [Lux Zahl]"|"E8 Helligkeit Ausfall ohne Telegramm nach, 0=nie [min Zahl]"|"E9 Schwelle dunkel [Lux Zahl]"|"E10 Hysterese [Lux Zahl]"|"E11 Grundhelligkeit Freigabe [1 Bit]"|"E12 Rückfallzeit EIN/AUS auf AUTO, 0=nie [h Zahl]"|"E13 Gruppe 1 Nachlaufzeit [s Zahl]"|"E14 Gruppe 1 Sperre Automatik [1 Bit]"|"E15 Gruppe 1 Licht Status/Rückmeldung [1 Bit]"|"E16 Gruppe 1 Dimmwert bei Bewegung [% Zahl]"|"E17 Gruppe 1 Grundhelligkeit bei dunkel, 0=aus [% Zahl]"|"E18 Gruppe 2 Nachlaufzeit [s Zahl]"|"E19 Gruppe 2 Sperre Automatik [1 Bit]"|"E20 Gruppe 2 Licht Status/Rückmeldung [1 Bit]"|"E21 Gruppe 2 Dimmwert bei Bewegung [% Zahl]"|"E22 Gruppe 2 Grundhelligkeit bei dunkel, 0=aus [% Zahl]"|"E23 Gruppe 3 Nachlaufzeit [s Zahl]"|"E24 Gruppe 3 Sperre Automatik [1 Bit]"|"E25 Gruppe 3 Licht Status/Rückmeldung [1 Bit]"|"E26 Gruppe 3 Dimmwert bei Bewegung [% Zahl]"|"E27 Gruppe 3 Grundhelligkeit bei dunkel, 0=aus [% Zahl]"|"E28 Gruppe 4 Nachlaufzeit [s Zahl]"|"E29 Gruppe 4 Sperre Automatik [1 Bit]"|"E30 Gruppe 4 Licht Status/Rückmeldung [1 Bit]"|"E31 Gruppe 4 Dimmwert bei Bewegung [% Zahl]"|"E32 Gruppe 4 Grundhelligkeit bei dunkel, 0=aus [% Zahl]"|"E33 Kamera 1 Kennung [Text]"|"E34 Kamera 1 Gruppen Summe aus 1=G1 2=G2 4=G3 8=G4, 0=keine [Zahl]"|"E35 Kamera 1 Modus 0=AUTO 1=EIN 2=AUS 3=SPERRE [Zahl]"|"E36 Kamera 1 Licht Status/Rückmeldung [1 Bit]"|"E37 Kamera 2 Kennung [Text]"|"E38 Kamera 2 Gruppen Summe aus 1=G1 2=G2 4=G3 8=G4, 0=keine [Zahl]"|"E39 Kamera 2 Modus 0=AUTO 1=EIN 2=AUS 3=SPERRE [Zahl]"|"E40 Kamera 2 Licht Status/Rückmeldung [1 Bit]"|"E41 Kamera 3 Kennung [Text]"|"E42 Kamera 3 Gruppen Summe aus 1=G1 2=G2 4=G3 8=G4, 0=keine [Zahl]"|"E43 Kamera 3 Modus 0=AUTO 1=EIN 2=AUS 3=SPERRE [Zahl]"|"E44 Kamera 3 Licht Status/Rückmeldung [1 Bit]"|"E45 Kamera 4 Kennung [Text]"|"E46 Kamera 4 Gruppen Summe aus 1=G1 2=G2 4=G3 8=G4, 0=keine [Zahl]"|"E47 Kamera 4 Modus 0=AUTO 1=EIN 2=AUS 3=SPERRE [Zahl]"|"E48 Kamera 4 Licht Status/Rückmeldung [1 Bit]"|"E49 Kamera 5 Kennung [Text]"|"E50 Kamera 5 Gruppen Summe aus 1=G1 2=G2 4=G3 8=G4, 0=keine [Zahl]"|"E51 Kamera 5 Modus 0=AUTO 1=EIN 2=AUS 3=SPERRE [Zahl]"|"E52 Kamera 5 Licht Status/Rückmeldung [1 Bit]"|"E53 Kamera 6 Kennung [Text]"|"E54 Kamera 6 Gruppen Summe aus 1=G1 2=G2 4=G3 8=G4, 0=keine [Zahl]"|"E55 Kamera 6 Modus 0=AUTO 1=EIN 2=AUS 3=SPERRE [Zahl]"|"E56 Kamera 6 Licht Status/Rückmeldung [1 Bit]"|"E57 Kamera 7 Kennung [Text]"|"E58 Kamera 7 Gruppen Summe aus 1=G1 2=G2 4=G3 8=G4, 0=keine [Zahl]"|"E59 Kamera 7 Modus 0=AUTO 1=EIN 2=AUS 3=SPERRE [Zahl]"|"E60 Kamera 7 Licht Status/Rückmeldung [1 Bit]"|"E61 Kamera 8 Kennung [Text]"|"E62 Kamera 8 Gruppen Summe aus 1=G1 2=G2 4=G3 8=G4, 0=keine [Zahl]"|"E63 Kamera 8 Modus 0=AUTO 1=EIN 2=AUS 3=SPERRE [Zahl]"|"E64 Kamera 8 Licht Status/Rückmeldung [1 Bit]"|"A1 Status [Text]"|"A2 Letztes Telegramm [Text]"|"A3 Dunkel [1 Bit]"|"A4 Helligkeit verwendet, -1=kein Sensor [Lux Zahl]"|"A5 Gruppe 1 Bewegung [1 Bit]"|"A6 Gruppe 1 Licht [1 Bit]"|"A7 Gruppe 1 Dimmwert [1 Byte %]"|"A8 Gruppe 1 Handbetrieb [1 Bit]"|"A9 Gruppe 2 Bewegung [1 Bit]"|"A10 Gruppe 2 Licht [1 Bit]"|"A11 Gruppe 2 Dimmwert [1 Byte %]"|"A12 Gruppe 2 Handbetrieb [1 Bit]"|"A13 Gruppe 3 Bewegung [1 Bit]"|"A14 Gruppe 3 Licht [1 Bit]"|"A15 Gruppe 3 Dimmwert [1 Byte %]"|"A16 Gruppe 3 Handbetrieb [1 Bit]"|"A17 Gruppe 4 Bewegung [1 Bit]"|"A18 Gruppe 4 Licht [1 Bit]"|"A19 Gruppe 4 Dimmwert [1 Byte %]"|"A20 Gruppe 4 Handbetrieb [1 Bit]"|"A21 Kamera 1 Bewegung [1 Bit]"|"A22 Kamera 1 Licht [1 Bit]"|"A23 Kamera 1 Dimmwert [1 Byte %]"|"A24 Kamera 1 Modus-Rückmeldung 0/1/2/3 [Zahl]"|"A25 Kamera 2 Bewegung [1 Bit]"|"A26 Kamera 2 Licht [1 Bit]"|"A27 Kamera 2 Dimmwert [1 Byte %]"|"A28 Kamera 2 Modus-Rückmeldung 0/1/2/3 [Zahl]"|"A29 Kamera 3 Bewegung [1 Bit]"|"A30 Kamera 3 Licht [1 Bit]"|"A31 Kamera 3 Dimmwert [1 Byte %]"|"A32 Kamera 3 Modus-Rückmeldung 0/1/2/3 [Zahl]"|"A33 Kamera 4 Bewegung [1 Bit]"|"A34 Kamera 4 Licht [1 Bit]"|"A35 Kamera 4 Dimmwert [1 Byte %]"|"A36 Kamera 4 Modus-Rückmeldung 0/1/2/3 [Zahl]"|"A37 Kamera 5 Bewegung [1 Bit]"|"A38 Kamera 5 Licht [1 Bit]"|"A39 Kamera 5 Dimmwert [1 Byte %]"|"A40 Kamera 5 Modus-Rückmeldung 0/1/2/3 [Zahl]"|"A41 Kamera 6 Bewegung [1 Bit]"|"A42 Kamera 6 Licht [1 Bit]"|"A43 Kamera 6 Dimmwert [1 Byte %]"|"A44 Kamera 6 Modus-Rückmeldung 0/1/2/3 [Zahl]"|"A45 Kamera 7 Bewegung [1 Bit]"|"A46 Kamera 7 Licht [1 Bit]"|"A47 Kamera 7 Dimmwert [1 Byte %]"|"A48 Kamera 7 Modus-Rückmeldung 0/1/2/3 [Zahl]"|"A49 Kamera 8 Bewegung [1 Bit]"|"A50 Kamera 8 Licht [1 Bit]"|"A51 Kamera 8 Dimmwert [1 Byte %]"|"A52 Kamera 8 Modus-Rückmeldung 0/1/2/3 [Zahl]"|"A53 Kamera 1 Modus AUTO aktiv [1 Bit]"|"A54 Kamera 1 Modus EIN aktiv [1 Bit]"|"A55 Kamera 1 Modus AUS aktiv [1 Bit]"|"A56 Kamera 2 Modus AUTO aktiv [1 Bit]"|"A57 Kamera 2 Modus EIN aktiv [1 Bit]"|"A58 Kamera 2 Modus AUS aktiv [1 Bit]"|"A59 Kamera 3 Modus AUTO aktiv [1 Bit]"|"A60 Kamera 3 Modus EIN aktiv [1 Bit]"|"A61 Kamera 3 Modus AUS aktiv [1 Bit]"|"A62 Kamera 4 Modus AUTO aktiv [1 Bit]"|"A63 Kamera 4 Modus EIN aktiv [1 Bit]"|"A64 Kamera 4 Modus AUS aktiv [1 Bit]"|"A65 Kamera 5 Modus AUTO aktiv [1 Bit]"|"A66 Kamera 5 Modus EIN aktiv [1 Bit]"|"A67 Kamera 5 Modus AUS aktiv [1 Bit]"|"A68 Kamera 6 Modus AUTO aktiv [1 Bit]"|"A69 Kamera 6 Modus EIN aktiv [1 Bit]"|"A70 Kamera 6 Modus AUS aktiv [1 Bit]"|"A71 Kamera 7 Modus AUTO aktiv [1 Bit]"|"A72 Kamera 7 Modus EIN aktiv [1 Bit]"|"A73 Kamera 7 Modus AUS aktiv [1 Bit]"|"A74 Kamera 8 Modus AUTO aktiv [1 Bit]"|"A75 Kamera 8 Modus EIN aktiv [1 Bit]"|"A76 Kamera 8 Modus AUS aktiv [1 Bit]"
+4999|"en"|"Lighting\14786 Camera motion light (TCP)"|"I1 TCP port [number]"|"I2 Site prefix in telegram [text]"|"I3 Allowed sender IPs, empty=all [text]"|"I4 Motion timeout after last telegram [s number]"|"I5 Brightness 1, -1=no sensor [lux number]"|"I6 Brightness 2, -1=no sensor [lux number]"|"I7 Brightness 3, -1=no sensor [lux number]"|"I8 Brightness sensor failed without telegram after, 0=never [min number]"|"I9 Dark threshold [lux number]"|"I10 Hysteresis [lux number]"|"I11 Basic brightness enable [1 bit]"|"I12 Fallback time ON/OFF to AUTO, 0=never [h number]"|"I13 Group 1 run-on time [s number]"|"I14 Group 1 lock automatic [1 bit]"|"I15 Group 1 light status/feedback [1 bit]"|"I16 Group 1 dim value on motion [% number]"|"I17 Group 1 basic brightness when dark, 0=off [% number]"|"I18 Group 2 run-on time [s number]"|"I19 Group 2 lock automatic [1 bit]"|"I20 Group 2 light status/feedback [1 bit]"|"I21 Group 2 dim value on motion [% number]"|"I22 Group 2 basic brightness when dark, 0=off [% number]"|"I23 Group 3 run-on time [s number]"|"I24 Group 3 lock automatic [1 bit]"|"I25 Group 3 light status/feedback [1 bit]"|"I26 Group 3 dim value on motion [% number]"|"I27 Group 3 basic brightness when dark, 0=off [% number]"|"I28 Group 4 run-on time [s number]"|"I29 Group 4 lock automatic [1 bit]"|"I30 Group 4 light status/feedback [1 bit]"|"I31 Group 4 dim value on motion [% number]"|"I32 Group 4 basic brightness when dark, 0=off [% number]"|"I33 Camera 1 identifier [text]"|"I34 Camera 1 groups sum of 1=G1 2=G2 4=G3 8=G4, 0=none [number]"|"I35 Camera 1 mode 0=AUTO 1=ON 2=OFF 3=LOCK [number]"|"I36 Camera 1 light status/feedback [1 bit]"|"I37 Camera 2 identifier [text]"|"I38 Camera 2 groups sum of 1=G1 2=G2 4=G3 8=G4, 0=none [number]"|"I39 Camera 2 mode 0=AUTO 1=ON 2=OFF 3=LOCK [number]"|"I40 Camera 2 light status/feedback [1 bit]"|"I41 Camera 3 identifier [text]"|"I42 Camera 3 groups sum of 1=G1 2=G2 4=G3 8=G4, 0=none [number]"|"I43 Camera 3 mode 0=AUTO 1=ON 2=OFF 3=LOCK [number]"|"I44 Camera 3 light status/feedback [1 bit]"|"I45 Camera 4 identifier [text]"|"I46 Camera 4 groups sum of 1=G1 2=G2 4=G3 8=G4, 0=none [number]"|"I47 Camera 4 mode 0=AUTO 1=ON 2=OFF 3=LOCK [number]"|"I48 Camera 4 light status/feedback [1 bit]"|"I49 Camera 5 identifier [text]"|"I50 Camera 5 groups sum of 1=G1 2=G2 4=G3 8=G4, 0=none [number]"|"I51 Camera 5 mode 0=AUTO 1=ON 2=OFF 3=LOCK [number]"|"I52 Camera 5 light status/feedback [1 bit]"|"I53 Camera 6 identifier [text]"|"I54 Camera 6 groups sum of 1=G1 2=G2 4=G3 8=G4, 0=none [number]"|"I55 Camera 6 mode 0=AUTO 1=ON 2=OFF 3=LOCK [number]"|"I56 Camera 6 light status/feedback [1 bit]"|"I57 Camera 7 identifier [text]"|"I58 Camera 7 groups sum of 1=G1 2=G2 4=G3 8=G4, 0=none [number]"|"I59 Camera 7 mode 0=AUTO 1=ON 2=OFF 3=LOCK [number]"|"I60 Camera 7 light status/feedback [1 bit]"|"I61 Camera 8 identifier [text]"|"I62 Camera 8 groups sum of 1=G1 2=G2 4=G3 8=G4, 0=none [number]"|"I63 Camera 8 mode 0=AUTO 1=ON 2=OFF 3=LOCK [number]"|"I64 Camera 8 light status/feedback [1 bit]"|"O1 Status [text]"|"O2 Last telegram [text]"|"O3 Dark [1 bit]"|"O4 Brightness used, -1=no sensor [lux number]"|"O5 Group 1 motion [1 bit]"|"O6 Group 1 light [1 bit]"|"O7 Group 1 dim value [1 byte %]"|"O8 Group 1 manual mode [1 bit]"|"O9 Group 2 motion [1 bit]"|"O10 Group 2 light [1 bit]"|"O11 Group 2 dim value [1 byte %]"|"O12 Group 2 manual mode [1 bit]"|"O13 Group 3 motion [1 bit]"|"O14 Group 3 light [1 bit]"|"O15 Group 3 dim value [1 byte %]"|"O16 Group 3 manual mode [1 bit]"|"O17 Group 4 motion [1 bit]"|"O18 Group 4 light [1 bit]"|"O19 Group 4 dim value [1 byte %]"|"O20 Group 4 manual mode [1 bit]"|"O21 Camera 1 motion [1 bit]"|"O22 Camera 1 light [1 bit]"|"O23 Camera 1 dim value [1 byte %]"|"O24 Camera 1 mode feedback 0/1/2/3 [number]"|"O25 Camera 2 motion [1 bit]"|"O26 Camera 2 light [1 bit]"|"O27 Camera 2 dim value [1 byte %]"|"O28 Camera 2 mode feedback 0/1/2/3 [number]"|"O29 Camera 3 motion [1 bit]"|"O30 Camera 3 light [1 bit]"|"O31 Camera 3 dim value [1 byte %]"|"O32 Camera 3 mode feedback 0/1/2/3 [number]"|"O33 Camera 4 motion [1 bit]"|"O34 Camera 4 light [1 bit]"|"O35 Camera 4 dim value [1 byte %]"|"O36 Camera 4 mode feedback 0/1/2/3 [number]"|"O37 Camera 5 motion [1 bit]"|"O38 Camera 5 light [1 bit]"|"O39 Camera 5 dim value [1 byte %]"|"O40 Camera 5 mode feedback 0/1/2/3 [number]"|"O41 Camera 6 motion [1 bit]"|"O42 Camera 6 light [1 bit]"|"O43 Camera 6 dim value [1 byte %]"|"O44 Camera 6 mode feedback 0/1/2/3 [number]"|"O45 Camera 7 motion [1 bit]"|"O46 Camera 7 light [1 bit]"|"O47 Camera 7 dim value [1 byte %]"|"O48 Camera 7 mode feedback 0/1/2/3 [number]"|"O49 Camera 8 motion [1 bit]"|"O50 Camera 8 light [1 bit]"|"O51 Camera 8 dim value [1 byte %]"|"O52 Camera 8 mode feedback 0/1/2/3 [number]"|"O53 Camera 1 mode AUTO active [1 bit]"|"O54 Camera 1 mode ON active [1 bit]"|"O55 Camera 1 mode OFF active [1 bit]"|"O56 Camera 2 mode AUTO active [1 bit]"|"O57 Camera 2 mode ON active [1 bit]"|"O58 Camera 2 mode OFF active [1 bit]"|"O59 Camera 3 mode AUTO active [1 bit]"|"O60 Camera 3 mode ON active [1 bit]"|"O61 Camera 3 mode OFF active [1 bit]"|"O62 Camera 4 mode AUTO active [1 bit]"|"O63 Camera 4 mode ON active [1 bit]"|"O64 Camera 4 mode OFF active [1 bit]"|"O65 Camera 5 mode AUTO active [1 bit]"|"O66 Camera 5 mode ON active [1 bit]"|"O67 Camera 5 mode OFF active [1 bit]"|"O68 Camera 6 mode AUTO active [1 bit]"|"O69 Camera 6 mode ON active [1 bit]"|"O70 Camera 6 mode OFF active [1 bit]"|"O71 Camera 7 mode AUTO active [1 bit]"|"O72 Camera 7 mode ON active [1 bit]"|"O73 Camera 7 mode OFF active [1 bit]"|"O74 Camera 8 mode AUTO active [1 bit]"|"O75 Camera 8 mode ON active [1 bit]"|"O76 Camera 8 mode OFF active [1 bit]"
+5001|64|76|1|28|1|0|"HSL3.main.ElektroRausch______"
 5002|1|8096|0
 5002|2|"CAM"|1
 5002|3|""|1
@@ -24,38 +24,48 @@
 5002|20|0|0
 5002|21|100|0
 5002|22|0|0
-5002|23|""|1
-5002|24|1|0
+5002|23|180|0
+5002|24|0|0
 5002|25|0|0
-5002|26|0|0
-5002|27|""|1
-5002|28|1|0
+5002|26|100|0
+5002|27|0|0
+5002|28|180|0
 5002|29|0|0
 5002|30|0|0
-5002|31|""|1
-5002|32|1|0
-5002|33|0|0
-5002|34|0|0
-5002|35|""|1
-5002|36|1|0
-5002|37|0|0
-5002|38|0|0
-5002|39|""|1
-5002|40|1|0
-5002|41|0|0
-5002|42|0|0
-5002|43|""|1
-5002|44|1|0
-5002|45|0|0
-5002|46|0|0
-5002|47|""|1
-5002|48|1|0
-5002|49|0|0
-5002|50|0|0
-5002|51|""|1
-5002|52|1|0
-5002|53|0|0
-5002|54|0|0
+5002|31|100|0
+5002|32|0|0
+5002|33|""|1
+5002|34|1|0
+5002|35|0|0
+5002|36|0|0
+5002|37|""|1
+5002|38|1|0
+5002|39|0|0
+5002|40|0|0
+5002|41|""|1
+5002|42|1|0
+5002|43|0|0
+5002|44|0|0
+5002|45|""|1
+5002|46|1|0
+5002|47|0|0
+5002|48|0|0
+5002|49|""|1
+5002|50|1|0
+5002|51|0|0
+5002|52|0|0
+5002|53|""|1
+5002|54|1|0
+5002|55|0|0
+5002|56|0|0
+5002|57|""|1
+5002|58|1|0
+5002|59|0|0
+5002|60|0|0
+5002|61|""|1
+5002|62|1|0
+5002|63|0|0
+5002|64|0|0
 5003|1|0|1
 5003|2|0|1
 5003|3|0|1
@@ -82,6 +92,8 @@
 5003|24|0|1
 5003|25|0|1
 5003|26|0|1
+5003|27|0|1
+5003|28|0|1
 5004|1|""|0|1|1
 5004|2|""|0|1|1
 5004|3|0|0|1|0
@@ -126,6 +138,38 @@
 5004|42|0|0|1|0
 5004|43|0|0|1|0
 5004|44|0|0|1|0
+5004|45|0|0|1|0
+5004|46|0|0|1|0
+5004|47|0|0|1|0
+5004|48|0|0|1|0
+5004|49|0|0|1|0
+5004|50|0|0|1|0
+5004|51|0|0|1|0
+5004|52|0|0|1|0
+5004|53|0|0|1|0
+5004|54|0|0|1|0
+5004|55|0|0|1|0
+5004|56|0|0|1|0
+5004|57|0|0|1|0
+5004|58|0|0|1|0
+5004|59|0|0|1|0
+5004|60|0|0|1|0
+5004|61|0|0|1|0
+5004|62|0|0|1|0
+5004|63|0|0|1|0
+5004|64|0|0|1|0
+5004|65|0|0|1|0
+5004|66|0|0|1|0
+5004|67|0|0|1|0
+5004|68|0|0|1|0
+5004|69|0|0|1|0
+5004|70|0|0|1|0
+5004|71|0|0|1|0
+5004|72|0|0|1|0
+5004|73|0|0|1|0
+5004|74|0|0|1|0
+5004|75|0|0|1|0
+5004|76|0|0|1|0
 5012|0|""|"HSL3.set_input_name(1, 'port')"|""|0|0|0|0
 5012|0|""|"HSL3.set_input_name(2, 'prefix')"|""|0|0|0|0
 5012|0|""|"HSL3.set_input_name(3, 'ips')"|""|0|0|0|0
@@ -138,117 +182,161 @@
 5012|0|""|"HSL3.set_input_name(10, 'hyst')"|""|0|0|0|0
 5012|0|""|"HSL3.set_input_name(11, 'base_ok')"|""|0|0|0|0
 5012|0|""|"HSL3.set_input_name(12, 'fallback')"|""|0|0|0|0
-5012|0|""|"HSL3.set_input_name(13, 's1_run')"|""|0|0|0|0
-5012|0|""|"HSL3.set_input_name(14, 's1_lock')"|""|0|0|0|0
-5012|0|""|"HSL3.set_input_name(15, 's1_state')"|""|0|0|0|0
-5012|0|""|"HSL3.set_input_name(16, 's1_dim')"|""|0|0|0|0
-5012|0|""|"HSL3.set_input_name(17, 's1_base')"|""|0|0|0|0
-5012|0|""|"HSL3.set_input_name(18, 's2_run')"|""|0|0|0|0
-5012|0|""|"HSL3.set_input_name(19, 's2_lock')"|""|0|0|0|0
-5012|0|""|"HSL3.set_input_name(20, 's2_state')"|""|0|0|0|0
-5012|0|""|"HSL3.set_input_name(21, 's2_dim')"|""|0|0|0|0
-5012|0|""|"HSL3.set_input_name(22, 's2_base')"|""|0|0|0|0
-5012|0|""|"HSL3.set_input_name(23, 'c1_id')"|""|0|0|0|0
-5012|0|""|"HSL3.set_input_name(24, 'c1_side')"|""|0|0|0|0
-5012|0|""|"HSL3.set_input_name(25, 'c1_mode')"|""|0|0|0|0
-5012|0|""|"HSL3.set_input_name(26, 'c1_state')"|""|0|0|0|0
-5012|0|""|"HSL3.set_input_name(27, 'c2_id')"|""|0|0|0|0
-5012|0|""|"HSL3.set_input_name(28, 'c2_side')"|""|0|0|0|0
-5012|0|""|"HSL3.set_input_name(29, 'c2_mode')"|""|0|0|0|0
-5012|0|""|"HSL3.set_input_name(30, 'c2_state')"|""|0|0|0|0
-5012|0|""|"HSL3.set_input_name(31, 'c3_id')"|""|0|0|0|0
-5012|0|""|"HSL3.set_input_name(32, 'c3_side')"|""|0|0|0|0
-5012|0|""|"HSL3.set_input_name(33, 'c3_mode')"|""|0|0|0|0
-5012|0|""|"HSL3.set_input_name(34, 'c3_state')"|""|0|0|0|0
-5012|0|""|"HSL3.set_input_name(35, 'c4_id')"|""|0|0|0|0
-5012|0|""|"HSL3.set_input_name(36, 'c4_side')"|""|0|0|0|0
-5012|0|""|"HSL3.set_input_name(37, 'c4_mode')"|""|0|0|0|0
-5012|0|""|"HSL3.set_input_name(38, 'c4_state')"|""|0|0|0|0
-5012|0|""|"HSL3.set_input_name(39, 'c5_id')"|""|0|0|0|0
-5012|0|""|"HSL3.set_input_name(40, 'c5_side')"|""|0|0|0|0
-5012|0|""|"HSL3.set_input_name(41, 'c5_mode')"|""|0|0|0|0
-5012|0|""|"HSL3.set_input_name(42, 'c5_state')"|""|0|0|0|0
-5012|0|""|"HSL3.set_input_name(43, 'c6_id')"|""|0|0|0|0
-5012|0|""|"HSL3.set_input_name(44, 'c6_side')"|""|0|0|0|0
-5012|0|""|"HSL3.set_input_name(45, 'c6_mode')"|""|0|0|0|0
-5012|0|""|"HSL3.set_input_name(46, 'c6_state')"|""|0|0|0|0
-5012|0|""|"HSL3.set_input_name(47, 'c7_id')"|""|0|0|0|0
-5012|0|""|"HSL3.set_input_name(48, 'c7_side')"|""|0|0|0|0
-5012|0|""|"HSL3.set_input_name(49, 'c7_mode')"|""|0|0|0|0
-5012|0|""|"HSL3.set_input_name(50, 'c7_state')"|""|0|0|0|0
-5012|0|""|"HSL3.set_input_name(51, 'c8_id')"|""|0|0|0|0
-5012|0|""|"HSL3.set_input_name(52, 'c8_side')"|""|0|0|0|0
-5012|0|""|"HSL3.set_input_name(53, 'c8_mode')"|""|0|0|0|0
-5012|0|""|"HSL3.set_input_name(54, 'c8_state')"|""|0|0|0|0
+5012|0|""|"HSL3.set_input_name(13, 'g1_run')"|""|0|0|0|0
+5012|0|""|"HSL3.set_input_name(14, 'g1_lock')"|""|0|0|0|0
+5012|0|""|"HSL3.set_input_name(15, 'g1_state')"|""|0|0|0|0
+5012|0|""|"HSL3.set_input_name(16, 'g1_dim')"|""|0|0|0|0
+5012|0|""|"HSL3.set_input_name(17, 'g1_base')"|""|0|0|0|0
+5012|0|""|"HSL3.set_input_name(18, 'g2_run')"|""|0|0|0|0
+5012|0|""|"HSL3.set_input_name(19, 'g2_lock')"|""|0|0|0|0
+5012|0|""|"HSL3.set_input_name(20, 'g2_state')"|""|0|0|0|0
+5012|0|""|"HSL3.set_input_name(21, 'g2_dim')"|""|0|0|0|0
+5012|0|""|"HSL3.set_input_name(22, 'g2_base')"|""|0|0|0|0
+5012|0|""|"HSL3.set_input_name(23, 'g3_run')"|""|0|0|0|0
+5012|0|""|"HSL3.set_input_name(24, 'g3_lock')"|""|0|0|0|0
+5012|0|""|"HSL3.set_input_name(25, 'g3_state')"|""|0|0|0|0
+5012|0|""|"HSL3.set_input_name(26, 'g3_dim')"|""|0|0|0|0
+5012|0|""|"HSL3.set_input_name(27, 'g3_base')"|""|0|0|0|0
+5012|0|""|"HSL3.set_input_name(28, 'g4_run')"|""|0|0|0|0
+5012|0|""|"HSL3.set_input_name(29, 'g4_lock')"|""|0|0|0|0
+5012|0|""|"HSL3.set_input_name(30, 'g4_state')"|""|0|0|0|0
+5012|0|""|"HSL3.set_input_name(31, 'g4_dim')"|""|0|0|0|0
+5012|0|""|"HSL3.set_input_name(32, 'g4_base')"|""|0|0|0|0
+5012|0|""|"HSL3.set_input_name(33, 'c1_id')"|""|0|0|0|0
+5012|0|""|"HSL3.set_input_name(34, 'c1_grp')"|""|0|0|0|0
+5012|0|""|"HSL3.set_input_name(35, 'c1_mode')"|""|0|0|0|0
+5012|0|""|"HSL3.set_input_name(36, 'c1_state')"|""|0|0|0|0
+5012|0|""|"HSL3.set_input_name(37, 'c2_id')"|""|0|0|0|0
+5012|0|""|"HSL3.set_input_name(38, 'c2_grp')"|""|0|0|0|0
+5012|0|""|"HSL3.set_input_name(39, 'c2_mode')"|""|0|0|0|0
+5012|0|""|"HSL3.set_input_name(40, 'c2_state')"|""|0|0|0|0
+5012|0|""|"HSL3.set_input_name(41, 'c3_id')"|""|0|0|0|0
+5012|0|""|"HSL3.set_input_name(42, 'c3_grp')"|""|0|0|0|0
+5012|0|""|"HSL3.set_input_name(43, 'c3_mode')"|""|0|0|0|0
+5012|0|""|"HSL3.set_input_name(44, 'c3_state')"|""|0|0|0|0
+5012|0|""|"HSL3.set_input_name(45, 'c4_id')"|""|0|0|0|0
+5012|0|""|"HSL3.set_input_name(46, 'c4_grp')"|""|0|0|0|0
+5012|0|""|"HSL3.set_input_name(47, 'c4_mode')"|""|0|0|0|0
+5012|0|""|"HSL3.set_input_name(48, 'c4_state')"|""|0|0|0|0
+5012|0|""|"HSL3.set_input_name(49, 'c5_id')"|""|0|0|0|0
+5012|0|""|"HSL3.set_input_name(50, 'c5_grp')"|""|0|0|0|0
+5012|0|""|"HSL3.set_input_name(51, 'c5_mode')"|""|0|0|0|0
+5012|0|""|"HSL3.set_input_name(52, 'c5_state')"|""|0|0|0|0
+5012|0|""|"HSL3.set_input_name(53, 'c6_id')"|""|0|0|0|0
+5012|0|""|"HSL3.set_input_name(54, 'c6_grp')"|""|0|0|0|0
+5012|0|""|"HSL3.set_input_name(55, 'c6_mode')"|""|0|0|0|0
+5012|0|""|"HSL3.set_input_name(56, 'c6_state')"|""|0|0|0|0
+5012|0|""|"HSL3.set_input_name(57, 'c7_id')"|""|0|0|0|0
+5012|0|""|"HSL3.set_input_name(58, 'c7_grp')"|""|0|0|0|0
+5012|0|""|"HSL3.set_input_name(59, 'c7_mode')"|""|0|0|0|0
+5012|0|""|"HSL3.set_input_name(60, 'c7_state')"|""|0|0|0|0
+5012|0|""|"HSL3.set_input_name(61, 'c8_id')"|""|0|0|0|0
+5012|0|""|"HSL3.set_input_name(62, 'c8_grp')"|""|0|0|0|0
+5012|0|""|"HSL3.set_input_name(63, 'c8_mode')"|""|0|0|0|0
+5012|0|""|"HSL3.set_input_name(64, 'c8_state')"|""|0|0|0|0
 5012|0|""|"HSL3.set_store_name(1, 'auto1')"|""|0|0|0|0
 5012|0|""|"HSL3.set_store_name(2, 'auto2')"|""|0|0|0|0
-5012|0|""|"HSL3.set_store_name(3, 'auto_c1')"|""|0|0|0|0
-5012|0|""|"HSL3.set_store_name(4, 'mode_c1')"|""|0|0|0|0
-5012|0|""|"HSL3.set_store_name(5, 'start_c1')"|""|0|0|0|0
-5012|0|""|"HSL3.set_store_name(6, 'auto_c2')"|""|0|0|0|0
-5012|0|""|"HSL3.set_store_name(7, 'mode_c2')"|""|0|0|0|0
-5012|0|""|"HSL3.set_store_name(8, 'start_c2')"|""|0|0|0|0
-5012|0|""|"HSL3.set_store_name(9, 'auto_c3')"|""|0|0|0|0
-5012|0|""|"HSL3.set_store_name(10, 'mode_c3')"|""|0|0|0|0
-5012|0|""|"HSL3.set_store_name(11, 'start_c3')"|""|0|0|0|0
-5012|0|""|"HSL3.set_store_name(12, 'auto_c4')"|""|0|0|0|0
-5012|0|""|"HSL3.set_store_name(13, 'mode_c4')"|""|0|0|0|0
-5012|0|""|"HSL3.set_store_name(14, 'start_c4')"|""|0|0|0|0
-5012|0|""|"HSL3.set_store_name(15, 'auto_c5')"|""|0|0|0|0
-5012|0|""|"HSL3.set_store_name(16, 'mode_c5')"|""|0|0|0|0
-5012|0|""|"HSL3.set_store_name(17, 'start_c5')"|""|0|0|0|0
-5012|0|""|"HSL3.set_store_name(18, 'auto_c6')"|""|0|0|0|0
-5012|0|""|"HSL3.set_store_name(19, 'mode_c6')"|""|0|0|0|0
-5012|0|""|"HSL3.set_store_name(20, 'start_c6')"|""|0|0|0|0
-5012|0|""|"HSL3.set_store_name(21, 'auto_c7')"|""|0|0|0|0
-5012|0|""|"HSL3.set_store_name(22, 'mode_c7')"|""|0|0|0|0
-5012|0|""|"HSL3.set_store_name(23, 'start_c7')"|""|0|0|0|0
-5012|0|""|"HSL3.set_store_name(24, 'auto_c8')"|""|0|0|0|0
-5012|0|""|"HSL3.set_store_name(25, 'mode_c8')"|""|0|0|0|0
-5012|0|""|"HSL3.set_store_name(26, 'start_c8')"|""|0|0|0|0
+5012|0|""|"HSL3.set_store_name(3, 'auto3')"|""|0|0|0|0
+5012|0|""|"HSL3.set_store_name(4, 'auto4')"|""|0|0|0|0
+5012|0|""|"HSL3.set_store_name(5, 'auto_c1')"|""|0|0|0|0
+5012|0|""|"HSL3.set_store_name(6, 'mode_c1')"|""|0|0|0|0
+5012|0|""|"HSL3.set_store_name(7, 'start_c1')"|""|0|0|0|0
+5012|0|""|"HSL3.set_store_name(8, 'auto_c2')"|""|0|0|0|0
+5012|0|""|"HSL3.set_store_name(9, 'mode_c2')"|""|0|0|0|0
+5012|0|""|"HSL3.set_store_name(10, 'start_c2')"|""|0|0|0|0
+5012|0|""|"HSL3.set_store_name(11, 'auto_c3')"|""|0|0|0|0
+5012|0|""|"HSL3.set_store_name(12, 'mode_c3')"|""|0|0|0|0
+5012|0|""|"HSL3.set_store_name(13, 'start_c3')"|""|0|0|0|0
+5012|0|""|"HSL3.set_store_name(14, 'auto_c4')"|""|0|0|0|0
+5012|0|""|"HSL3.set_store_name(15, 'mode_c4')"|""|0|0|0|0
+5012|0|""|"HSL3.set_store_name(16, 'start_c4')"|""|0|0|0|0
+5012|0|""|"HSL3.set_store_name(17, 'auto_c5')"|""|0|0|0|0
+5012|0|""|"HSL3.set_store_name(18, 'mode_c5')"|""|0|0|0|0
+5012|0|""|"HSL3.set_store_name(19, 'start_c5')"|""|0|0|0|0
+5012|0|""|"HSL3.set_store_name(20, 'auto_c6')"|""|0|0|0|0
+5012|0|""|"HSL3.set_store_name(21, 'mode_c6')"|""|0|0|0|0
+5012|0|""|"HSL3.set_store_name(22, 'start_c6')"|""|0|0|0|0
+5012|0|""|"HSL3.set_store_name(23, 'auto_c7')"|""|0|0|0|0
+5012|0|""|"HSL3.set_store_name(24, 'mode_c7')"|""|0|0|0|0
+5012|0|""|"HSL3.set_store_name(25, 'start_c7')"|""|0|0|0|0
+5012|0|""|"HSL3.set_store_name(26, 'auto_c8')"|""|0|0|0|0
+5012|0|""|"HSL3.set_store_name(27, 'mode_c8')"|""|0|0|0|0
+5012|0|""|"HSL3.set_store_name(28, 'start_c8')"|""|0|0|0|0
 5012|0|""|"HSL3.set_timer_name(1, 'tick')"|""|0|0|0|0
 5012|0|""|"HSL3.set_output_name(1, 'status')"|""|0|0|0|0
 5012|0|""|"HSL3.set_output_name(2, 'last')"|""|0|0|0|0
 5012|0|""|"HSL3.set_output_name(3, 'dark')"|""|0|0|0|0
 5012|0|""|"HSL3.set_output_name(4, 'lux_used')"|""|0|0|0|0
-5012|0|""|"HSL3.set_output_name(5, 's1_mot')"|""|0|0|0|0
-5012|0|""|"HSL3.set_output_name(6, 's1_light')"|""|0|0|0|0
-5012|0|""|"HSL3.set_output_name(7, 's1_val')"|""|0|0|0|0
-5012|0|""|"HSL3.set_output_name(8, 's1_hand')"|""|0|0|0|0
-5012|0|""|"HSL3.set_output_name(9, 's2_mot')"|""|0|0|0|0
-5012|0|""|"HSL3.set_output_name(10, 's2_light')"|""|0|0|0|0
-5012|0|""|"HSL3.set_output_name(11, 's2_val')"|""|0|0|0|0
-5012|0|""|"HSL3.set_output_name(12, 's2_hand')"|""|0|0|0|0
-5012|0|""|"HSL3.set_output_name(13, 'c1_mot')"|""|0|0|0|0
-5012|0|""|"HSL3.set_output_name(14, 'c1_light')"|""|0|0|0|0
-5012|0|""|"HSL3.set_output_name(15, 'c1_val')"|""|0|0|0|0
-5012|0|""|"HSL3.set_output_name(16, 'c1_fb')"|""|0|0|0|0
-5012|0|""|"HSL3.set_output_name(17, 'c2_mot')"|""|0|0|0|0
-5012|0|""|"HSL3.set_output_name(18, 'c2_light')"|""|0|0|0|0
-5012|0|""|"HSL3.set_output_name(19, 'c2_val')"|""|0|0|0|0
-5012|0|""|"HSL3.set_output_name(20, 'c2_fb')"|""|0|0|0|0
-5012|0|""|"HSL3.set_output_name(21, 'c3_mot')"|""|0|0|0|0
-5012|0|""|"HSL3.set_output_name(22, 'c3_light')"|""|0|0|0|0
-5012|0|""|"HSL3.set_output_name(23, 'c3_val')"|""|0|0|0|0
-5012|0|""|"HSL3.set_output_name(24, 'c3_fb')"|""|0|0|0|0
-5012|0|""|"HSL3.set_output_name(25, 'c4_mot')"|""|0|0|0|0
-5012|0|""|"HSL3.set_output_name(26, 'c4_light')"|""|0|0|0|0
-5012|0|""|"HSL3.set_output_name(27, 'c4_val')"|""|0|0|0|0
-5012|0|""|"HSL3.set_output_name(28, 'c4_fb')"|""|0|0|0|0
-5012|0|""|"HSL3.set_output_name(29, 'c5_mot')"|""|0|0|0|0
-5012|0|""|"HSL3.set_output_name(30, 'c5_light')"|""|0|0|0|0
-5012|0|""|"HSL3.set_output_name(31, 'c5_val')"|""|0|0|0|0
-5012|0|""|"HSL3.set_output_name(32, 'c5_fb')"|""|0|0|0|0
-5012|0|""|"HSL3.set_output_name(33, 'c6_mot')"|""|0|0|0|0
-5012|0|""|"HSL3.set_output_name(34, 'c6_light')"|""|0|0|0|0
-5012|0|""|"HSL3.set_output_name(35, 'c6_val')"|""|0|0|0|0
-5012|0|""|"HSL3.set_output_name(36, 'c6_fb')"|""|0|0|0|0
-5012|0|""|"HSL3.set_output_name(37, 'c7_mot')"|""|0|0|0|0
-5012|0|""|"HSL3.set_output_name(38, 'c7_light')"|""|0|0|0|0
-5012|0|""|"HSL3.set_output_name(39, 'c7_val')"|""|0|0|0|0
-5012|0|""|"HSL3.set_output_name(40, 'c7_fb')"|""|0|0|0|0
-5012|0|""|"HSL3.set_output_name(41, 'c8_mot')"|""|0|0|0|0
-5012|0|""|"HSL3.set_output_name(42, 'c8_light')"|""|0|0|0|0
-5012|0|""|"HSL3.set_output_name(43, 'c8_val')"|""|0|0|0|0
-5012|0|""|"HSL3.set_output_name(44, 'c8_fb')"|""|0|0|0|0
-5012|0|""|"HSL3.load('hsl3_14786_kameralicht', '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')"|""|0|0|0|0
+5012|0|""|"HSL3.set_output_name(5, 'g1_mot')"|""|0|0|0|0
+5012|0|""|"HSL3.set_output_name(6, 'g1_light')"|""|0|0|0|0
+5012|0|""|"HSL3.set_output_name(7, 'g1_val')"|""|0|0|0|0
+5012|0|""|"HSL3.set_output_name(8, 'g1_hand')"|""|0|0|0|0
+5012|0|""|"HSL3.set_output_name(9, 'g2_mot')"|""|0|0|0|0
+5012|0|""|"HSL3.set_output_name(10, 'g2_light')"|""|0|0|0|0
+5012|0|""|"HSL3.set_output_name(11, 'g2_val')"|""|0|0|0|0
+5012|0|""|"HSL3.set_output_name(12, 'g2_hand')"|""|0|0|0|0
+5012|0|""|"HSL3.set_output_name(13, 'g3_mot')"|""|0|0|0|0
+5012|0|""|"HSL3.set_output_name(14, 'g3_light')"|""|0|0|0|0
+5012|0|""|"HSL3.set_output_name(15, 'g3_val')"|""|0|0|0|0
+5012|0|""|"HSL3.set_output_name(16, 'g3_hand')"|""|0|0|0|0
+5012|0|""|"HSL3.set_output_name(17, 'g4_mot')"|""|0|0|0|0
+5012|0|""|"HSL3.set_output_name(18, 'g4_light')"|""|0|0|0|0
+5012|0|""|"HSL3.set_output_name(19, 'g4_val')"|""|0|0|0|0
+5012|0|""|"HSL3.set_output_name(20, 'g4_hand')"|""|0|0|0|0
+5012|0|""|"HSL3.set_output_name(21, 'c1_mot')"|""|0|0|0|0
+5012|0|""|"HSL3.set_output_name(22, 'c1_light')"|""|0|0|0|0
+5012|0|""|"HSL3.set_output_name(23, 'c1_val')"|""|0|0|0|0
+5012|0|""|"HSL3.set_output_name(24, 'c1_fb')"|""|0|0|0|0
+5012|0|""|"HSL3.set_output_name(25, 'c2_mot')"|""|0|0|0|0
+5012|0|""|"HSL3.set_output_name(26, 'c2_light')"|""|0|0|0|0
+5012|0|""|"HSL3.set_output_name(27, 'c2_val')"|""|0|0|0|0
+5012|0|""|"HSL3.set_output_name(28, 'c2_fb')"|""|0|0|0|0
+5012|0|""|"HSL3.set_output_name(29, 'c3_mot')"|""|0|0|0|0
+5012|0|""|"HSL3.set_output_name(30, 'c3_light')"|""|0|0|0|0
+5012|0|""|"HSL3.set_output_name(31, 'c3_val')"|""|0|0|0|0
+5012|0|""|"HSL3.set_output_name(32, 'c3_fb')"|""|0|0|0|0
+5012|0|""|"HSL3.set_output_name(33, 'c4_mot')"|""|0|0|0|0
+5012|0|""|"HSL3.set_output_name(34, 'c4_light')"|""|0|0|0|0
+5012|0|""|"HSL3.set_output_name(35, 'c4_val')"|""|0|0|0|0
+5012|0|""|"HSL3.set_output_name(36, 'c4_fb')"|""|0|0|0|0
+5012|0|""|"HSL3.set_output_name(37, 'c5_mot')"|""|0|0|0|0
+5012|0|""|"HSL3.set_output_name(38, 'c5_light')"|""|0|0|0|0
+5012|0|""|"HSL3.set_output_name(39, 'c5_val')"|""|0|0|0|0
+5012|0|""|"HSL3.set_output_name(40, 'c5_fb')"|""|0|0|0|0
+5012|0|""|"HSL3.set_output_name(41, 'c6_mot')"|""|0|0|0|0
+5012|0|""|"HSL3.set_output_name(42, 'c6_light')"|""|0|0|0|0
+5012|0|""|"HSL3.set_output_name(43, 'c6_val')"|""|0|0|0|0
+5012|0|""|"HSL3.set_output_name(44, 'c6_fb')"|""|0|0|0|0
+5012|0|""|"HSL3.set_output_name(45, 'c7_mot')"|""|0|0|0|0
+5012|0|""|"HSL3.set_output_name(46, 'c7_light')"|""|0|0|0|0
+5012|0|""|"HSL3.set_output_name(47, 'c7_val')"|""|0|0|0|0
+5012|0|""|"HSL3.set_output_name(48, 'c7_fb')"|""|0|0|0|0
+5012|0|""|"HSL3.set_output_name(49, 'c8_mot')"|""|0|0|0|0
+5012|0|""|"HSL3.set_output_name(50, 'c8_light')"|""|0|0|0|0
+5012|0|""|"HSL3.set_output_name(51, 'c8_val')"|""|0|0|0|0
+5012|0|""|"HSL3.set_output_name(52, 'c8_fb')"|""|0|0|0|0
+5012|0|""|"HSL3.set_output_name(53, 'c1_auto')"|""|0|0|0|0
+5012|0|""|"HSL3.set_output_name(54, 'c1_ein')"|""|0|0|0|0
+5012|0|""|"HSL3.set_output_name(55, 'c1_aus')"|""|0|0|0|0
+5012|0|""|"HSL3.set_output_name(56, 'c2_auto')"|""|0|0|0|0
+5012|0|""|"HSL3.set_output_name(57, 'c2_ein')"|""|0|0|0|0
+5012|0|""|"HSL3.set_output_name(58, 'c2_aus')"|""|0|0|0|0
+5012|0|""|"HSL3.set_output_name(59, 'c3_auto')"|""|0|0|0|0
+5012|0|""|"HSL3.set_output_name(60, 'c3_ein')"|""|0|0|0|0
+5012|0|""|"HSL3.set_output_name(61, 'c3_aus')"|""|0|0|0|0
+5012|0|""|"HSL3.set_output_name(62, 'c4_auto')"|""|0|0|0|0
+5012|0|""|"HSL3.set_output_name(63, 'c4_ein')"|""|0|0|0|0
+5012|0|""|"HSL3.set_output_name(64, 'c4_aus')"|""|0|0|0|0
+5012|0|""|"HSL3.set_output_name(65, 'c5_auto')"|""|0|0|0|0
+5012|0|""|"HSL3.set_output_name(66, 'c5_ein')"|""|0|0|0|0
+5012|0|""|"HSL3.set_output_name(67, 'c5_aus')"|""|0|0|0|0
+5012|0|""|"HSL3.set_output_name(68, 'c6_auto')"|""|0|0|0|0
+5012|0|""|"HSL3.set_output_name(69, 'c6_ein')"|""|0|0|0|0
+5012|0|""|"HSL3.set_output_name(70, 'c6_aus')"|""|0|0|0|0
+5012|0|""|"HSL3.set_output_name(71, 'c7_auto')"|""|0|0|0|0
+5012|0|""|"HSL3.set_output_name(72, 'c7_ein')"|""|0|0|0|0
+5012|0|""|"HSL3.set_output_name(73, 'c7_aus')"|""|0|0|0|0
+5012|0|""|"HSL3.set_output_name(74, 'c8_auto')"|""|0|0|0|0
+5012|0|""|"HSL3.set_output_name(75, 'c8_ein')"|""|0|0|0|0
+5012|0|""|"HSL3.set_output_name(76, 'c8_aus')"|""|0|0|0|0
+5012|0|""|"HSL3.load('hsl3_14786_kameralicht', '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')"|""|0|0|0|0

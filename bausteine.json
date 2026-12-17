@@ -213,15 +213,15 @@
   {
    "id": 14786,
    "name": "Kamera-Bewegung Licht (TCP)",
-   "version": "1.2",
+   "version": "1.4",
    "art": "HSL3",
    "kategorie": "Beleuchtung",
    "port": "8096 TCP direkt",
    "pfad": "",
    "ex": "",
    "datei": "14786_kameralicht/14786_kameralicht.hslz",
-   "einsatz": "Licht je Kamera und auf zwei Seiten (z. B. vorne/hinten) nach Bewegung von bis zu 8 Kameras (z. B. AXIS Object Analytics, Text per TCP) und Helligkeit – Modus AUTO/EIN/AUS/SPERRE je Kamera mit Rückfall, Nachlauf, Handbetrieb über Status, Dimmwert und Grundhelligkeit",
-   "status": "neu, am HS noch nicht getestet"
+   "einsatz": "Licht je Kamera und in vier Lichtgruppen nach Bewegung von bis zu 8 Kameras (z. B. AXIS Object Analytics, Text per TCP) und Helligkeit – Modus AUTO/EIN/AUS/SPERRE je Kamera mit Rückfall, Nachlauf, Handbetrieb über Status, Dimmwert und Grundhelligkeit",
+   "status": "in Betrieb"
   }
  ],
  "regeln": [
